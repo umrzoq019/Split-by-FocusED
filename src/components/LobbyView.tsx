@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { ArrowRight, CalendarDays, Flame, Lock, Zap } from "lucide-react";
 import type {
   ComingSoonTrack,
@@ -341,6 +342,13 @@ export function LobbyView({
             </div>
           </section>
         )}
+        <Link
+          href="/drill"
+          className="flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 font-mono text-sm text-zinc-300 transition-colors hover:border-white/25 hover:text-zinc-50"
+        >
+          <span>SAT Math Drill · 1,000+ questions · time / questions / zen</span>
+          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </Link>
       </div>
     </main>
   );
