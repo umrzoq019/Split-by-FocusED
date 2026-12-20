@@ -14,13 +14,12 @@ interface Props {
   inputRef: React.RefObject<HTMLInputElement | null>;
   onSelect: (letter: string) => void;
   onText: (v: string) => void;
-  onHover: () => void;
 }
 
-export const QuestionCard = memo(function QuestionCard({ q, sel, text, result, flagged, inputRef, onSelect, onText, onHover }: Props) {
+export const QuestionCard = memo(function QuestionCard({ q, sel, text, result, flagged, inputRef, onSelect, onText }: Props) {
   const letters = Object.keys(q.choices);
   return (
-    <section className="animate-question-enter space-y-4" key={q.id} onMouseEnter={onHover}>
+    <section className="animate-question-enter space-y-4" key={q.id}>
       <div className="flex items-center gap-2 font-mono text-[11px] text-zinc-500">
         <span>{q.subtopic.toLowerCase()}</span>
         <span>·</span>
@@ -44,7 +43,6 @@ export const QuestionCard = memo(function QuestionCard({ q, sel, text, result, f
                 role="radio"
                 aria-checked={isSel}
                 onMouseDown={(e) => e.preventDefault()}
-                onMouseEnter={onHover}
                 onClick={() => !result && onSelect(l)}
                 className={`flex items-start gap-3 rounded-lg border px-3.5 py-2.5 text-left text-[15px] transition-colors ${
                   isAns
@@ -58,7 +56,7 @@ export const QuestionCard = memo(function QuestionCard({ q, sel, text, result, f
               >
                 <span className="mt-0.5 font-mono text-xs text-zinc-500">
                   {l}
-                  <span className="text-zinc-700">/{i + 1}</span>
+                  <span className="text-zinc-600">/{i + 1}</span>
                 </span>
                 <span className="whitespace-pre-wrap text-zinc-100">{q.choices[l]}</span>
               </button>
@@ -72,13 +70,12 @@ export const QuestionCard = memo(function QuestionCard({ q, sel, text, result, f
             value={text}
             disabled={!!result}
             onChange={(e) => onText(e.target.value)}
-            onFocus={onHover}
             inputMode="text"
             autoComplete="off"
             spellCheck={false}
             placeholder="answer (e.g. 12, -3.5, 7/4)"
             aria-label="Student-produced response"
-            className={`w-full rounded-lg border bg-black/30 px-3.5 py-2.5 font-mono text-lg text-zinc-100 outline-none placeholder:text-zinc-700 focus:border-white/40 ${
+            className={`w-full rounded-lg border bg-black/30 px-3.5 py-2.5 font-mono text-lg text-zinc-100 outline-none placeholder:text-zinc-600 focus:border-white/40 ${
               result ? (result.correct ? "border-[var(--accent)]" : "border-red-500/70") : "border-white/10"
             }`}
           />

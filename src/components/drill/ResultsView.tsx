@@ -48,11 +48,11 @@ export function summarize(records: AnswerRecord[], elapsedMs: number): Omit<Summ
   };
 }
 
-function Stat({ label, value, sub }: { label: string; value: string; sub?: string }) {
+function Stat({ label, value, sub, compact }: { label: string; value: string; sub?: string; compact?: boolean }) {
   return (
     <div>
       <div className="font-mono text-[11px] uppercase tracking-widest text-zinc-500">{label}</div>
-      <div className="font-mono text-4xl font-semibold tabular-nums text-[var(--accent)]">{value}</div>
+      <div className={`font-mono font-semibold tabular-nums text-[var(--accent)] ${compact ? "text-2xl sm:text-3xl whitespace-nowrap" : "text-3xl sm:text-4xl"}`}>{value}</div>
       {sub && <div className="font-mono text-xs text-zinc-500">{sub}</div>}
     </div>
   );
@@ -79,7 +79,7 @@ export function ResultsView({ s, byId, flags, onRetryMissed, onRestart }: Props)
         <Stat label="pace" value={s.pace.toFixed(1)} sub="q/min" />
         <Stat label="avg / q" value={`${(s.avgMs / 1000).toFixed(1)}s`} />
         <Stat label="best streak" value={`${s.bestStreak}`} />
-        {s.pbLabel && <Stat label={s.newPb ? "new pb" : "pb"} value={s.pbLabel} />}
+        {s.pbLabel && <Stat label={s.newPb ? "new pb" : "pb"} value={s.pbLabel} compact />}
       </div>
 
       {s.bySub.length > 0 && (
@@ -89,11 +89,11 @@ export function ResultsView({ s, byId, flags, onRetryMissed, onRestart }: Props)
             const pct = Math.round((b.correct / b.total) * 100);
             return (
               <div key={b.name} className="flex items-center gap-2 font-mono text-xs">
-                <span className="w-48 shrink-0 truncate text-zinc-400">{b.name.toLowerCase()}</span>
+                <span className="w-28 shrink-0 truncate text-zinc-400 sm:w-48">{b.name.toLowerCase()}</span>
                 <div className="h-2 flex-1 overflow-hidden rounded bg-white/[0.06]">
                   <div className="h-full rounded" style={{ width: `${pct}%`, background: pct >= 70 ? "var(--accent)" : pct >= 40 ? "#f59e0b" : "#ef4444" }} />
                 </div>
-                <span className="w-16 text-right tabular-nums text-zinc-500">
+                <span className="w-14 text-right tabular-nums text-zinc-400 sm:w-16">
                   {b.correct}/{b.total}
                 </span>
               </div>

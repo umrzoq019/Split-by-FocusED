@@ -262,17 +262,18 @@ export function DrillApp() {
       return;
     }
     const lk = k.toLowerCase();
-    if (lk === "r") {
+    const inInput = t.tagName === "INPUT" || t.tagName === "TEXTAREA";
+    if (!inInput && lk === "r") {
       e.preventDefault();
       startSession();
       return;
     }
     if (phase === "done" || !q) return;
-    if (lk === "f") {
+    if (!inInput && lk === "f") {
       e.preventDefault();
       return flag();
     }
-    if (lk === "s") {
+    if (!inInput && lk === "s") {
       e.preventDefault();
       return skip();
     }
@@ -286,7 +287,7 @@ export function DrillApp() {
         interact();
         setSel(pick);
       }
-    } else if (q.question_type === "spr" && !submitted && t.tagName !== "INPUT" && /^[0-9./\-−]$/.test(k)) {
+    } else if (q.question_type === "spr" && !submitted && !inInput && /^[0-9./\-−]$/.test(k)) {
       e.preventDefault();
       interact();
       setText((v) => v + k);
@@ -318,9 +319,6 @@ export function DrillApp() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [phase]
   );
-  const onHover = useCallback(() => interact(),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [phase]);
 
   // ---- derived UI ----
   const correct = records.filter((r) => r.correct).length;
@@ -403,7 +401,6 @@ export function DrillApp() {
               inputRef={inputRef}
               onSelect={onSelect}
               onText={onText}
-              onHover={onHover}
             />
             {phase === "ready" && <p className="font-mono text-xs text-zinc-600">timer starts on first answer input · enter to begin</p>}
           </div>

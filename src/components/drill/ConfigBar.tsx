@@ -49,8 +49,8 @@ function Pill({
       className={`whitespace-nowrap rounded-md px-2 py-1 font-mono transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white/30 ${
         small ? "text-[11px]" : "text-xs"
       } ${
-        active ? "text-[var(--accent)]" : "text-zinc-500 hover:text-zinc-200"
-      } ${disabled ? "cursor-not-allowed opacity-30 hover:text-zinc-500" : ""}`}
+        active ? "text-[var(--accent)]" : "text-zinc-400 hover:text-zinc-100"
+      } ${disabled ? "cursor-not-allowed opacity-30 hover:text-zinc-400" : ""}`}
     >
       {children}
     </button>
@@ -115,18 +115,18 @@ export const ConfigBar = memo(function ConfigBar({ cfg, poolCount, subCounts, on
           </>
         )}
         <Div />
-        <span className={`flex items-center gap-0.5 ${retry ? "opacity-40" : ""}`}>
+        <span className={`flex flex-wrap items-center gap-0.5 ${retry ? "opacity-40" : ""}`}>
           {DIFFS.map((d) => (
             <Pill key={d.id} active={cfg.difficulty === d.id} onClick={() => onChange({ difficulty: d.id })} title={d.tip}>
               {d.label}
             </Pill>
           ))}
         </span>
-        <span className="ml-1 rounded bg-white/[0.06] px-1.5 py-0.5 font-mono text-[11px] tabular-nums text-zinc-400" aria-live="polite">
+        <span className="ml-1 shrink-0 rounded bg-white/[0.06] px-1.5 py-0.5 font-mono text-[11px] tabular-nums text-zinc-300" aria-live="polite">
           {poolCount} {retry ? "missed" : "available"}
         </span>
         <Div />
-        <span className={`flex items-center gap-0.5 ${retry ? "opacity-40" : ""}`}>
+        <span className={`flex flex-wrap items-center gap-0.5 ${retry ? "opacity-40" : ""}`}>
           {FORMATS.map((f) => (
             <Pill key={f} active={cfg.format === f} onClick={() => onChange({ format: f })}>
               {f}
