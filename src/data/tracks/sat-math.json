@@ -1,0 +1,144 @@
+{
+  "id": "sat-math",
+  "title": "SAT Math",
+  "subtitle": "Digital SAT · Hard & Fast",
+  "accent": "#22c55e",
+  "penaltySeconds": 10,
+  "questions": [
+    {
+      "id": "sm-01",
+      "prompt": "If 3x − 2y = 14 and x + 4y = 0, what is the value of x + y?",
+      "options": ["2", "3", "4", "6"],
+      "answerIndex": 1,
+      "topic": "Systems",
+      "difficulty": "medium",
+      "explanation": "From x = −4y, substitute into 3(−4y) − 2y = 14 → −14y = 14 → y = −1, x = 4, so x + y = 3."
+    },
+    {
+      "id": "sm-02",
+      "prompt": "For what value of k does the system 6x − ky = 12 and 4x + 10y = 7 have no solution?",
+      "options": ["−15", "−6", "6", "15"],
+      "answerIndex": 0,
+      "topic": "Systems",
+      "difficulty": "hard",
+      "explanation": "Parallel lines need 6/4 = −k/10 → k = −15. Checking constants: 12/7 ≠ 6/4, so there is no solution."
+    },
+    {
+      "id": "sm-03",
+      "prompt": "If (5t − 3) / 4 = 7, what is the value of 10t − 11?",
+      "options": ["45", "51", "56", "62"],
+      "answerIndex": 1,
+      "topic": "Algebra",
+      "difficulty": "easy",
+      "explanation": "Multiply by 4 to get 5t − 3 = 28. Double it: 10t − 6 = 56, then subtract 5 to get 10t − 11 = 51."
+    },
+    {
+      "id": "sm-04",
+      "prompt": "What is the sum of all solutions to |2x − 5| = 13?",
+      "options": ["0", "2.5", "5", "13"],
+      "answerIndex": 2,
+      "topic": "Algebra",
+      "difficulty": "hard",
+      "explanation": "2x − 5 = 13 gives x = 9, and 2x − 5 = −13 gives x = −4. Their sum is 9 + (−4) = 5."
+    },
+    {
+      "id": "sm-05",
+      "prompt": "If 3x² − 18x + c = 0 has two distinct real roots, what is their sum?",
+      "options": ["−6", "3", "6", "18"],
+      "answerIndex": 2,
+      "topic": "Quadratics",
+      "difficulty": "medium",
+      "explanation": "By Vieta's formula, the sum of roots of ax² + bx + c = 0 is −b/a = 18/3 = 6."
+    },
+    {
+      "id": "sm-06",
+      "prompt": "The equation x² + kx + 16 = 0 has exactly one real solution. If k < 0, what is k + 2?",
+      "options": ["−10", "−6", "6", "10"],
+      "answerIndex": 1,
+      "topic": "Quadratics",
+      "difficulty": "hard",
+      "explanation": "Set discriminant k² − 4(1)(16) = 0 → k² = 64. Since k < 0, k = −8, so k + 2 = −6."
+    },
+    {
+      "id": "sm-07",
+      "prompt": "The function f(x) = 2x² − 12x + 23 has its minimum at (h, k). What is h + k?",
+      "options": ["2", "5", "8", "14"],
+      "answerIndex": 2,
+      "topic": "Quadratics",
+      "difficulty": "hard",
+      "explanation": "h = −(−12)/(2×2) = 3, and k = f(3) = 18 − 36 + 23 = 5. Therefore h + k = 8."
+    },
+    {
+      "id": "sm-08",
+      "prompt": "A sample decays by 20% every 3 hours. Starting at 500 g, how much remains after 6 hours?",
+      "options": ["200 g", "300 g", "320 g", "400 g"],
+      "answerIndex": 2,
+      "topic": "Exponentials",
+      "difficulty": "medium",
+      "explanation": "Two 3-hour periods multiply by 0.8 twice: 500 × 0.8² = 500 × 0.64 = 320 g."
+    },
+    {
+      "id": "sm-09",
+      "prompt": "A jacket rises in price by 25% and is later cut by 20%. Compared to the original, the final price is:",
+      "options": ["5% lower", "5% higher", "the same", "2% lower"],
+      "answerIndex": 2,
+      "topic": "Percents",
+      "difficulty": "medium",
+      "explanation": "Multiply the factors: 1.25 × 0.80 = 1.00, so the final price equals the original price."
+    },
+    {
+      "id": "sm-10",
+      "prompt": "A cyclist rides uphill at 12 km/h and returns on the same route at 24 km/h. What is the round-trip average speed?",
+      "options": ["15 km/h", "16 km/h", "17 km/h", "18 km/h"],
+      "answerIndex": 1,
+      "topic": "Rates",
+      "difficulty": "medium",
+      "explanation": "Pick a 24 km route: 2 h uphill + 1 h back = 3 h for 48 km total, giving 48/3 = 16 km/h."
+    },
+    {
+      "id": "sm-11",
+      "prompt": "Similar triangles have perimeters 18 cm and 30 cm. If the smaller area is 27 cm², what is the larger area?",
+      "options": ["45 cm²", "60 cm²", "75 cm²", "90 cm²"],
+      "answerIndex": 2,
+      "topic": "Geometry",
+      "difficulty": "medium",
+      "explanation": "Scale factor is 30/18 = 5/3, so area scales by (5/3)² = 25/9. Thus 27 × 25/9 = 75 cm²."
+    },
+    {
+      "id": "sm-12",
+      "prompt": "For acute angles, sin(x°) = cos(3x° + 10°). What is the value of x?",
+      "options": ["15", "20", "25", "30"],
+      "answerIndex": 1,
+      "topic": "Trigonometry",
+      "difficulty": "hard",
+      "explanation": "By the cofunction identity, x + (3x + 10) = 90 → 4x = 80 → x = 20 (since sin 20° = cos 70°)."
+    },
+    {
+      "id": "sm-13",
+      "prompt": "What is the radius of the circle given by x² − 6x + y² + 8y = 0?",
+      "options": ["5", "7", "10", "25"],
+      "answerIndex": 0,
+      "topic": "Geometry",
+      "difficulty": "hard",
+      "explanation": "Complete the squares: (x − 3)² + (y + 4)² = 9 + 16 = 25, so the radius is √25 = 5."
+    },
+    {
+      "id": "sm-14",
+      "prompt": "The mean of 5 numbers is 14. Adding a sixth number raises the mean to 16. What is the sixth number?",
+      "options": ["18", "24", "26", "28"],
+      "answerIndex": 2,
+      "topic": "Data Analysis",
+      "difficulty": "easy",
+      "explanation": "Total rises from 5 × 14 = 70 to 6 × 16 = 96, so the sixth number is 96 − 70 = 26."
+    },
+    {
+      "id": "sm-15",
+      "prompt": "Of 60 students, 36 take Physics, 28 take CS, and 12 take both. A random Physics student also takes CS with probability:",
+      "options": ["1/5", "1/3", "3/7", "2/5"],
+      "answerIndex": 1,
+      "topic": "Probability",
+      "difficulty": "hard",
+      "explanation": "Restrict to the 36 Physics students; 12 of them also take CS, so the probability is 12/36 = 1/3."
+    }
+  ]
+}

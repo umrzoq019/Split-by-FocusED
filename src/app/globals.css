@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #09090b;
+  --surface: #111114;
+  --surface-raised: #17171c;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --accent: #22c55e;
+  --danger: #ef4444;
+}
+
+@theme inline {
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "SF Mono", "JetBrains Mono", "Fira Code", Menlo, Monaco, Consolas, ui-monospace, monospace;
+}
+
+html,
+body {
+  background-color: var(--bg);
+  color: #fafafa;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  min-height: 100dvh;
+  background-image:
+    radial-gradient(circle at 50% -10%, color-mix(in srgb, var(--accent) 11%, transparent), transparent 46%),
+    radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 100% 100%, 28px 28px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes penalty-float {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 6px) scale(0.92);
+  }
+  16% {
+    opacity: 1;
+    transform: translate(-50%, -4px) scale(1.06);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -42px) scale(0.98);
+  }
+}
+
+@keyframes wrong-flash {
+  0% {
+    box-shadow: inset 0 0 0 1px rgba(239, 68, 68, 0.8), 0 0 36px rgba(239, 68, 68, 0.22);
+  }
+  100% {
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 0 0 rgba(239, 68, 68, 0);
+  }
+}
+
+@keyframes correct-flash {
+  0% {
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 85%, transparent),
+      0 0 28px color-mix(in srgb, var(--accent) 20%, transparent);
+  }
+  100% {
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 0 0 transparent;
+  }
+}
+
+@keyframes question-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-penalty-float {
+  animation: penalty-float 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-wrong-flash {
+  animation: wrong-flash 0.55s ease-out forwards;
+}
+
+.animate-correct-flash {
+  animation: correct-flash 0.35s ease-out forwards;
+}
+
+.animate-question-enter {
+  animation: question-enter 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-penalty-float,
+  .animate-wrong-flash,
+  .animate-correct-flash,
+  .animate-question-enter {
+    animation: none;
+  }
+}
