@@ -56,7 +56,7 @@ export function DrillApp() {
     const unsubSc = onShortcutsChange(setSc);
     setHydrated(true);
     let dead = false;
-    fetch("/data/focused_sat_math_bank.json?v=6")
+    fetch("/data/focused_sat_math_bank.json?v=7")
       .then((r) => (r.ok ? (r.json() as Promise<BankFile>) : Promise.reject(new Error(`HTTP ${r.status}`))))
       .then((f) => !dead && setBank(prepareBank(f)))
       .catch((e: Error) => !dead && setLoadErr(e.message));
