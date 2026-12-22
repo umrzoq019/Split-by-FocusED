@@ -1,11 +1,19 @@
-import type { Metadata } from "next";
-import { DrillApp } from "@/components/drill/DrillApp";
+import { redirect } from "next/navigation";
 
-export const metadata: Metadata = {
-  title: "SPLIT Drill — SAT Math Bank by FocusED",
-  description: "Monkeytype-style SAT Math drills: time or question mode, difficulty, domain & subtopic filters.",
-};
-
-export default function DrillPage() {
-  return <DrillApp />;
+export default async function DrillRedirectPage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const sp = await searchParams;
+  const qs = new URLSearchParams();
+  for (const [k, v] of Object.entries(sp)) {
+    if (Array.isArray(v)) {
+      for (const item of v) qs.append(k, item);
+    } else if (typeof v === "string") {
+      qs.set(k, v);
+    }
+  }
+  const query = qs.toString();
+  redirect(query ? `/?${query}` : "/");
 }
