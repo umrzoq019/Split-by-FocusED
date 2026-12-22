@@ -5,6 +5,7 @@ import { Flag } from "lucide-react";
 import type { DrillQuestion } from "@/types/drill";
 import { displayAnswer } from "@/lib/drill/answer";
 import { formatMath } from "@/lib/formatMath";
+import { MathText } from "./MathText";
 
 interface Props {
   q: DrillQuestion;
@@ -36,7 +37,7 @@ export const QuestionCard = memo(function QuestionCard({ q, sel, text, result, f
         {q.requires_figure && <span className="rounded bg-amber-500/15 px-1.5 text-amber-400">figure</span>}
         {flagged && <Flag className="h-3 w-3 text-amber-400" aria-label="flagged" />}
       </div>
-      <p className="whitespace-pre-wrap text-[17px] leading-relaxed text-zinc-100">{formatMath(q.stem)}</p>
+      <p className="whitespace-pre-wrap text-[17px] leading-relaxed text-zinc-100"><MathText text={q.stem} /></p>
 
       {q.question_type === "mcq" ? (
         <div className="grid gap-2" role="radiogroup">
@@ -67,7 +68,7 @@ export const QuestionCard = memo(function QuestionCard({ q, sel, text, result, f
                   {l}
                   <span className="text-zinc-600">/{i + 1}</span>
                 </span>
-                <span className="whitespace-pre-wrap text-zinc-100">{formatMath(q.choices[l])}</span>
+                <span className="whitespace-pre-wrap text-zinc-100"><MathText text={q.choices[l]} /></span>
               </button>
             );
           })}
@@ -93,7 +94,7 @@ export const QuestionCard = memo(function QuestionCard({ q, sel, text, result, f
 
       {result && (
         <p className={`font-mono text-sm ${result.correct ? "text-[var(--accent)]" : "text-red-400"}`}>
-          {result.correct ? "correct" : "wrong"} · answer {formatMath(displayAnswer(q))} · <span className="text-zinc-500">enter → next</span>
+          {result.correct ? "correct" : "wrong"} · answer <MathText text={displayAnswer(q)} /> · <span className="text-zinc-500">enter → next</span>
         </p>
       )}
     </section>
