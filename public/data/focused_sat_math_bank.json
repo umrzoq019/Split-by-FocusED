@@ -8933,31 +8933,6 @@
       "requires_figure": false
     },
     {
-      "id": "cb_advanced_math_217",
-      "source_id": "17d0e87d",
-      "source": "College Board SAT Suite Question Bank",
-      "source_file": "Math Handbook - Advanced Math @isatprep.pdf",
-      "is_official_college_board": true,
-      "exam": "SAT",
-      "section": "Math",
-      "domain": "Advanced Math",
-      "skill": "Nonlin. eq. & systems",
-      "difficulty": "Hard",
-      "question_type": "mcq",
-      "stem": "14x 7y = 2 √w + 19\nThe given equation relates the distinct positive real numbers w, x, and y. Which equation correctly expresses w in terms of x and y?",
-      "choices": {
-        "A": "w = √ x y − 19",
-        "B": "w = √ 28x 14y − 19",
-        "C": "w = ( x y )2 − 19",
-        "D": "w = ( 28x 14y )2 − 19"
-      },
-      "answer": "C",
-      "explanation": "( x\ny\n)2\n− 19\nSimplify: 14x 7y = 2x y , so 2x y = 2 √ w + 19 and x y = √ w + 19. Square: w + 19 = ( x y )2 , so w = ( x y )2 − 19.",
-      "desmos_tip": "",
-      "watch_out": "Choice D forgets to divide both sides by 2 before squaring.",
-      "requires_figure": false
-    },
-    {
       "id": "cb_advanced_math_218",
       "source_id": "d41cf4d3",
       "source": "College Board SAT Suite Question Bank",
