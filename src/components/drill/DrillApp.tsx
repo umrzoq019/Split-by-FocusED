@@ -10,6 +10,7 @@ import { Stopwatch } from "@/lib/drill/stopwatch";
 import { getFlags, getMissed, getPbs, savePb, toggleFlag, updateMissed } from "@/lib/drill/store";
 import { recordSession } from "@/lib/drill/history";
 import { orderWithCooldown, pushRecentId } from "@/lib/drill/cooldown";
+import { DEFAULT_SHORTCUTS, labelForKey, loadShortcuts, onShortcutsChange, type SplitShortcuts } from "@/lib/drill/shortcuts";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Clock } from "./Clock";
 import { ConfigBar } from "./ConfigBar";
@@ -26,6 +27,7 @@ export function DrillApp() {
   const [hydrated, setHydrated] = useState(false);
   const [missed, setMissed] = useState<Set<string>>(new Set());
   const [flags, setFlags] = useState<Set<string>>(new Set());
+  const [sc, setSc] = useState<SplitShortcuts>(DEFAULT_SHORTCUTS);
 
   const [phase, setPhase] = useState<Phase>("ready");
   const [queue, setQueue] = useState<DrillQuestion[]>([]);
@@ -50,6 +52,8 @@ export function DrillApp() {
     setCfg(loadConfig());
     setMissed(new Set(getMissed()));
     setFlags(new Set(getFlags()));
+    setSc(loadShortcuts());
+    const unsubSc = onShortcutsChange(setSc);
     setHydrated(true);
     let dead = false;
     fetch("/data/focused_sat_math_bank.json?v=6")
@@ -58,6 +62,7 @@ export function DrillApp() {
       .catch((e: Error) => !dead && setLoadErr(e.message));
     return () => {
       dead = true;
+      unsubSc();
     };
   }, []);
 
@@ -245,7 +250,14 @@ export function DrillApp() {
   };
 
   const onKey = (e: KeyboardEvent) => {
-    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.metaKey || e.ctrlKey) return;
+    if (e.altKey) {
+      if (sc.restart === "alt+r" && e.key.toLowerCase() === "r") {
+        e.preventDefault();
+        startSession();
+      }
+      return;
+    }
     const t = e.target as HTMLElement;
     const inCfg = !!t.closest?.("[data-config]");
     const k = e.key;
@@ -259,7 +271,8 @@ export function DrillApp() {
     if (k === "Tab") {
       if (inCfg || t === restartRef.current) return;
       e.preventDefault();
-      restartRef.current?.focus();
+      if (sc.restart === "tab") startSession();
+      else restartRef.current?.focus();
       return;
     }
     if (inCfg || t === restartRef.current) return;
@@ -277,17 +290,17 @@ export function DrillApp() {
     }
     const lk = k.toLowerCase();
     const inInput = t.tagName === "INPUT" || t.tagName === "TEXTAREA";
-    if (!inInput && lk === "r") {
+    if (!inInput && sc.restart === "r" && lk === "r") {
       e.preventDefault();
       startSession();
       return;
     }
     if (phase === "done" || !q) return;
-    if (!inInput && lk === "f") {
+    if (!inInput && lk === sc.flag) {
       e.preventDefault();
       return flag();
     }
-    if (!inInput && lk === "s") {
+    if (!inInput && (k === sc.skip || lk === sc.skip.toLowerCase())) {
       e.preventDefault();
       return skip();
     }
@@ -414,14 +427,14 @@ export function DrillApp() {
       </main>
 
       <footer className="flex flex-wrap items-center justify-between gap-2 pb-2 font-mono text-[11px] text-zinc-600">
-        <span>1-4/a-d pick · enter submit/next · f flag · s skip · esc pause</span>
+        <span>1-4/a-d pick · enter submit/next · {sc.flag} flag · {labelForKey(sc.skip)} skip · esc pause</span>
         <button
           ref={restartRef}
           type="button"
           onClick={startSession}
           className="rounded-md border border-white/10 px-2 py-1 text-zinc-400 hover:text-zinc-100 focus:outline-none focus-visible:border-[var(--accent)] focus-visible:text-[var(--accent)]"
         >
-          tab+enter / r — restart
+          {sc.restart === "off" ? "click — restart" : `${sc.restart} — restart`}
         </button>
       </footer>
 

@@ -3,15 +3,17 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Palette } from "lucide-react";
+import { Palette, Settings } from "lucide-react";
 import { getSupabase } from "@/lib/supabase/client";
 import { SPLIT_THEMES, THEME_STORAGE_KEY, applyTheme } from "@/lib/themes";
+import { DEFAULT_SHORTCUTS, loadShortcuts, saveShortcuts, type SplitShortcuts } from "@/lib/drill/shortcuts";
 
 export function SiteHeader() {
   const pathname = usePathname();
   const [signedIn, setSignedIn] = useState(false);
-  const [open, setOpen] = useState(false);
+  const [menu, setMenu] = useState<"none" | "theme" | "settings">("none");
   const [themeId, setThemeId] = useState("focused");
+  const [sc, setSc] = useState<SplitShortcuts>(DEFAULT_SHORTCUTS);
 
   useEffect(() => {
     try {
@@ -21,6 +23,7 @@ export function SiteHeader() {
     } catch {
       applyTheme("focused");
     }
+    setSc(loadShortcuts());
 
     const sb = getSupabase();
     if (!sb) return;
@@ -40,12 +43,23 @@ export function SiteHeader() {
   const pickTheme = (id: string) => {
     setThemeId(id);
     applyTheme(id);
-    setOpen(false);
+    setMenu("none");
+  };
+
+  const updateSc = (patch: Partial<SplitShortcuts>) => {
+    const next = { ...sc, ...patch };
+    setSc(next);
+    saveShortcuts(next);
   };
 
   const navCls = (href: string) =>
     `font-mono text-xs transition-colors ${
       pathname === href ? "text-[var(--accent)]" : "opacity-60 hover:opacity-100"
+    }`;
+
+  const pillCls = (active: boolean) =>
+    `rounded px-2 py-0.5 font-mono text-[11px] transition-colors ${
+      active ? "bg-[var(--accent)] font-semibold text-black" : "bg-white/[0.06] opacity-70 hover:opacity-100"
     }`;
 
   return (
@@ -74,15 +88,23 @@ export function SiteHeader() {
         </Link>
         <button
           type="button"
-          onClick={() => setOpen((v) => !v)}
+          onClick={() => setMenu((m) => (m === "settings" ? "none" : "settings"))}
+          aria-label="Keybindings and settings"
+          className={`flex items-center transition-opacity ${menu === "settings" ? "text-[var(--accent)] opacity-100" : "opacity-60 hover:opacity-100"}`}
+        >
+          <Settings className="h-3.5 w-3.5" />
+        </button>
+        <button
+          type="button"
+          onClick={() => setMenu((m) => (m === "theme" ? "none" : "theme"))}
           aria-label="Change theme"
-          className="flex items-center gap-1 font-mono text-xs opacity-60 transition-opacity hover:opacity-100"
+          className={`flex items-center transition-opacity ${menu === "theme" ? "text-[var(--accent)] opacity-100" : "opacity-60 hover:opacity-100"}`}
         >
           <Palette className="h-3.5 w-3.5" />
         </button>
       </nav>
 
-      {open && (
+      {menu === "theme" && (
         <div
           className="absolute right-0 top-9 z-50 w-44 rounded-xl border border-white/10 p-1.5 shadow-xl"
           style={{ backgroundColor: "var(--surface, #141418)" }}
@@ -101,6 +123,53 @@ export function SiteHeader() {
               </span>
             </button>
           ))}
+        </div>
+      )}
+
+      {menu === "settings" && (
+        <div
+          className="absolute right-0 top-9 z-50 w-64 space-y-3 rounded-xl border border-white/10 p-3 shadow-xl font-mono text-xs"
+          style={{ backgroundColor: "var(--surface, #141418)" }}
+        >
+          <div className="space-y-1.5">
+            <div className="text-[10px] uppercase tracking-widest opacity-50">restart key</div>
+            <div className="flex flex-wrap gap-1">
+              {(["r", "tab", "alt+r", "off"] as const).map((k) => (
+                <button key={k} type="button" onClick={() => updateSc({ restart: k })} className={pillCls(sc.restart === k)}>
+                  {k}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="space-y-1.5">
+            <div className="text-[10px] uppercase tracking-widest opacity-50">skip key</div>
+            <div className="flex flex-wrap gap-1">
+              {(["s", "n", "ArrowRight"] as const).map((k) => (
+                <button key={k} type="button" onClick={() => updateSc({ skip: k })} className={pillCls(sc.skip === k)}>
+                  {k === "ArrowRight" ? "→" : k}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="space-y-1.5">
+            <div className="text-[10px] uppercase tracking-widest opacity-50">flag key</div>
+            <div className="flex flex-wrap gap-1">
+              {(["f", "b", "g"] as const).map((k) => (
+                <button key={k} type="button" onClick={() => updateSc({ flag: k })} className={pillCls(sc.flag === k)}>
+                  {k}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="flex items-center justify-between border-t border-white/10 pt-2">
+            <span className="opacity-75">auto-next (650ms)</span>
+            <button type="button" onClick={() => updateSc({ autoAdvance: !sc.autoAdvance })} className={pillCls(sc.autoAdvance)}>
+              {sc.autoAdvance ? "on" : "off"}
+            </button>
+          </div>
         </div>
       )}
     </header>
