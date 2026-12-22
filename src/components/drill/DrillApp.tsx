@@ -1,8 +1,10 @@
 "use client";
 
+import { loadBank } from "@/lib/drill/loadRemoteBank";
+
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Flag, Pause } from "lucide-react";
-import type { AnswerRecord, BankFile, DrillConfig, DrillQuestion } from "@/types/drill";
+import type { AnswerRecord, DrillConfig, DrillQuestion } from "@/types/drill";
 import { buildQueue, filterBase, prepareBank, subtopicCounts } from "@/lib/drill/pool";
 import { checkAnswer } from "@/lib/drill/answer";
 import { DEFAULT_CONFIG, fmtLimit, loadConfig, pbKey, sanitize, saveConfig } from "@/lib/drill/config";
@@ -56,8 +58,7 @@ export function DrillApp() {
     const unsubSc = onShortcutsChange(setSc);
     setHydrated(true);
     let dead = false;
-    fetch("/data/focused_sat_math_bank.json?v=7")
-      .then((r) => (r.ok ? (r.json() as Promise<BankFile>) : Promise.reject(new Error(`HTTP ${r.status}`))))
+    loadBank()
       .then((f) => !dead && setBank(prepareBank(f)))
       .catch((e: Error) => !dead && setLoadErr(e.message));
     return () => {
