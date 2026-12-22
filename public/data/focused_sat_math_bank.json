@@ -84,7 +84,7 @@
       "skill": "Lin. eq., 1 var.",
       "difficulty": "Medium",
       "question_type": "spr",
-      "stem": "1 3 (x + 6) − 1 2 (x + 6) = −8\nWhat value of x is the solution to the given equation?",
+      "stem": "1/3 (x + 6) − 1/2 (x + 6) = −8\nWhat value of x is the solution to the given equation?",
       "choices": {},
       "answer": "42",
       "explanation": "Combine:\n(\n1\n3 − 1 2\n)\n(x + 6) = − 1 6 (x + 6) = −8. So x + 6 = 48 and x = 42.",
@@ -151,8 +151,8 @@
       "question_type": "mcq",
       "stem": "If 2(5x) = 6, what is the value of 5x?",
       "choices": {
-        "A": "4 5",
-        "B": "5 3",
+        "A": "4/5",
+        "B": "5/3",
         "C": "3",
         "D": "4"
       },
@@ -177,8 +177,8 @@
       "stem": "If 4x − 1 2 = −5, what is the value of 8x − 1?",
       "choices": {
         "A": "2",
-        "B": "− 9 8",
-        "C": "− 5 2",
+        "B": "− 9/8",
+        "C": "− 5/2",
         "D": "−10"
       },
       "answer": "D",
@@ -579,7 +579,7 @@
       "skill": "Lin. eq., 2 var.",
       "difficulty": "Medium",
       "question_type": "spr",
-      "stem": "What is the slope of the graph of y = 1 4 (27x + 15) + 7x in the xy-plane?",
+      "stem": "What is the slope of the graph of y = 1/4 (27x + 15) + 7x in the xy-plane?",
       "choices": {},
       "answer": "55 4 or 13.75",
       "explanation": "Distribute and combine the x-terms:\ny = 27 4 x + 15 4 + 7x = 27 4 x + 28 4 x + 15 4 = 55 4 x + 15 4 .\nThe slope is 55 4 = 13.75.",
@@ -602,8 +602,8 @@
       "stem": "What is the slope of the graph of 10x − 5y = −12 in the xy-plane?",
       "choices": {
         "A": "−2",
-        "B": "− 5 6",
-        "C": "5 6",
+        "B": "− 5/6",
+        "C": "5/6",
         "D": "2"
       },
       "answer": "D",
@@ -624,7 +624,7 @@
       "skill": "Lin. eq., 2 var.",
       "difficulty": "Medium",
       "question_type": "spr",
-      "stem": "What is the slope of the graph of y = 1 3 (29x + 10) + 5x in the xy-plane?",
+      "stem": "What is the slope of the graph of y = 1/3 (29x + 10) + 5x in the xy-plane?",
       "choices": {},
       "answer": "44 3 (or 14.66, 14.67)",
       "explanation": "29\n3 x + 10 3 + 5x = 29+15 3 x + 10 3 . Slope 44 3 .",
@@ -717,8 +717,8 @@
       "stem": "Line k is defined by y = 7x + 1 8 . Line j is perpendicular to line k in the xy-plane. What is the slope of line j?",
       "choices": {
         "A": "−8",
-        "B": "− 1 7",
-        "C": "1 8",
+        "B": "− 1/7",
+        "C": "1/8",
         "D": "7"
       },
       "answer": "B",
@@ -741,8 +741,8 @@
       "question_type": "mcq",
       "stem": "Line r is defined by the equation 4x − 9y = 3. Line s is parallel to line r in the xy-plane. What is the slope of line s?",
       "choices": {
-        "A": "9 4",
-        "B": "4 9",
+        "A": "9/4",
+        "B": "4/9",
         "C": "−4",
         "D": "−9"
       },
@@ -812,8 +812,8 @@
       "stem": "Line p is defined by 2y + 18x = 9. Line r is perpendicular to line p in the xy-plane. What is the slope of line r?",
       "choices": {
         "A": "−9",
-        "B": "− 1 9",
-        "C": "1 9",
+        "B": "− 1/9",
+        "C": "1/9",
         "D": "9"
       },
       "answer": "C",
@@ -899,7 +899,7 @@
       "skill": "Lin. eq., 2 var.",
       "difficulty": "Hard",
       "question_type": "mcq",
-      "stem": "To earn money for college, Avery works two part-time jobs: A and B. She earns $10 per hour working at job A and $20 perhourworkingatjobB.Inoneweek,Averyearnedatotalof s dollars for working at the two part-time jobs. The graph below represents all possible combinations of numbers of hours Avery could have worked at the two jobs to earn s dollars. What is the value of s?\n5 10 15 20\nHours at job A\nHours at job B",
+      "stem": "To earn money for college, Avery works two part-time jobs: A and B. She earns $10 per hour working at job A and $20 perhourworkingatjobB.Inoneweek,Avery earned a total of s dollars for working at the two part-time jobs. The graph below represents all possible combinations of numbers of hours Avery could have worked at the two jobs to earn s dollars. What is the value of s?\n5 10 15 20\nHours at job A\nHours at job B",
       "choices": {
         "A": "128",
         "B": "160",
@@ -1141,9 +1141,9 @@
       "question_type": "mcq",
       "stem": "x y −18 −48\n7 52\nThe table shows two values of x and their corresponding values of y. In the xy-plane, the graph of the linear equation representing this relationship passes through the point\n( 1 7, a ) . What is the value of a?",
       "choices": {
-        "A": "− 4 11",
+        "A": "− 4/11",
         "B": "− 4 77",
-        "C": "4 7",
+        "C": "4/7",
         "D": "172 7"
       },
       "answer": "D",
@@ -1234,7 +1234,7 @@
       "skill": "Lin. eq., 2 var.",
       "difficulty": "Medium",
       "question_type": "mcq",
-      "stem": "At a state fair, attendees can win tokens that are worth a different number of points depending ontheshape. Oneattendeewon S square tokens and C circle tokens worth a total of 1,120 points.\nThe equation 80S + 90C = 1,120 represents this situation. How many more points is a circle token worth than a square token?",
+      "stem": "At a state fair, attendees can win tokens that are worth a different number of points depending on the shape. Oneattendeewon S square tokens and C circle tokens worth a total of 1,120 points.\nThe equation 80S + 90C = 1,120 represents this situation. How many more points is a circle token worth than a square token?",
       "choices": {
         "A": "950",
         "B": "90",
@@ -1623,8 +1623,8 @@
       "choices": {
         "A": "1",
         "B": "2",
-        "C": "1 4",
-        "D": "9 4"
+        "C": "1/4",
+        "D": "9/4"
       },
       "answer": "B",
       "explanation": "f (9) = 4 and f (1) = 2, so the difference is 2. (Slope 1 4 times ∆x = 8.)",
@@ -2219,7 +2219,7 @@
       "skill": "Lin. functions",
       "difficulty": "Medium",
       "question_type": "mcq",
-      "stem": "y = 18 − 5x\nThe equation above represents the speed y, in feet per second, of Sheila's bicycle x seconds after she applied the brakes at the end of a ride. If the equation is graphed in the xy-plane, which of the following is the best interpretation of the x-coordinate of the line's x-intercept in the context of the problem?\nA The speed of Sheila's bicycle, in feet per second, before Sheila applied the brakes\nB The number of feet per second the speed of Sheila's bicycle decreased each second after\nSheila applied the brakes\nC The number of seconds it took from the time Sheila began applying the brakes until the bicycle came to a complete stop\nD The number of feet Sheila's bicycle traveled from the time she began applying the brakes until the bicycle came to a complete stop x y O\nThe graph represents the total charge, in dollars, by an electrician for x hours of work. The electricianchargesaonetimefeeplusanhourlyrate. What is the best interpretation of the slope of the graph?",
+      "stem": "y = 18 − 5x\nThe equation above represents the speed y, in feet per second, of Sheila's bicycle x seconds after she applied the brakes at the end of a ride. If the equation is graphed in the xy-plane, which of the following is the best interpretation of the x-coordinate of the line's x-intercept in the context of the problem?\nA The speed of Sheila's bicycle, in feet per second, before Sheila applied the brakes\nB The number of feet per second the speed of Sheila's bicycle decreased each second after\nSheila applied the brakes\nC The number of seconds it took from the time Sheila began applying the brakes until the bicycle came to a complete stop\nD The number of feet Sheila's bicycle traveled from the time she began applying the brakes until the bicycle came to a complete stop x y O\nThe graph represents the total charge, in dollars, by an electric i an for x hours of work. The electric i an charges a onetime fee plus an hourly rate. What is the best interpretation of the slope of the graph?",
       "choices": {
         "A": "The electrician's hourly rate",
         "B": "The electrician's onetime fee",
@@ -2439,7 +2439,7 @@
       "skill": "Lin. functions",
       "difficulty": "Hard",
       "question_type": "mcq",
-      "stem": "A yoga studio is offering a deal where the first session is free, the second session is half off the regularprice,andtheremainingsessionsareattheregularprice. Iftheregularpriceofasession is $25.40, which function f gives the total cost, in dollars, of purchasing x sessions using this deal, where x ≥ 2?",
+      "stem": "A yoga studio is offering a deal where the first session is free, the second session is half off the regular price,andtheremainingsessionsareattheregularprice. If the regular price of a session is $25.40, which function f gives the total cost, in dollars, of purchasing x sessions using this deal, where x ≥ 2?",
       "choices": {
         "A": "f (x) = 25.40(x − 1) + 12.70",
         "B": "f (x) = 25.40(x − 2) + 12.70",
@@ -2724,7 +2724,7 @@
       "skill": "Lin. functions",
       "difficulty": "Medium",
       "question_type": "mcq",
-      "stem": "Macronutrient Food calories | Kilojoules\nProtein 4.0 | 16.7\nFat 9.0 | 37.7\nCarbohydrate 4.0 | 16.7\nThe table above gives the typical amounts of energy per gram, expressed in both food calories and kilojoules,ofthethreemacronutrientsinfood. If x food calories is equivalent to k kilojoules, of the following, which best represents the relationship between x and k?",
+      "stem": "Macronutrient Food calories | Kilojoules\nProtein 4.0 | 16.7\nFat 9.0 | 37.7\nCarbohydrate 4.0 | 16.7\nThe table above gives the typical amounts of energy per gram, expressed in both food calories and kilojoules,of the three macronutrient sin food. If x food calories is equivalent to k kilojoules, of the following, which best represents the relationship between x and k?",
       "choices": {
         "A": "k = 0.24x",
         "B": "k = 4.2x",
@@ -2769,7 +2769,7 @@
       "skill": "Lin. functions",
       "difficulty": "Hard",
       "question_type": "spr",
-      "stem": "For a particular car, the linear function f gives the predicted power, in brake horsepower (bhp), for engine speeds between 1,000 revolutions per minute (rpm) and 6,000 rpm. According to this function, the car's predicted power is 433 bhp at an engine speed of 3,331 rpm and 600 bhp at an engine speed of 4,500 rpm. The equation f (x) = 1 7 (x − a) + 433 defines f, where x is the engine speed, in rpm, and a is a constant. What is the value of a?",
+      "stem": "For a particular car, the linear function f gives the predicted power, in brake horsepower (bhp), for engine speeds between 1,000 revolutions per minute (rpm) and 6,000 rpm. According to this function, the car's predicted power is 433 bhp at an engine speed of 3,331 rpm and 600 bhp at an engine speed of 4,500 rpm. The equation f (x) = 1/7 (x − a) + 433 defines f, where x is the engine speed, in rpm, and a is a constant. What is the value of a?",
       "choices": {},
       "answer": "3331",
       "explanation": "f (3331) = 433. Substitute into f (x) = 1 7 (x − a) + 433:\n1\n7 (3331 − a) + 433 = 433 =⇒ 3331 − a = 0 =⇒ a = 3331.\nThe equation is in point-slope form: it passes through (a, 433).\n136 SOL\nSolutions\nCheck the slope: 600−433 4500−3331 = 167 1169 = 1 7 . ✓",
@@ -2809,7 +2809,7 @@
       "skill": "Lin. functions",
       "difficulty": "Hard",
       "question_type": "spr",
-      "stem": "The equation h = 9(v−273.15) 5 + 32 gives the corresponding temperature h, in degrees Fahrenheit, of any substance that has a temperature of v kelvins, where v > 0. If a substance has a temper- ature of 467.33 degrees Fahrenheit, what is the corresponding temperature, in kelvins, of this substance?\nUnit 4\nSystemsofLinear\nEquations 4\nInthisunit\nSubstitution ...................................................... 60\nElimination ....................................................... 63\nGo straight to the target expression .............................. 65\nModel with a count and a value .................................. 67\nGraphs and known intersection points ........................... 70",
+      "stem": "The equation h = 9(v−273.15) 5 + 32 gives the corresponding temperature h, in degrees Fahrenheit, of any substance that has a temperature of v kelvins, where v > 0. If a substance has a temper- ature of 467.33 degrees Fahrenheit, what is the corresponding temperature, in kelvins, of this substance?\nUnit 4\nSystems of Linear\nEquations 4\nInthisunit\nSubstitution ...................................................... 60\nElimination ....................................................... 63\nGo straight to the target expression .............................. 65\nModel with a count and a value .................................. 67\nGraphs and known intersection points ........................... 70",
       "choices": {},
       "answer": "515",
       "explanation": "Substitute h = 467.33 and undo the operations in reverse order:\n9(v − 273.15)\n5 + 32 = 467.33\n9(v − 273.15)\n5 = 435.33\nv − 273.15 = 435.33 · 5 9 = 241.85\nv = 515.",
@@ -3042,8 +3042,8 @@
       "stem": "−3x + 21px = 84\nIn the given equation, p is a constant. The equation has no solution. What is the value of p?",
       "choices": {
         "A": "0",
-        "B": "1 7",
-        "C": "4 3",
+        "B": "1/7",
+        "C": "4/3",
         "D": "4"
       },
       "answer": "B",
@@ -3334,7 +3334,7 @@
       "skill": "Inequalities",
       "difficulty": "Hard",
       "question_type": "mcq",
-      "stem": "A team hosting an event to raise money for new uniforms plans to sell at least 140 tickets before this event and at least 220 tickets during this event to raise a total of at least $5,820 from all tickets sold. The price of a ticket during this event is $3 less than the price of a ticket before this event. Which inequality represents this situation, where x is the price, in dollars, of a ticketsold during this event?",
+      "stem": "A team hosting an event to raise money for new uniforms plans to sell at least 140 tickets before this event and at least 220 tickets during this event to raise a total of at least $5,820 from all tickets sold. The price of a ticket during this event is $3 less than the price of a ticket before this event. Which inequality represents this situation, where x is the price, in dollars, of a ticket sold during this event?",
       "choices": {
         "A": "140(x + 3) + 220x ≤ 5,820",
         "B": "140(x + 3) + 220x ≥ 5,820",
@@ -3429,7 +3429,7 @@
       "skill": "Inequalities",
       "difficulty": "Medium",
       "question_type": "mcq",
-      "stem": "InNorthAmerica, thestandardwidthofaparkingspaceisatleast7.5feet and no more than9.0\nfeet. Arestaurantownerrecentlyresurfacedtherestaurant'sparkinglotandwantstodetermine the number of parking spaces, n, in the parking lot that could be placed perpendicular to a curb that is 135 feet long, based on the standard width of a parking space. Which of the following describes all the possible values of n?",
+      "stem": "InNorthAmerica, the standard width of a parking space is at least7.5feet and no more than9.0\nfeet. Arestaurantownerrecentlyresurfacedtherestaurant'sparkinglotandwantstodetermine the number of parking spaces, n, in the parking lot that could be placed perpendicular to a curb that is 135 feet long, based on the standard width of a parking space. Which of the following describes all the possible values of n?",
       "choices": {
         "A": "18 ≤ n ≤ 135",
         "B": "7.5 ≤ n ≤ 9",
@@ -3954,7 +3954,7 @@
       "skill": "Inequalities",
       "difficulty": "Medium",
       "question_type": "spr",
-      "stem": "Anumber x isatmost 17 lessthan 5 times the value of y. Ifthevalueof y is 3,what is the greatest possible value of x?",
+      "stem": "Anumber x isatmost 17 lessthan 5 times the value of y. If the value of y is 3,what is the greatest possible value of x?",
       "choices": {},
       "answer": "−2",
       "explanation": "x ≤ 5y − 17 = 15 − 17 = −2. Greatest value: −2.",
@@ -4139,7 +4139,7 @@
       "skill": "Lin. functions",
       "difficulty": "Medium",
       "question_type": "mcq",
-      "stem": "w(t) = 300 − 4t\nThefunction w models the volume of liquid, inmilliliters, inacontainer t secondsafteritbegins draining from a hole at the bottom. According to the model, what is the predicted volume, in milliliters, draining from the container each second?",
+      "stem": "w(t) = 300 − 4t\nThefunction w models the volume of liquid, in milliliters, in a container t seconds after it begins draining from a hole at the bottom. According to the model, what is the predicted volume, in milliliters, draining from the container each second?",
       "choices": {
         "A": "300",
         "B": "296",
@@ -4166,7 +4166,7 @@
       "question_type": "mcq",
       "stem": "Line k is defined by y = 17 7 x + 4. Line j is parallel to line k in the xy-plane. What is the slope of line j?",
       "choices": {
-        "A": "7 17",
+        "A": "7/17",
         "B": "17 7",
         "C": "4",
         "D": "17 y = 4x + 1 4y = 15x − 8 The solution to the given system of equations is (x, y). What is the value of x − y?"
@@ -4284,7 +4284,7 @@
       "skill": "Lin. functions",
       "difficulty": "Medium",
       "question_type": "mcq",
-      "stem": "Thepressureexertedonascubadiveratsealevelis 14.70 pounds per square inch(psi). Foreach foot the scuba diver descends below sea level, the pressure exerted on the scuba diver increases by 0.44 psi. What is the total pressure, in psi, exerted on the scuba diver at 105 feet below sea level?",
+      "stem": "The pressure exerted on a scuba diver at sea level is 14.70 pounds per square inch(psi). Foreach foot the scuba diver descends below sea level, the pressure exerted on the scuba diver increases by 0.44 psi. What is the total pressure, in psi, exerted on the scuba diver at 105 feet below sea level?",
       "choices": {
         "A": "60.90",
         "B": "31.50",
@@ -4524,7 +4524,7 @@
       "skill": "Lin. functions",
       "difficulty": "Hard",
       "question_type": "mcq",
-      "stem": "F(x) = 9 5 (x − 273.15) + 32\nThe function F gives the temperature, in degrees Fahrenheit, that corresponds to a temperature of x kelvins. If a temperature increased by 2.10 kelvins, by how much did the temperature increase, in degrees Fahrenheit?",
+      "stem": "F(x) = 9/5 (x − 273.15) + 32\nThe function F gives the temperature, in degrees Fahrenheit, that corresponds to a temperature of x kelvins. If a temperature increased by 2.10 kelvins, by how much did the temperature increase, in degrees Fahrenheit?",
       "choices": {
         "A": "3.78",
         "B": "35.78",
@@ -5709,7 +5709,7 @@
       "skill": "Equiv. expressions",
       "difficulty": "Hard",
       "question_type": "mcq",
-      "stem": "The expression 1 3 x2 − 2 can be rewritten as 1 3 (x − k)(x + k), where k is a positive constant.\nWhat is the value of k?",
+      "stem": "The expression 1 3 x2 − 2 can be rewritten as 1/3 (x − k)(x + k), where k is a positive constant.\nWhat is the value of k?",
       "choices": {
         "A": "2",
         "B": "6",
@@ -5866,10 +5866,10 @@
       "question_type": "mcq",
       "stem": "(5x + 4)(2x − 5) = 0\nWhich of the following is a solution to the given equation?",
       "choices": {
-        "A": "− 5 2",
-        "B": "− 5 4",
-        "C": "− 4 5",
-        "D": "− 2 5"
+        "A": "− 5/2",
+        "B": "− 5/4",
+        "C": "− 4/5",
+        "D": "− 2/5"
       },
       "answer": "C",
       "explanation": "5x + 4 = 0 gives x = − 4 5 ; 2x − 5 = 0 gives x = 5 2 . Only − 4 5 is a choice.",
@@ -5936,7 +5936,7 @@
       "question_type": "mcq",
       "stem": "5x2 − 37x − 24 = 0\nWhat is the positive solution to the given equation?",
       "choices": {
-        "A": "3 5",
+        "A": "3/5",
         "B": "3",
         "C": "8",
         "D": "37"
@@ -6114,7 +6114,7 @@
       "skill": "Nonlin. functions",
       "difficulty": "Hard",
       "question_type": "spr",
-      "stem": "Alandscaperisdesigningarectangulargarden. The length of the garden is to be 5 feetlonger than the width. If the area of the garden will be 104 square feet, what will be the length, in feet, of the garden?",
+      "stem": "Alandscaperisdesigningarectangulargarden. The length of the garden is to be 5 feet longer than the width. If the area of the garden will be 104 square feet, what will be the length, in feet, of the garden?",
       "choices": {},
       "answer": "13",
       "explanation": "With width w: w(w + 5) = 104, so w2 + 5w − 104 = 0 and (w + 13)(w − 8) = 0. So w = 8 and the\nlength is 13.",
@@ -6272,7 +6272,7 @@
       "stem": "57x2 + (57b + a)x + ab = 0\nIn the given equation, a and b are positive constants. The product of the solutions to the given equation is kab, where k is a constant. What is the value of k?",
       "choices": {
         "A": "1 57",
-        "B": "1 19",
+        "B": "1/19",
         "C": "1",
         "D": "57"
       },
@@ -6574,7 +6574,7 @@
         "A": "− 481 4",
         "B": "−100",
         "C": "− 319 4",
-        "D": "− 9 2"
+        "D": "− 9/2"
       },
       "answer": "C",
       "explanation": "Ahorizontallinemeetsaparabolaonceonlyatthevertex. Thevertexisat x = 9 2 : y = − 81 4 + 81 2 − 100 =\n− 319 4 .",
@@ -6784,7 +6784,7 @@
       "skill": "Nonlin. eq. & systems",
       "difficulty": "Hard",
       "question_type": "spr",
-      "stem": "−x2 + bx − 676 = 0\nIn the given equation, b is a positive integer. The equation has no real solution. What is the greatest possible value of b?\n3UNIT THREE\nParabolasandQuadraticFunctions",
+      "stem": "−x2 + bx − 676 = 0\nIn the given equation, b is a positive integer. The equation has no real solution. What is the greatest possible value of b?",
       "choices": {},
       "answer": "51",
       "explanation": "No real solution means a negative discriminant: b2 − 4(−1)(−676) = b2 − 2,704 < 0, so b < 52. The\ngreatest integer is 51.",
@@ -7109,7 +7109,7 @@
         "A": "−266",
         "B": "−19",
         "C": "− 33 2",
-        "D": "− 5 2"
+        "D": "− 5/2"
       },
       "answer": "D",
       "explanation": "The zeros are 14 and −19; the vertex is halfway: 14+(−19) 2 = − 5 2 .",
@@ -7269,7 +7269,7 @@
       "skill": "Nonlin. functions",
       "difficulty": "Medium",
       "question_type": "mcq",
-      "stem": "h(t) = −16t2 + b\nThefunction h estimates an object'sheight, infeet, above the ground t seconds after the object isdropped,where b isaconstant. The function estimates that the object is 3,364 feetabovethe ground when it is dropped at t = 0. Approximately how many seconds after being dropped does the function estimate the object will hit the ground?",
+      "stem": "h(t) = −16t2 + b\nThefunction h estimates an object'sheight, infeet, above the ground t seconds after the object isdropped,where b isaconstant. The function estimates that the object is 3,364 feet above the ground when it is dropped at t = 0. Approximately how many seconds after being dropped does the function estimate the object will hit the ground?",
       "choices": {
         "A": "7.25",
         "B": "14.50",
@@ -7344,7 +7344,7 @@
       "skill": "Nonlin. functions",
       "difficulty": "Hard",
       "question_type": "mcq",
-      "stem": "Thefunction f (x) = 1 9 (x − 7)2 + 3 gives a metal ball'sheightabovetheground f (x),ininches, x seconds after it started moving on a track, where 0 ≤ x ≤ 10. Which of the following is the best interpretation of the vertex of the graph of y = f (x) in the xy-plane?",
+      "stem": "Thefunction f (x) = 1/9 (x − 7)2 + 3 gives a metal ball'sheight above the ground f (x),ininches, x seconds after it started moving on a track, where 0 ≤ x ≤ 10. Which of the following is the best interpretation of the vertex of the graph of y = f (x) in the xy-plane?",
       "choices": {
         "A": "The metal ball's minimum height was 3 inches above the ground.",
         "B": "The metal ball's minimum height was 7 inches above the ground.",
@@ -7419,7 +7419,7 @@
       "skill": "Nonlin. functions",
       "difficulty": "Hard",
       "question_type": "mcq",
-      "stem": "When the quadratic function f is graphed in the xy-plane,where y = f (x),itsvertexis (−3, 6).\nOne of the x-intercepts of this graph is\n( − 17 4, 0 ) . What is the other x-intercept of the graph?",
+      "stem": "When the quadratic function f is graphed in the xy-plane,where y = f (x),its vertex is (−3, 6).\nOne of the x-intercepts of this graph is\n( − 17 4, 0 ) . What is the other x-intercept of the graph?",
       "choices": {
         "A": "( − 29 4 , 0 )",
         "B": "( − 7 4 , 0 )",
@@ -7534,7 +7534,7 @@
       "skill": "Nonlin. functions",
       "difficulty": "Hard",
       "question_type": "spr",
-      "stem": "The quadratic function g models the depth, in meters, below the surface of the water of a seal t minutes after the seal entered the water during a dive. The function estimates that the sealreached its maximum depth of 302.4 meters 6 minutes after it entered the waterand then reached the surface of the water 12 minutes after it entered the water. Based on the function, what was the estimated depth, to the nearest meter, of the seal 10 minutes after it entered the water?",
+      "stem": "The quadratic function g models the depth, in meters, below the surface of the water of a seal t minutes after the seal entered the water during a dive. The function estimates that the seal reached its maximum depth of 302.4 meters 6 minutes after it entered the waterand then reached the surface of the water 12 minutes after it entered the water. Based on the function, what was the estimated depth, to the nearest meter, of the seal 10 minutes after it entered the water?",
       "choices": {},
       "answer": "168",
       "explanation": "Vertex form: g(t) = k(t − 6)2 + 302.4. From g(12) = 36k + 302.4 = 0, k = −8.4. Then g(10) =\n−8.4(16) + 302.4 = 168.",
@@ -8304,7 +8304,7 @@
       "skill": "Nonlin. functions",
       "difficulty": "Medium",
       "question_type": "mcq",
-      "stem": "x y\n1 11\n2 19\n3 a\nThe table shows three values of x and their corresponding values of y for the equation y = 4(2)x + 3. In the table, a is a constant. What is the value of a?\nA 67 B 35 C 32 D 27\n66 2 3 4 5 x y\nThe graph gives the estimated population y,inthousands,ofatown x yearssince 2003,where\n0 ≤ x ≤ 5. Which of the following best describes the increase in the estimated population from x = 0 to x = 1?",
+      "stem": "x y\n1 11\n2 19\n3 a\nThe table shows three values of x and their corresponding values of y for the equation y = 4(2)x + 3. In the table, a is a constant. What is the value of a?\nA 67 B 35 C 32 D 27\n66 2 3 4 5 x y\nThe graph gives the estimated population y,in thousands,ofatown x years since 2003,where\n0 ≤ x ≤ 5. Which of the following best describes the increase in the estimated population from x = 0 to x = 1?",
       "choices": {
         "A": "The estimated population at x = 1 is 0.5 times the estimated population at x = 0.",
         "B": "The estimated population at x = 1 is 1.5 times the estimated population at x = 0.",
@@ -8731,8 +8731,8 @@
       "question_type": "mcq",
       "stem": "The function h is defined by h(x) = ax + b, where a and b are positive constants. The graph of y = h(x) in the xy-plane passes through the points (0, 10) and\n( −2, 325 36 ) . What is the value of ab?",
       "choices": {
-        "A": "1 4",
-        "B": "1 2",
+        "A": "1/4",
+        "B": "1/2",
         "C": "54",
         "D": "60"
       },
@@ -8969,7 +8969,7 @@
       "skill": "Nonlin. functions",
       "difficulty": "Hard",
       "question_type": "mcq",
-      "stem": "Thefunction f isdefinedby f (x) = a √x + b,where a and b areconstants. Inthe xy-plane,the graph of y = f (x) passes through the point (−24, 0), and f (24) < 0. Which of the following must be true?",
+      "stem": "Thefunction f is defined by f (x) = a √x + b,where a and b areconstants. Inthe xy-plane,the graph of y = f (x) passes through the point (−24, 0), and f (24) < 0. Which of the following must be true?",
       "choices": {
         "A": "f (0) = 24",
         "B": "f (0) = −24",
@@ -9123,31 +9123,6 @@
       "requires_figure": false
     },
     {
-      "id": "cb_advanced_math_231",
-      "source_id": "fc3dfa26",
-      "source": "College Board SAT Suite Question Bank",
-      "source_file": "Math Handbook - Advanced Math @isatprep.pdf",
-      "is_official_college_board": true,
-      "exam": "SAT",
-      "section": "Math",
-      "domain": "Advanced Math",
-      "skill": "Nonlin. eq. & systems",
-      "difficulty": "Hard",
-      "question_type": "mcq",
-      "stem": "4x2\nx2 − 9 − 2x x + 3 = 1 x − 3\nWhat value of x satisfies the equation above?",
-      "choices": {
-        "A": "−3",
-        "B": "− 1 2",
-        "C": "1 2",
-        "D": "3"
-      },
-      "answer": "C",
-      "explanation": "Multiply by (x + 3)(x − 3): 4x2 − 2x(x − 3) = x + 3, so 2x2 + 5x − 3 = 0 and (2x − 1)(x + 3) = 0.\nx = −3 makes denominators 0, so x = 1 2 .",
-      "desmos_tip": "Graph both sides: they meet only at x = 0.5.",
-      "watch_out": "−3 solves the cleared equation but is not allowed in the original.",
-      "requires_figure": false
-    },
-    {
       "id": "cb_advanced_math_232",
       "source_id": "b0543157",
       "source": "College Board SAT Suite Question Bank",
@@ -9209,7 +9184,7 @@
       "skill": "Nonlin. functions",
       "difficulty": "Hard",
       "question_type": "spr",
-      "stem": "The function g is defined by g(x) = |x| a − 14, where a < 0. What is the product of g(15a) and g(7a)?\n88 UNIT SIX\nFunctionsandNonlinearSystems",
+      "stem": "The function g is defined by g(x) = |x| a − 14, where a < 0. What is the product of g(15a) and g(7a)?",
       "choices": {},
       "answer": "609",
       "explanation": "Since a < 0, |15a| = −15a, so g(15a) = −15a a − 14 = −29. Likewise g(7a) = −7 − 14 = −21. The\nproduct is (−29)(−21) = 609.",
@@ -9232,7 +9207,7 @@
       "stem": "The function p is defined by p(n) = 7n3. What is the value of n when p(n) is equal to 56?",
       "choices": {
         "A": "2",
-        "B": "8 3",
+        "B": "8/3",
         "C": "7",
         "D": "8"
       },
@@ -10198,31 +10173,6 @@
       "requires_figure": true
     },
     {
-      "id": "cb_advanced_math_293",
-      "source_id": "4661e2a9",
-      "source": "College Board SAT Suite Question Bank",
-      "source_file": "Math Handbook - Advanced Math @isatprep.pdf",
-      "is_official_college_board": true,
-      "exam": "SAT",
-      "section": "Math",
-      "domain": "Advanced Math",
-      "skill": "Nonlin. eq. & systems",
-      "difficulty": "Hard",
-      "question_type": "mcq",
-      "stem": "x − y = 1\nx + y = x2 − 3\nWhich ordered pair is a solution to the system of equations above?",
-      "choices": {
-        "A": "(1 + √ 3, √ 3)",
-        "B": "( √ 3, − √ 3)",
-        "C": "(1 + √ 5, √ 5)",
-        "D": "( √ 5, −1 + √ 5)"
-      },
-      "answer": "A",
-      "explanation": "√\n3,\n√\n3)\nFrom the first equation, y = x − 1. Substitute: 2x − 1 = x2 − 3, so x2 − 2x − 2 = 0 and x = 1 ± √ 3.\nWith x = 1 +\n√\n3, y =\n√\n3.",
-      "desmos_tip": "Graph x-y=1 and x+y=x^2-3: one intersection is about (2.732, 1.732), that is (1 + √ 3, √ 3). 158 S SOLUTIONS",
-      "watch_out": "Choice C satisfies x − y = 1 but not the second equation.",
-      "requires_figure": false
-    },
-    {
       "id": "cb_advanced_math_294",
       "source_id": "6aefc52b",
       "source": "College Board SAT Suite Question Bank",
@@ -10624,7 +10574,7 @@
       "skill": "Nonlin. functions",
       "difficulty": "Hard",
       "question_type": "mcq",
-      "stem": "y = 9\n( a )x+c − b\nHowmanytimes doesthe graphofthe given equation inthe xy-planecrossthe x-axis, where a, b, and c are positive constants such that a > 7 and b > c?",
+      "stem": "y = 9\n( a )x+c − b\nHow many times doesthe graph of the given equation inthe xy-planecrossthe x-axis, where a, b, and c are positive constants such that a > 7 and b > c?",
       "choices": {
         "A": "Zero",
         "B": "One",
@@ -10774,7 +10724,7 @@
       "skill": "Nonlin. eq. & systems",
       "difficulty": "Hard",
       "question_type": "spr",
-      "stem": "1 7 (x − k) ( 16 − x2) = 0\nIn the given equation, k is a positive constant. The sum of the solutions to the equation is 59.\nWhat is the value of k?",
+      "stem": "1/7 (x − k) ( 16 − x2) = 0\nIn the given equation, k is a positive constant. The sum of the solutions to the equation is 59.\nWhat is the value of k?",
       "choices": {},
       "answer": "59",
       "explanation": "The solutions are k, 4 and −4 (from 16 − x2 = 0). Their sum is k + 4 − 4 = k, so k = 59.",
@@ -10936,9 +10886,9 @@
       "question_type": "mcq",
       "stem": "1 x2 + 10x + 25 = 4\nIf x is a solution to the given equation, which of the following is a possible value of x + 5?",
       "choices": {
-        "A": "1 2",
-        "B": "5 2",
-        "C": "9 2",
+        "A": "1/2",
+        "B": "5/2",
+        "C": "9/2",
         "D": "11 2"
       },
       "answer": "A",
@@ -11289,7 +11239,7 @@
         "A": "−130",
         "B": "−13",
         "C": "− 23 2",
-        "D": "− 3 2"
+        "D": "− 3/2"
       },
       "answer": "D",
       "explanation": "The zeros are 10 and −13; the vertex is halfway: 10+(−13) 2 = − 3 2 .",
@@ -11379,7 +11329,7 @@
       "skill": "Nonlin. functions",
       "difficulty": "Hard",
       "question_type": "spr",
-      "stem": "A submersible device is used for ocean research. The function g(x) = − 1 55 (x + 19)(x − 35)\ngives the depth below the surface of the ocean,inmeters,ofthesubmersibledevice x minutes after collecting a sample, where x > 0. How many minutes after collecting the sample did it take for the submersible device to reach the surface of the ocean?",
+      "stem": "A submersible device is used for ocean research. The function g(x) = − 1 55 (x + 19)(x − 35)\ngives the depth below the surface of the ocean,inmeters,of the submersible device x minutes after collecting a sample, where x > 0. How many minutes after collecting the sample did it take for the submersible device to reach the surface of the ocean?",
       "choices": {},
       "answer": "35",
       "explanation": "At the surface the depth is 0: (x + 19)(x − 35) = 0, so x = −19 or x = 35. With x > 0, it takes 35\nminutes.\n164 S\nSOLUTIONS",
@@ -11424,7 +11374,7 @@
       "skill": "Nonlin. functions",
       "difficulty": "Hard",
       "question_type": "spr",
-      "stem": "h(t) = −16t2 + b\nThefunction h estimates ab all'sheight,infeet,aboveafloor t secondsaftertheballisreleased, where b is a constant. The function estimates that the ball is 19.36 feet above the floor when it is released at t = 0. How many seconds after being released does the function estimate the ball will reach the floor?",
+      "stem": "h(t) = −16t2 + b\nThefunction h estimates ab all'sheight,infeet,above a floor t seconds after the ball is released, where b is a constant. The function estimates that the ball is 19.36 feet above the floor when it is released at t = 0. How many seconds after being released does the function estimate the ball will reach the floor?",
       "choices": {},
       "answer": "1.1",
       "explanation": "b = 19.36. The floor is h = 0: 16t2 = 19.36, so t2 = 1.21 and t = 1.1.",
@@ -11569,7 +11519,7 @@
       "skill": "Lines, angles, triangles",
       "difficulty": "Medium",
       "question_type": "mcq",
-      "stem": "Inthefigure,lines m and n areparallel. If x = 6k + 13\nand y = 8k − 29, what is the value of z?",
+      "stem": "In the figure,lines m and n areparallel. If x = 6k + 13\nand y = 8k − 29, what is the value of z?",
       "choices": {
         "A": "3",
         "B": "21",
@@ -11759,7 +11709,7 @@
       "skill": "Lines, angles, triangles",
       "difficulty": "Medium",
       "question_type": "mcq",
-      "stem": "Intriangle ABC,the measure of angle A is 54◦,the measure of angle B is 90◦,and the measure of angle C is\n( k )◦ . What is the value of k?",
+      "stem": "In triangle ABC,the measure of angle A is 54◦,the measure of angle B is 90◦,and the measure of angle C is\n( k )◦ . What is the value of k?",
       "choices": {
         "A": "36",
         "B": "45",
@@ -12334,7 +12284,7 @@
       "skill": "Lines, angles, triangles",
       "difficulty": "Hard",
       "question_type": "spr",
-      "stem": "In triangle ABC, AB = BC. Points D and E lie on line segments AB and BC, respectively, such that line segments DE and AC areparallel. Point O isthemid- point of line segment DE, and the measure of ∠OAC is 30◦. Point F lies on line segment AC, and line seg- ment BF passes through point O. If AB = 81 and\nAO = BO, what is the length of line segment BE? 30◦\nA C B O F\nD E\n2UNIT TWO\nRight Triangles and\nTrigonometry",
+      "stem": "In triangle ABC, AB = BC. Points D and E lie on line segments AB and BC, respectively, such that line segments DE and AC areparallel. Point O isthemid- point of line segment DE, and the measure of ∠OAC is 30◦. Point F lies on line segment AC, and line seg- ment BF passes through point O. If AB = 81 and\nAO = BO, what is the length of line segment BE? 30◦\nA C B O F\nD E",
       "choices": {},
       "answer": "54",
       "explanation": "O is the midpoint of DE in an isosceles triangle, so BF is the line\nof symmetry and BF ⊥ AC. AO = BO makes ∠ABO = ∠BAO;\ncall it θ. In right triangle ABF: (θ + 30) + θ = 90, so θ = 30◦ and\n∠A = 60◦: ABC is equilateral. In right triangle AOF, the side\nacross from 30◦ is half the hypotenuse: OF = 1 2 AO = 1 2 BO. So\nBF = 3 2 BO, and BO BF = 2 3 . Triangle BDE is a smaller copy of BAC\nwith that scale factor: BE = 2 3 · 81 = 54.\n30◦\n30◦\n54\nA C\nB\nO\nF\nD E\nS\nSOLUTIONS\nUnit2",
@@ -12379,7 +12329,7 @@
       "skill": "Right triangles & trig.",
       "difficulty": "Medium",
       "question_type": "mcq",
-      "stem": "Oneleg of a right triangle has a length of 43.2 millimeters. The hypotenuseof the triangle has alengthof 196.8 millimeters. What is the length of the other leg of the triangle,in millimeters?",
+      "stem": "Oneleg of a right triangle has a length of 43.2 millimeters. The hypotenuse of the triangle has alengthof 196.8 millimeters. What is the length of the other leg of the triangle,in millimeters?",
       "choices": {
         "A": "43.2",
         "B": "120",
@@ -12424,7 +12374,7 @@
       "skill": "Right triangles & trig.",
       "difficulty": "Hard",
       "question_type": "spr",
-      "stem": "and the length of side QR is 4.\nWhat is the length of side RS?\n57 Arighttrianglehaslegswithlengthsof 24 centimeters and 21 centimeters. If the length of this triangle's hypotenuse, in centimeters, can be written in the form 3 √d, where d is an integer, what is the value of d?",
+      "stem": "and the length of side QR is 4.\nWhat is the length of side RS?\n57 A right triangle has legs with lengths of 24 centimeters and 21 centimeters. If the length of this triangle's hypotenuse, in centimeters, can be written in the form 3 √d, where d is an integer, what is the value of d?",
       "choices": {},
       "answer": "21 29",
       "explanation": "∠D = ∠A, so sin D = sin A. tan A = 21 20 gives legs 21 and 20,\nand hypotenuse\n√\n212 + 202 = 29. So sin D = 21 29 . (The 2.9 only\nscales the sides; it does not change the angle.)\n20\n2129\nA C\nB",
@@ -12696,10 +12646,10 @@
       "question_type": "mcq",
       "stem": "In triangle XYZ, the measure of angle X is 90◦. Point W lies on segment YZ, and segment\nWX is perpendicular to segment YZ. The length of segment WY is 572, and the length of segment WX is 429. What is the value of tan Z?",
       "choices": {
-        "A": "3 5",
-        "B": "3 4",
-        "C": "4 5",
-        "D": "4 3"
+        "A": "3/5",
+        "B": "3/4",
+        "C": "4/5",
+        "D": "4/3"
       },
       "answer": "D",
       "explanation": "In the shaded right triangle XWY: tan Y = WX WY = 429 572 = 3 4 . Y\nand Z are the two acute angles of the big right triangle, so their\ntangents are reciprocals: tan Z = 4 3 .",
@@ -12719,7 +12669,7 @@
       "skill": "Right triangles & trig.",
       "difficulty": "Hard",
       "question_type": "spr",
-      "stem": "In right triangle XYZ, angles X and Z are acute angles. Point R lies on XZ such that YR is perpendicular to XZ. Themeasureof ∠XZY is a◦, themeasureof ∠XYR is b◦, andthelength of XY is 19. If sin a◦ = 12 13, what is the value of tan b◦?\n3UNIT THREE\nCircles",
+      "stem": "In right triangle XYZ, angles X and Z are acute angles. Point R lies on XZ such that YR is perpendicular to XZ. Themeasureof ∠XZY is a◦, themeasureof ∠XYR is b◦, and the length of XY is 19. If sin a◦ = 12 13, what is the value of tan b◦?",
       "choices": {},
       "answer": "12 5",
       "explanation": "The right angle is at Y. In triangle XYR (right angle at R), b =\n90 − ∠X; intriangle XYZ, a = 90 − ∠X. So b = a. From sin a◦ =\n12\n13 , the triangle for angle a is 5-12-13: opposite 12, adjacent 5. So\ntan b◦ = tan a◦ = 12 5 . (The length 19 is not needed.)",
@@ -12739,7 +12689,7 @@
       "skill": "Circles",
       "difficulty": "Medium",
       "question_type": "spr",
-      "stem": "The number of radians in a 720-degreeanglecanbewrittenas aπ,where a isaconstant. What is the value of a?",
+      "stem": "The number of radians in a 720-degree angle can be written as aπ,where a isaconstant. What is the value of a?",
       "choices": {},
       "answer": "4",
       "explanation": "180◦ = π radians, so multiply degrees by π 180 : 720 · π 180 = 4π. So a = 4. (Two full turns: 2 · 2π.)",
@@ -12872,7 +12822,7 @@
       "stem": "What is the value of sin 42π?",
       "choices": {
         "A": "0",
-        "B": "1 2",
+        "B": "1/2",
         "C": "√ 2 2",
         "D": "1 42"
       },
@@ -12897,7 +12847,7 @@
       "stem": "The measure of angle A is π 216 radians. The measure of angle B is 36 times the measure of angle A. What is the value of cos B?",
       "choices": {
         "A": "0",
-        "B": "1 2",
+        "B": "1/2",
         "C": "√ 2 2",
         "D": "√ 3 2"
       },
@@ -13034,7 +12984,7 @@
       "skill": "Circles",
       "difficulty": "Hard",
       "question_type": "spr",
-      "stem": "A circle has center O, and points R and S lie on the circle. In triangle ORS, the measure of\n∠ROS is 88◦. What is the measure of ∠RSO, indegrees? (Disregardthedegreesymbolwhen entering your answer.)",
+      "stem": "A circle has center O, and points R and S lie on the circle. In triangle ORS, the measure of\n∠ROS is 88◦. What is the measure of ∠RSO, indegrees? (Disregard the degree symbol when entering your answer.)",
       "choices": {},
       "answer": "46",
       "explanation": "OR and OS are both radii, so triangle ORS is isosceles and its\nbase angles are equal: 180−88 2 = 46◦.\n88◦46◦46◦\nO\nR\nS",
@@ -13399,7 +13349,7 @@
       "skill": "Circles",
       "difficulty": "Hard",
       "question_type": "spr",
-      "stem": "CircleAinthe xy-plane has the equation (x + 5)2 + (y − 5)2 = 4. CircleBhasthesamecenter as circle A. The radius of circle B is two times the radius of circle A. The equation defining circle B in the xy-plane is (x + 5)2 + (y − 5)2 = k, where k is a constant. What is the value of k?\nCircle A shown is defined by the equation x2 + (y − 6)2 = 7. Circle B (not shown) has the same radius but is translated 96 units to the right. If the equation of circle B is (x − h)2 + (y − k)2 = a, where h, k, and a are constants, what is the value of 4a? x y −8 −6 −4 −2 2 4 6 8 −2\nO",
+      "stem": "Circle A in the xy-plane has the equation (x + 5)2 + (y − 5)2 = 4. CircleBhasthesamecenter as circle A. The radius of circle B is two times the radius of circle A. The equation defining circle B in the xy-plane is (x + 5)2 + (y − 5)2 = k, where k is a constant. What is the value of k?\nCircle A shown is defined by the equation x2 + (y − 6)2 = 7. Circle B (not shown) has the same radius but is translated 96 units to the right. If the equation of circle B is (x − h)2 + (y − k)2 = a, where h, k, and a are constants, what is the value of 4a? x y −8 −6 −4 −2 2 4 6 8 −2\nO",
       "choices": {},
       "answer": "16",
       "explanation": "Circle A has radius\n√\n4 = 2, so circle B has radius 4 and k = 42 = 16.",
@@ -13984,7 +13934,7 @@
       "skill": "Area & volume",
       "difficulty": "Hard",
       "question_type": "mcq",
-      "stem": "Thefloorofaballroomhasanareaof 600 squaremeters. Anarchitectcreatesascalemodelof the floor of the ballroom, where the length of each side of the model is 1 10 times the length of the corresponding side of the actual floor of the ballroom. What is the area, in square meters, of the scale model?",
+      "stem": "The floor of a ballroom has an area of 600 square meters. Anarchitectcreatesascalemodelof the floor of the ballroom, where the length of each side of the model is 1 10 times the length of the corresponding side of the actual floor of the ballroom. What is the area, in square meters, of the scale model?",
       "choices": {
         "A": "6",
         "B": "10",
@@ -14109,7 +14059,7 @@
       "skill": "Area & volume",
       "difficulty": "Hard",
       "question_type": "mcq",
-      "stem": "Thefigureshownisarightcircularcylinderwithara- diusof r andheightof h. Asecondrightcircularcylin- der (not shown) has a volume that is 392 times as large as the volume of the cylinder shown. Which of the following could represent the radius R, in terms of r, and the height H, in terms of h, of the second cylinder?",
+      "stem": "Thefigureshownisarightcircularcylinderwithara- diusof r and height of h. Asecondrightcircularcylin- der (not shown) has a volume that is 392 times as large as the volume of the cylinder shown. Which of the following could represent the radius R, in terms of r, and the height H, in terms of h, of the second cylinder?",
       "choices": {
         "A": "R = 8r and H = 7h",
         "B": "R = 8r and H = 49h",
@@ -15876,9 +15826,9 @@
       "question_type": "mcq",
       "stem": "Point N lies on a unit circle in the xy-plane and has coordinates (1, 0). Point O is the center of the circle and has coordinates (0, 0). Point M also lies on the unit circle, and the measure of angle NOM is 272π 3 radians. If the coordinates of point M are (a, b), where a and b are constants, what is the value of a?",
       "choices": {
-        "A": "1 2",
+        "A": "1/2",
         "B": "√3 2",
-        "C": "−1 2",
+        "C": "−1/2",
         "D": "−√3 2"
       },
       "answer": "C",
@@ -16351,10 +16301,10 @@
       "question_type": "mcq",
       "stem": "Group 0–9 years 10–19 years 20+ years Total\nGroup A 5 19 11 35\nGroup B 4 8 23 35\nGroup C 26 8 1 35\nTotal 35 35 35 105\nThe table summarizes the distribution of age and assigned group for 105 participants in a study. One of these participants will be selected at random. What is the probability of selecting a participant from group A, given that the participant is at least 10 years of age?",
       "choices": {
-        "A": "2 7",
-        "B": "3 7",
+        "A": "2/7",
+        "B": "3/7",
         "C": "19 35",
-        "D": "6 7"
+        "D": "6/7"
       },
       "answer": "B",
       "explanation": "",
@@ -16531,9 +16481,9 @@
       "question_type": "mcq",
       "stem": "Value Data Set A Frequency Data Set B Frequency c 12 30\n2c 21 21\n3c 30 12\nThe frequency tables represent data sets A and B, where c is a negative integer constant. The mean of data set A is r and the mean of data set B is q. What is the value of r q?",
       "choices": {
-        "A": "−4 3",
+        "A": "−4/3",
         "B": "1",
-        "C": "4 3",
+        "C": "4/3",
         "D": "There is not enough information to determine the value of r q."
       },
       "answer": "C",
@@ -16932,8 +16882,8 @@
       "stem": "(−2, 1)\n(2, −4) x y O\nLine k is shown in the xy-plane, passing through (−2, 1) and (2, −4). Line j (not shown) is perpendicular to line k and passes through the point (7, 15). What is the y-coordinate of the y- intercept of line j?",
       "choices": {
         "A": "−47 4",
-        "B": "−3 2",
-        "C": "4 5",
+        "B": "−3/2",
+        "C": "4/5",
         "D": "47 5"
       },
       "answer": "D",
@@ -17676,8 +17626,8 @@
       "question_type": "mcq",
       "stem": "Suppose that a + 1 b and b + 1 a are the roots of the equation x2 − px + q = 0, where p and q are constants. If ab = 3, what is the value of q?",
       "choices": {
-        "A": "1 9",
-        "B": "3 16",
+        "A": "1/9",
+        "B": "3/16",
         "C": "16 3",
         "D": "9"
       },
@@ -17866,7 +17816,7 @@
       "question_type": "mcq",
       "stem": "A ball thrown into the air from a certain height follows a parabolic trajectory. An observer notices that the height of the ball is the same at 1.5 and 2.5 seconds. Given that the maximum height reached by the ball is five times its initial height, how many times is the height of the ball after 3 seconds compared to its height after 4 seconds?",
       "choices": {
-        "A": "3 2",
+        "A": "3/2",
         "B": "2",
         "C": "3",
         "D": "4"
@@ -19839,7 +19789,7 @@
       "skill": "Quartic Graph Equation",
       "difficulty": "Hard",
       "question_type": "mcq",
-      "stem": "−2 3\n(0, 72) O x y\nWhich of the following could be the equation of the graph shown, which is tangent to the x-axis at\n(−2, 0) and (3, 0) and has y-intercept (0, 72)?",
+      "stem": "−2/3 (0, 72) O x y\nWhich of the following could be the equation of the graph shown, which is tangent to the x-axis at\n(−2, 0) and (3, 0) and has y-intercept (0, 72)?",
       "choices": {
         "A": "y = (x + 2)2(x − 3)2",
         "B": "y = (x − 2)2(x + 3)2",
@@ -20001,26 +19951,6 @@
       "desmos_tip": "",
       "watch_out": "",
       "requires_figure": true
-    },
-    {
-      "id": "ttp_hard_268",
-      "source_id": "TTP-HARD-268",
-      "source": "TopTierPrep Hard SAT Math",
-      "source_file": "HARDEST MATH QUESTIONS part 3 @DSATuz.pdf",
-      "is_official_college_board": false,
-      "exam": "SAT",
-      "section": "Math",
-      "domain": "Advanced Math",
-      "skill": "Rational Polynomial Identity",
-      "difficulty": "Hard",
-      "question_type": "spr",
-      "stem": "ax3 + bx2 + cx + d\n(x2 − 9)(x + 2) = 5 x + 3 + 6x x − 3\nThe given equation is true for all x > 3, where a, b, c, and d are constants. What is the value of a + b + c?",
-      "choices": {},
-      "answer": "72",
-      "explanation": "",
-      "desmos_tip": "",
-      "watch_out": "",
-      "requires_figure": false
     },
     {
       "id": "ttp_hard_269",
@@ -20794,7 +20724,7 @@
       "skill": "Three-Step Compound Percent",
       "difficulty": "Hard",
       "question_type": "spr",
-      "stem": "The value of a video game console increased by 285% from the end of 2015 to the end of 2016. The value of the console then decreased by 21% from the end of 2016 to the end of 2017. Finally, the value of the console increased by 63% from the end of 2017 to the end of 2018. What was the net percentage increase in the value of the video game console from the end of 2015 to the end of 2018?\n(Round to the nearest hundredth of a percent and disregard the % sign when entering your answer.)",
+      "stem": "The value of a video game console increased by 285% from the end of 2015 to the end of 2016. The value of the console then decreased by 21% from the end of 2016 to the end of 2017. Finally, the value of the console increased by 63% from the end of 2017 to the end of 2018. What was the net percent age increase in the value of the video game console from the end of 2015 to the end of 2018?\n(Round to the nearest hundredth of a percent and disregard the % sign when entering your answer.)",
       "choices": {},
       "answer": "395.76",
       "explanation": "",
@@ -21136,10 +21066,10 @@
       "question_type": "mcq",
       "stem": "ax + y = c 1\n2x + 1 3y = 1 6\nIn the given system of equations, a and c are constants. If the system of equations has an infinite number of solutions (x, y), what is the value of a?",
       "choices": {
-        "A": "−1 2",
+        "A": "−1/2",
         "B": "0",
-        "C": "1 2",
-        "D": "3 2"
+        "C": "1/2",
+        "D": "3/2"
       },
       "answer": "D",
       "explanation": "",
@@ -21159,7 +21089,7 @@
       "skill": "Linear Profit Modeling",
       "difficulty": "Hard",
       "question_type": "mcq",
-      "stem": "A certain product costs a company $65 to make. The product is sold by a salesperson who earns a commission that is equal to 20% of the sales price of the product. The profit the company makes for each unit is equal to the sales price minus the combined cost of making the product and the commission. If the sales price of the product is $100, which of the following equations gives the number of units, u, of the product the company sold to make a profit of $6,840?",
+      "stem": "A certain product costs a company $65 to make. The product is sold by a sales person who earns a commission that is equal to 20% of the sales price of the product. The profit the company makes for each unit is equal to the sales price minus the combined cost of making the product and the commission. If the sales price of the product is $100, which of the following equations gives the number of units, u, of the product the company sold to make a profit of $6,840?",
       "choices": {
         "A": "(100(1 − 0.2) − 65)u = 6,840",
         "B": "(100 − 65)(1 − 0.8)u = 6,840",
@@ -22201,10 +22131,10 @@
       "question_type": "mcq",
       "stem": "f(x) = √(3x + 8)\nThe function f is defined by the given equation. If f(a) = −9a, where a is a constant, what is the value of a?",
       "choices": {
-        "A": "1 3",
+        "A": "1/3",
         "B": "8 27",
         "C": "−8 27",
-        "D": "−1 3"
+        "D": "−1/3"
       },
       "answer": "C",
       "explanation": "",
@@ -22638,7 +22568,7 @@
       "choices": {
         "A": "1 √10",
         "B": "3 √10",
-        "C": "1 3",
+        "C": "1/3",
         "D": "3"
       },
       "answer": "B",
@@ -23144,7 +23074,7 @@
       "skill": "Multi-Step Percent Comparison",
       "difficulty": "Hard",
       "question_type": "mcq",
-      "stem": "While the mass of an object is the same everywhere, the weight of an object is not the same on different planets. An object has a weight of 170.00 pounds on Earth and a weight of 186.32 pounds on Neptune. The object's weight on Jupiter is 252.8% of its weight on Earth. If the object's weight on\nNeptune is x% of its weight on Jupiter, which of the following is closest to the value of x?",
+      "stem": "While the mass of an object is the same every where, the weight of an object is not the same on different planets. An object has a weight of 170.00 pounds on Earth and a weight of 186.32 pounds on Neptune. The object's weight on Jupiter is 252.8% of its weight on Earth. If the object's weight on\nNeptune is x% of its weight on Jupiter, which of the following is closest to the value of x?",
       "choices": {
         "A": "43.35",
         "B": "71.73",

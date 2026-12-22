@@ -20,7 +20,15 @@ interface Props {
 export const QuestionCard = memo(function QuestionCard({ q, sel, text, result, flagged, inputRef, onSelect, onText }: Props) {
   const letters = Object.keys(q.choices);
   return (
-    <section className="animate-question-enter space-y-4" key={q.id}>
+    <section
+      data-protected
+      onCopy={(e) => e.preventDefault()}
+      onCut={(e) => e.preventDefault()}
+      onContextMenu={(e) => e.preventDefault()}
+      onDragStart={(e) => e.preventDefault()}
+      className="animate-question-enter select-none space-y-4"
+      key={q.id}
+      >
       <div className="flex items-center gap-2 font-mono text-[11px] text-zinc-500">
         <span>{q.subtopic.toLowerCase()}</span>
         <span>·</span>
