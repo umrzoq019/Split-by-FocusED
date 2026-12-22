@@ -40,7 +40,8 @@ export function formatMath(input: string): string {
   let s = input;
 
   // Coordinate subscripts: (x1, y1), (x2, y2), x1 + x2, y1 + y2
-  s = s.replace(/\b([xyXY])1\b/g, "$1₁").replace(/\b([xyXY])2\b/g, "$1₂");
+  s = s.replace(/\(\s*([xyXY])1\s*,\s*([xyXY])1\s*\)/g, "($1₁, $2₁)").replace(/\(\s*([xyXY])2\s*,\s*([xyXY])2\s*\)/g, "($1₂, $2₂)");
+  s = s.replace(/\bInthe\b/g, "In the");
 
   // Degree symbol normalization
   s = s.replace(/◦/g, "°");

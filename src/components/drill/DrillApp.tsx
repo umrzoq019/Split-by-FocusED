@@ -51,7 +51,7 @@ export function DrillApp() {
     setFlags(new Set(getFlags()));
     setHydrated(true);
     let dead = false;
-    fetch("/data/focused_sat_math_bank.json?v=4")
+    fetch("/data/focused_sat_math_bank.json?v=5")
       .then((r) => (r.ok ? (r.json() as Promise<BankFile>) : Promise.reject(new Error(`HTTP ${r.status}`))))
       .then((f) => !dead && setBank(prepareBank(f)))
       .catch((e: Error) => !dead && setLoadErr(e.message));
