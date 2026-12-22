@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { AnswerRecord, DrillQuestion } from "@/types/drill";
 import { displayAnswer } from "@/lib/drill/answer";
 import { fmtClock } from "@/lib/drill/stopwatch";
+import { formatMath } from "@/lib/formatMath";
 
 export interface Summary {
   answered: number;
@@ -131,11 +132,11 @@ export function ResultsView({ s, byId, flags, onRetryMissed, onRestart }: Props)
                   {q.subtopic.toLowerCase()} · {r.correct ? "correct" : "missed"}
                   {flags.has(r.id) && " · flagged"}
                 </div>
-                <p className="whitespace-pre-wrap text-zinc-200">{q.stem}</p>
+                <p className="whitespace-pre-wrap text-zinc-200">{formatMath(q.stem)}</p>
                 <p className="font-mono text-xs">
-                  <span className="text-red-400">{r.given ? `you: ${r.given}` : "you: skipped"}</span> · <span className="text-[var(--accent)]">ans: {displayAnswer(q)}</span>
+                  <span className="text-red-400">{r.given ? `you: ${r.given}` : "you: skipped"}</span> · <span className="text-[var(--accent)]">ans: {formatMath(displayAnswer(q))}</span>
                 </p>
-                {q.explanation && <p className="whitespace-pre-wrap text-zinc-300">{q.explanation}</p>}
+                {q.explanation && <p className="whitespace-pre-wrap text-zinc-300">{formatMath(q.explanation)}</p>}
                 {q.desmos_tip && <p className="whitespace-pre-wrap text-sky-300/90"><b className="font-mono text-xs">desmos </b>{q.desmos_tip}</p>}
                 {q.watch_out && <p className="whitespace-pre-wrap text-amber-300/90"><b className="font-mono text-xs">watch out </b>{q.watch_out}</p>}
               </article>

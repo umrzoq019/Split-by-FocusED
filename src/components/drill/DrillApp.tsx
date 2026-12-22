@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import Link from "next/link";
 import { Flag, Pause } from "lucide-react";
 import type { AnswerRecord, BankFile, DrillConfig, DrillQuestion } from "@/types/drill";
 import { buildQueue, filterBase, prepareBank, subtopicCounts } from "@/lib/drill/pool";
@@ -9,6 +8,8 @@ import { checkAnswer } from "@/lib/drill/answer";
 import { DEFAULT_CONFIG, fmtLimit, loadConfig, pbKey, sanitize, saveConfig } from "@/lib/drill/config";
 import { Stopwatch } from "@/lib/drill/stopwatch";
 import { getFlags, getMissed, getPbs, savePb, toggleFlag, updateMissed } from "@/lib/drill/store";
+import { recordSession } from "@/lib/drill/history";
+import { SiteHeader } from "@/components/SiteHeader";
 import { Clock } from "./Clock";
 import { ConfigBar } from "./ConfigBar";
 import { QuestionCard } from "./QuestionCard";
@@ -137,6 +138,17 @@ export function DrillApp() {
       );
       setMissed(new Set(getMissed()));
       setSummary({ ...base, newPb, pbLabel });
+      void recordSession({
+        mode: c.mode,
+        difficulty: c.difficulty,
+        domain: c.domain,
+        subtopic: c.subtopic,
+        format: c.format,
+        answered: base.answered,
+        correct: base.correct,
+        elapsedMs: elapsed,
+        bySub: base.bySub,
+      });
       setPhase("done");
     },
     [sw]
@@ -329,15 +341,7 @@ export function DrillApp() {
 
   return (
     <div className="mx-auto flex min-h-dvh w-full max-w-3xl flex-col gap-4 px-4 py-4">
-      <header className="flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-2 font-mono text-lg font-bold tracking-[0.14em]">
-          <span className="inline-block h-2.5 w-2.5 rounded-[3px] bg-[var(--accent)]" />
-          SPLIT <span className="text-xs font-medium tracking-normal text-zinc-500">drill</span>
-        </Link>
-        <Link href="/" className="font-mono text-xs text-zinc-500 hover:text-zinc-200">
-          sprint / daily →
-        </Link>
-      </header>
+      <SiteHeader />
 
       <ConfigBar cfg={cfg} poolCount={pool.length} subCounts={subCounts} onChange={updateCfg} />
 
