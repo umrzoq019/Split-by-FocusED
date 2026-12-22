@@ -32,10 +32,20 @@ export function SiteHeader() {
 
   return (
     <header className="flex items-center justify-between gap-3">
-      <Link href="/" className="flex items-center gap-2 font-mono text-lg font-bold tracking-[0.14em]">
-        <span className="inline-block h-2.5 w-2.5 rounded-[3px] bg-[var(--accent)]" />
-        SPLIT <span className="hidden text-xs font-medium tracking-normal text-zinc-500 sm:inline">by FocusED</span>
-      </Link>
+      <div className="flex items-baseline gap-2">
+        <Link href="/" className="flex items-center gap-2 font-mono text-lg font-bold tracking-[0.14em]">
+          <span className="inline-block h-2.5 w-2.5 rounded-[3px] bg-[var(--accent)]" />
+          SPLIT
+        </Link>
+        <a
+          href="https://focused-edu.vercel.app"
+          target="_blank"
+          rel="noreferrer"
+          className="hidden font-mono text-xs font-medium text-zinc-500 transition-colors hover:text-[var(--accent)] sm:inline"
+        >
+          by FocusED ↗
+        </a>
+      </div>
       <nav className="flex items-center gap-4">
         <Link href="/leaderboard" className={navCls("/leaderboard")}>
           leaderboard
