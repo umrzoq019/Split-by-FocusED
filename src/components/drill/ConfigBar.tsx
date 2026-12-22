@@ -15,6 +15,7 @@ interface Props {
 
 const MODES: DrillMode[] = ["time", "questions", "zen", "retry"];
 const DIFFS: { id: DrillDifficulty; label: string; tip: string }[] = [
+  { id: "all", label: "all", tip: "All difficulties mixed" },
   { id: "easy-peasy", label: "easy", tip: "Easy / College Board Medium" },
   { id: "medium-hard", label: "medium", tip: "Medium + Hard" },
   { id: "stressing", label: "hard", tip: "Hard only (stressing)" },
@@ -179,9 +180,7 @@ export const ConfigBar = memo(function ConfigBar({ cfg, poolCount, subCounts, on
                   {f}
                 </Pill>
               ))}
-              <Pill active={cfg.diagrams} onClick={() => onChange({ diagrams: !cfg.diagrams })} title="Figure-dependent only">
-                diagrams
-              </Pill>
+
             </div>
           </div>
 

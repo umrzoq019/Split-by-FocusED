@@ -15,7 +15,7 @@ export const DEFAULT_CONFIG: DrillConfig = {
 
 const KEY = "split_drill_cfg_v1";
 const MODES: DrillMode[] = ["time", "questions", "zen", "retry"];
-const DIFFS: DrillDifficulty[] = ["easy-peasy", "medium-hard", "stressing"];
+const DIFFS: DrillDifficulty[] = ["all", "easy-peasy", "medium-hard", "stressing"];
 const FORMATS: DrillFormat[] = ["all", "mcq", "spr"];
 const DOMAINS: (DomainKey | "all")[] = ["all", "algebra", "advanced", "geometry", "psda"];
 

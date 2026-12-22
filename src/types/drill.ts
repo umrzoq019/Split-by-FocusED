@@ -37,7 +37,7 @@ export interface DrillQuestion extends BankQuestion {
 }
 
 export type DrillMode = "time" | "questions" | "zen" | "retry";
-export type DrillDifficulty = "easy-peasy" | "medium-hard" | "stressing";
+export type DrillDifficulty = "all" | "easy-peasy" | "medium-hard" | "stressing";
 export type DrillFormat = "all" | "mcq" | "spr";
 
 export interface DrillConfig {

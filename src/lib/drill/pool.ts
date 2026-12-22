@@ -15,6 +15,7 @@ export function prepareBank(file: BankFile): DrillQuestion[] {
 }
 
 export function matchesDifficulty(q: DrillQuestion, d: DrillConfig["difficulty"]): boolean {
+  if (d === "all") return true;
   if (d === "easy-peasy") return q.difficulty === "Easy" || (q.is_official_college_board && q.difficulty === "Medium");
   if (d === "medium-hard")
     return q.difficulty === "Easy" || q.difficulty === "Medium" || (q.is_official_college_board && q.difficulty === "Hard");
