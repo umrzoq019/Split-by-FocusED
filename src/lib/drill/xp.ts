@@ -13,22 +13,11 @@ export function normalizeMode(raw: string): "time" | "questions" | "zen" | "retr
   return "questions";
 }
 
-/** Matches the server trigger formula: level = floor(sqrt(xp / 100)) + 1 */
-export function levelProgress(xp: number): {
-  level: number;
-  curXp: number;
-  nextXp: number;
-  pct: number;
-} {
+export function levelProgress(xp: number): { level: number; curXp: number; nextXp: number; pct: number } {
   const safe = Math.max(0, Math.floor(xp));
   const level = Math.floor(Math.sqrt(safe / 100)) + 1;
   const start = (level - 1) * (level - 1) * 100;
   const end = level * level * 100;
   const span = Math.max(1, end - start);
-  return {
-    level,
-    curXp: safe - start,
-    nextXp: end - start,
-    pct: Math.min(100, Math.round(((safe - start) / span) * 100)),
-  };
+  return { level, curXp: safe - start, nextXp: end - start, pct: Math.min(100, Math.round(((safe - start) / span) * 100)) };
 }

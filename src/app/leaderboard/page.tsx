@@ -1,0 +1,127 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { SiteHeader } from "@/components/SiteHeader";
+import { fetchLeaderboard, type LbMetric, type LbPeriod, type LeaderboardRow } from "@/lib/drill/history";
+
+const PERIODS: { key: LbPeriod; label: string }[] = [
+  { key: "daily", label: "daily" },
+  { key: "weekly", label: "weekly" },
+  { key: "monthly", label: "monthly" },
+  { key: "all_time", label: "all-time" },
+];
+
+export default function LeaderboardPage() {
+  const [period, setPeriod] = useState<LbPeriod>("weekly");
+  const [metric, setMetric] = useState<LbMetric>("xp");
+  const [rows, setRows] = useState<LeaderboardRow[]>([]);
+  const [live, setLive] = useState(true);
+  const [userId, setUserId] = useState<string | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    setLoading(true);
+    fetchLeaderboard(period, metric, 25).then((res) => {
+      setRows(res.rows);
+      setLive(res.live);
+      setUserId(res.userId);
+      setLoading(false);
+    });
+  }, [period, metric]);
+
+  return (
+    <div className="mx-auto flex min-h-dvh w-full max-w-3xl flex-col gap-5 px-4 py-4">
+      <SiteHeader />
+
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap gap-1 rounded-lg border border-white/10 bg-white/[0.02] p-1 font-mono text-xs">
+          {PERIODS.map((p) => (
+            <button
+              key={p.key}
+              type="button"
+              onClick={() => setPeriod(p.key)}
+              className={`rounded-md px-2.5 py-1 transition-colors ${
+                period === p.key ? "bg-[var(--accent)] font-semibold text-black" : "text-zinc-400 hover:text-zinc-100"
+              }`}
+            >
+              {p.label}
+            </button>
+          ))}
+        </div>
+
+        <div className="flex gap-1 rounded-lg border border-white/10 bg-white/[0.02] p-1 font-mono text-xs">
+          {(["xp", "speed"] as LbMetric[]).map((m) => (
+            <button
+              key={m}
+              type="button"
+              onClick={() => setMetric(m)}
+              className={`rounded-md px-2.5 py-1 transition-colors ${
+                metric === m ? "bg-white/15 font-semibold text-zinc-100" : "text-zinc-400 hover:text-zinc-100"
+              }`}
+            >
+              {m === "xp" ? "xp / tokens" : "fastest sec/q"}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {!userId && (
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/10 bg-white/[0.02] px-4 py-3 font-mono text-xs text-zinc-400">
+          <span>
+            {live
+              ? "sign in to rank on the public leaderboard"
+              : "preview mode — connect FocusED Supabase env vars to enable live rankings"}
+          </span>
+          <Link href="/login" className="rounded bg-[var(--accent)] px-2.5 py-1 font-semibold text-black">
+            sign in
+          </Link>
+        </div>
+      )}
+
+      <main className="overflow-hidden rounded-xl border border-white/10">
+        {loading ? (
+          <p className="p-5 font-mono text-xs text-zinc-500">loading rankings…</p>
+        ) : rows.length === 0 ? (
+          <p className="p-5 font-mono text-xs text-zinc-500">
+            no qualifying runs for this period yet{metric === "speed" ? " (needs ≥10 correct and ≥70% accuracy)" : ""}.
+          </p>
+        ) : (
+          <div className="divide-y divide-white/[0.06] font-mono text-xs">
+            {rows.map((r) => {
+              const isMe = userId === r.user_id;
+              return (
+                <div
+                  key={r.user_id}
+                  className={`flex items-center justify-between gap-3 px-4 py-3 ${
+                    isMe ? "bg-[color-mix(in_srgb,var(--accent)_10%,transparent)]" : ""
+                  }`}
+                >
+                  <div className="flex min-w-0 items-center gap-3">
+                    <span className="w-6 shrink-0 tabular-nums text-zinc-500">#{r.rank}</span>
+                    <span className="truncate font-semibold text-zinc-100">
+                      {r.display_name} {isMe && <span className="text-[var(--accent)]">(you)</span>}
+                    </span>
+                    <span className="hidden text-zinc-500 sm:inline">lv {r.level}</span>
+                  </div>
+                  <div className="flex shrink-0 items-center gap-4 tabular-nums">
+                    <span className="text-zinc-400">{r.accuracy.toFixed(0)}%</span>
+                    {metric === "speed" ? (
+                      <span className="font-semibold text-[var(--accent)]">
+                        {r.avg_sec_per_q != null ? `${r.avg_sec_per_q.toFixed(2)}s/q` : "—"}
+                      </span>
+                    ) : (
+                      <span className="font-semibold text-[var(--accent)]">
+                        {r.xp} xp · {r.tokens} t
+                      </span>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </main>
+    </div>
+  );
+}
