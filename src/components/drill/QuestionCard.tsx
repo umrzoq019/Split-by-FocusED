@@ -4,7 +4,6 @@ import { memo } from "react";
 import { Flag } from "lucide-react";
 import type { DrillQuestion } from "@/types/drill";
 import { displayAnswer } from "@/lib/drill/answer";
-import { formatMath } from "@/lib/formatMath";
 import { MathText } from "./MathText";
 
 interface Props {

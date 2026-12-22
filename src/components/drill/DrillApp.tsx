@@ -9,6 +9,7 @@ import { DEFAULT_CONFIG, fmtLimit, loadConfig, pbKey, sanitize, saveConfig } fro
 import { Stopwatch } from "@/lib/drill/stopwatch";
 import { getFlags, getMissed, getPbs, savePb, toggleFlag, updateMissed } from "@/lib/drill/store";
 import { recordSession } from "@/lib/drill/history";
+import { orderWithCooldown, pushRecentId } from "@/lib/drill/cooldown";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Clock } from "./Clock";
 import { ConfigBar } from "./ConfigBar";
@@ -51,7 +52,7 @@ export function DrillApp() {
     setFlags(new Set(getFlags()));
     setHydrated(true);
     let dead = false;
-    fetch("/data/focused_sat_math_bank.json?v=5")
+    fetch("/data/focused_sat_math_bank.json?v=6")
       .then((r) => (r.ok ? (r.json() as Promise<BankFile>) : Promise.reject(new Error(`HTTP ${r.status}`))))
       .then((f) => !dead && setBank(prepareBank(f)))
       .catch((e: Error) => !dead && setLoadErr(e.message));
@@ -89,7 +90,7 @@ export function DrillApp() {
     sw.reset();
     doneRef.current = false;
     qStart.current = 0;
-    setQueue(buildQueue(poolRef.current, cfgRef.current));
+    setQueue(orderWithCooldown(buildQueue(poolRef.current, cfgRef.current)));
     setIdx(0);
     setRecords([]);
     setSel(null);
@@ -170,6 +171,7 @@ export function DrillApp() {
   };
 
   const commit = (given: string, correct: boolean): AnswerRecord[] => {
+    pushRecentId(q!.id);
     const rec: AnswerRecord = { id: q!.id, subtopic: q!.subtopic, correct, ms: Math.max(0, sw.now() - qStart.current), given };
     const next = [...records, rec];
     setRecords(next);
