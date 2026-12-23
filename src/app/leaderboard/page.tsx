@@ -3,7 +3,15 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { SiteHeader } from "@/components/SiteHeader";
+import { getSupabase } from "@/lib/supabase/client";
 import { fetchLeaderboard, type LbMetric, type LbPeriod, type LeaderboardRow } from "@/lib/drill/history";
+
+interface BadgeItem {
+  id: string;
+  name: string;
+  icon: string;
+  color: string;
+}
 
 const PERIODS: { key: LbPeriod; label: string }[] = [
   { key: "daily", label: "daily" },
@@ -16,9 +24,31 @@ export default function LeaderboardPage() {
   const [period, setPeriod] = useState<LbPeriod>("weekly");
   const [metric, setMetric] = useState<LbMetric>("xp");
   const [rows, setRows] = useState<LeaderboardRow[]>([]);
+  const [badgesByUser, setBadgesByUser] = useState(new Map() as Map<string, BadgeItem[]>);
   const [live, setLive] = useState(true);
   const [userId, setUserId] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const sb = getSupabase();
+    if (!sb) return;
+    Promise.all([
+      sb.from("split_badges").select("id,name,icon,color"),
+      sb.from("split_user_badges").select("user_id,badge_id"),
+    ]).then(([bRes, ubRes]) => {
+      const bMap = new Map<string, BadgeItem>();
+      for (const b of (bRes.data ?? []) as BadgeItem[]) bMap.set(b.id, b);
+      const uMap = new Map<string, BadgeItem[]>();
+      for (const ub of (ubRes.data ?? []) as { user_id: string; badge_id: string }[]) {
+        const badge = bMap.get(ub.badge_id);
+        if (!badge) continue;
+        const list = uMap.get(ub.user_id) ?? [];
+        list.push(badge);
+        uMap.set(ub.user_id, list);
+      }
+      setBadgesByUser(uMap);
+    });
+  }, []);
 
   useEffect(() => {
     setLoading(true);
@@ -90,6 +120,7 @@ export default function LeaderboardPage() {
           <div className="divide-y divide-white/[0.06] font-mono text-xs">
             {rows.map((r) => {
               const isMe = userId === r.user_id;
+              const uBadges = badgesByUser.get(r.user_id) ?? [];
               return (
                 <div
                   key={r.user_id}
@@ -97,11 +128,20 @@ export default function LeaderboardPage() {
                     isMe ? "bg-[color-mix(in_srgb,var(--accent)_10%,transparent)]" : ""
                   }`}
                 >
-                  <div className="flex min-w-0 items-center gap-3">
+                  <div className="flex min-w-0 items-center gap-2.5">
                     <span className="w-6 shrink-0 tabular-nums text-zinc-500">#{r.rank}</span>
                     <span className="truncate font-semibold text-zinc-100">
                       {r.display_name} {isMe && <span className="text-[var(--accent)]">(you)</span>}
                     </span>
+                    {uBadges.length > 0 && (
+                      <span className="flex shrink-0 items-center gap-1">
+                        {uBadges.map((b: BadgeItem) => (
+                          <span key={b.id} title={b.name} className="text-xs leading-none">
+                            {b.icon}
+                          </span>
+                        ))}
+                      </span>
+                    )}
                     <span className="hidden text-zinc-500 sm:inline">lv {r.level}</span>
                   </div>
                   <div className="flex shrink-0 items-center gap-4 tabular-nums">

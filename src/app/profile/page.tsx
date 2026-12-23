@@ -7,6 +7,14 @@ import { getSupabase } from "@/lib/supabase/client";
 import { fetchProfileAndSessions, type SplitProfile, type SplitSession } from "@/lib/drill/history";
 import { levelProgress } from "@/lib/drill/xp";
 
+interface BadgeItem {
+  id: string;
+  name: string;
+  description: string;
+  icon: string;
+  color: string;
+}
+
 function Sparkline({ values, color }: { values: number[]; color: string }) {
   if (values.length < 2) return null;
   const w = 220;
@@ -33,15 +41,26 @@ export default function ProfilePage() {
   const [signedIn, setSignedIn] = useState(false);
   const [profile, setProfile] = useState<SplitProfile | null>(null);
   const [sessions, setSessions] = useState<SplitSession[]>([]);
+  const [badges, setBadges] = useState<BadgeItem[]>([]);
   const [nameDraft, setNameDraft] = useState("");
   const [savedMsg, setSavedMsg] = useState("");
 
   useEffect(() => {
-    fetchProfileAndSessions().then((res) => {
+    fetchProfileAndSessions().then(async (res) => {
       setSignedIn(Boolean(res.user));
       setProfile(res.profile);
       setNameDraft(res.profile?.display_name ?? "");
       setSessions(res.sessions);
+
+      const sb = getSupabase();
+      if (sb && res.profile) {
+        const [{ data: ub }, { data: allB }] = await Promise.all([
+          sb.from("split_user_badges").select("badge_id").eq("user_id", res.profile.id),
+          sb.from("split_badges").select("id,name,description,icon,color"),
+        ]);
+        const ownedIds = new Set((ub ?? []).map((x: { badge_id: string }) => x.badge_id));
+        setBadges(((allB ?? []) as BadgeItem[]).filter((b) => ownedIds.has(b.id)));
+      }
       setLoading(false);
     });
   }, []);
@@ -119,6 +138,22 @@ export default function ProfilePage() {
                     sign out
                   </button>
                 </div>
+
+                {badges.length > 0 && (
+                  <div className="flex flex-wrap gap-2">
+                    {badges.map((b) => (
+                      <span
+                        key={b.id}
+                        title={b.description}
+                        className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-xs"
+                        style={{ borderColor: b.color, color: b.color }}
+                      >
+                        <span>{b.icon}</span>
+                        <span>{b.name}</span>
+                      </span>
+                    ))}
+                  </div>
+                )}
 
                 <div className="space-y-1.5">
                   <div className="flex justify-between font-mono text-xs text-zinc-400">

@@ -20,16 +20,26 @@ export async function loadBank(): Promise<BankFile> {
   const sb = getSupabase();
   if (sb) {
     try {
-      const { data, error } = await sb
-        .from("split_questions")
-        .select(
-          "id,domain,skill,difficulty,question_type,stem,choices,answer,explanation,desmos_tip,watch_out,requires_figure"
-        )
-        .eq("active", true)
-        .order("id", { ascending: true });
+      const all: RemoteQuestionRow[] = [];
+      const pageSize = 1000;
+      for (let from = 0; ; from += pageSize) {
+        const { data, error } = await sb
+          .from("split_questions")
+          .select(
+            "id,domain,skill,difficulty,question_type,stem,choices,answer,explanation,desmos_tip,watch_out,requires_figure"
+          )
+          .eq("active", true)
+          .order("id", { ascending: true })
+          .range(from, from + pageSize - 1);
 
-      if (!error && Array.isArray(data) && data.length > 0) {
-        const questions: BankQuestion[] = (data as RemoteQuestionRow[]).map((r) => ({
+        if (error) break;
+        const batch = (data ?? []) as RemoteQuestionRow[];
+        all.push(...batch);
+        if (batch.length < pageSize) break;
+      }
+
+      if (all.length > 0) {
+        const questions: BankQuestion[] = all.map((r) => ({
           id: r.id,
           source: "Split",
           is_official_college_board: false,
