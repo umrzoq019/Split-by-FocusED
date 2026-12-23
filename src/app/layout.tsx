@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/react";
 import { SiteFooter } from "@/components/SiteFooter";
 import type { Metadata, Viewport } from "next";
 import "katex/dist/katex.min.css";
@@ -40,6 +41,7 @@ export default function RootLayout({
       <body className="min-h-dvh bg-[#09090b] text-zinc-50 antialiased selection:bg-emerald-500/30 selection:text-emerald-100">
         {children}
               <SiteFooter />
+              <Analytics />
       </body>
     </html>
   );
