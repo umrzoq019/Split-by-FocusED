@@ -20,6 +20,7 @@ export default function LeaderboardPage() {
   const [metric, setMetric] = useState<LbMetric>("xp");
   const [rows, setRows] = useState<LeaderboardRow[]>([]);
   const [badgesByUser, setBadgesByUser] = useState(new Map() as Map<string, StyledBadge[]>);
+  const [usernamesById, setUsernamesById] = useState({} as Record<string, string>);
   const [live, setLive] = useState(true);
   const [userId, setUserId] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
@@ -30,7 +31,11 @@ export default function LeaderboardPage() {
     Promise.all([
       sb.from("split_badges").select("id,name,description,icon,color,bg_color,text_color,font_size,font_family,radius"),
       sb.from("split_user_badges").select("user_id,badge_id"),
-    ]).then(([bRes, ubRes]) => {
+      sb.from("split_profiles").select("id,username"),
+    ]).then(([bRes, ubRes, pRes]) => {
+      const uNames: Record<string, string> = {};
+      for (const p of (pRes.data ?? []) as { id: string; username: string | null }[]) { if (p.username) uNames[p.id] = p.username; }
+      setUsernamesById(uNames);
       const bMap = new Map<string, StyledBadge>();
       for (const b of (bRes.data ?? []) as StyledBadge[]) bMap.set(b.id, b);
       const uMap = new Map<string, StyledBadge[]>();
@@ -125,9 +130,15 @@ export default function LeaderboardPage() {
                 >
                   <div className="flex min-w-0 items-center gap-2.5">
                     <span className="w-6 shrink-0 tabular-nums text-zinc-500">#{r.rank}</span>
-                    <span className="truncate font-semibold text-zinc-100">
-                      {r.display_name} {isMe && <span className="text-[var(--accent)]">(you)</span>}
-                    </span>
+                    {usernamesById[r.user_id] ? (
+                      <Link href={`/u/${usernamesById[r.user_id]}`} className="truncate font-semibold text-zinc-100 hover:text-[var(--accent)]">
+                        {r.display_name} {isMe && <span className="text-[var(--accent)]">(you)</span>}
+                      </Link>
+                    ) : (
+                      <span className="truncate font-semibold text-zinc-100">
+                        {r.display_name} {isMe && <span className="text-[var(--accent)]">(you)</span>}
+                      </span>
+                    )}
                     {uBadges.length > 0 && (
                       <span className="flex shrink-0 flex-wrap items-center gap-1">
                         {uBadges.map((b: StyledBadge) => (
