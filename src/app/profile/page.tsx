@@ -8,14 +8,6 @@ import { getSupabase } from "@/lib/supabase/client";
 import { fetchProfileAndSessions, type SplitProfile, type SplitSession } from "@/lib/drill/history";
 import { levelProgress } from "@/lib/drill/xp";
 
-interface BadgeItem {
-  id: string;
-  name: string;
-  description: string;
-  icon: string;
-  color: string;
-}
-
 function Sparkline({ values, color }: { values: number[]; color: string }) {
   if (values.length < 2) return null;
   const w = 220;
@@ -40,44 +32,63 @@ function Sparkline({ values, color }: { values: number[]; color: string }) {
 export default function ProfilePage() {
   const [loading, setLoading] = useState(true);
   const [signedIn, setSignedIn] = useState(false);
-  const [profile, setProfile] = useState<SplitProfile | null>(null);
-  const [sessions, setSessions] = useState<SplitSession[]>([]);
+  const [profile, setProfile] = useState(null as SplitProfile | null);
+  const [username, setUsername] = useState("");
+  const [usernameDraft, setUsernameDraft] = useState("");
+  const [editingHandle, setEditingHandle] = useState(false);
+  const [handleMsg, setHandleMsg] = useState("");
+  const [handleErr, setHandleErr] = useState(false);
+  const [sessions, setSessions] = useState([] as SplitSession[]);
   const [badges, setBadges] = useState([] as StyledBadge[]);
-  const [nameDraft, setNameDraft] = useState("");
-  const [savedMsg, setSavedMsg] = useState("");
 
   useEffect(() => {
     fetchProfileAndSessions().then(async (res) => {
       setSignedIn(Boolean(res.user));
       setProfile(res.profile);
-      setNameDraft(res.profile?.display_name ?? "");
       setSessions(res.sessions);
 
       const sb = getSupabase();
       if (sb && res.profile) {
-        const [{ data: ub }, { data: allB }] = await Promise.all([
+        const [{ data: ub }, { data: allB }, { data: pRow }] = await Promise.all([
           sb.from("split_user_badges").select("badge_id").eq("user_id", res.profile.id),
           sb.from("split_badges").select("id,name,description,icon,color,bg_color,text_color,font_size,font_family,radius"),
+          sb.from("split_profiles").select("username").eq("id", res.profile.id).maybeSingle(),
         ]);
-        const ownedIds = new Set((ub ?? []).map((x: { badge_id: string }) => x.badge_id));
+        const ownedIds = new Set(((ub ?? []) as { badge_id: string }[]).map((x) => x.badge_id));
         setBadges(((allB ?? []) as StyledBadge[]).filter((b) => ownedIds.has(b.id)));
+        const u = (pRow as { username?: string | null } | null)?.username ?? "";
+        setUsername(u);
+        setUsernameDraft(u);
       }
       setLoading(false);
     });
   }, []);
 
-  const saveName = async () => {
+  const saveUsername = async () => {
     const sb = getSupabase();
-    if (!sb || !profile || !nameDraft.trim()) return;
+    if (!sb || !profile) return;
+    const next = usernameDraft.trim().toLowerCase();
+    if (!/^[a-z0-9_]{3,20}$/.test(next)) {
+      setHandleErr(true);
+      setHandleMsg("3–20 chars: a–z, 0–9, or _ only");
+      return;
+    }
+    setHandleErr(false);
+    setHandleMsg("saving…");
     const { error } = await sb
       .from("split_profiles")
-      .update({ display_name: nameDraft.trim() })
+      .update({ username: next })
       .eq("id", profile.id);
-    if (!error) {
-      setProfile({ ...profile, display_name: nameDraft.trim() });
-      setSavedMsg("saved");
-      setTimeout(() => setSavedMsg(""), 1500);
+    if (error) {
+      setHandleErr(true);
+      setHandleMsg(error.message.includes("duplicate") ? "that username is taken" : error.message);
+      return;
     }
+    setUsername(next);
+    setEditingHandle(false);
+    setHandleErr(false);
+    setHandleMsg("updated");
+    setTimeout(() => setHandleMsg(""), 2500);
   };
 
   const signOut = async () => {
@@ -119,16 +130,27 @@ export default function ProfilePage() {
                     <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[color-mix(in_srgb,var(--accent)_20%,transparent)] font-mono text-lg font-bold text-[var(--accent)]">
                       {profile.display_name.slice(0, 1).toUpperCase()}
                     </div>
-                    <div className="flex items-center gap-2">
-                      <input
-                        value={nameDraft}
-                        onChange={(e) => setNameDraft(e.target.value)}
-                        onBlur={saveName}
-                        onKeyDown={(e) => e.key === "Enter" && saveName()}
-                        aria-label="Display name"
-                        className="rounded border border-transparent bg-transparent px-1 font-mono text-xl font-bold text-zinc-100 outline-none focus:border-white/20"
-                      />
-                      {savedMsg && <span className="font-mono text-[11px] text-[var(--accent)]">{savedMsg}</span>}
+                    <div>
+                      <div className="font-mono text-xl font-bold text-zinc-100">{profile.display_name}</div>
+                      <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-zinc-500">
+                        {username && <span>@{username}</span>}
+                        {username && (
+                          <Link href={`/u/${username}`} className="text-[var(--accent)] opacity-80 hover:opacity-100">
+                            public profile ↗
+                          </Link>
+                        )}
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setEditingHandle((v) => !v);
+                            setHandleMsg("");
+                            setUsernameDraft(username);
+                          }}
+                          className="underline opacity-60 hover:opacity-100"
+                        >
+                          {editingHandle ? "cancel" : "change username"}
+                        </button>
+                      </div>
                     </div>
                   </div>
                   <button
@@ -139,6 +161,32 @@ export default function ProfilePage() {
                     sign out
                   </button>
                 </div>
+
+                {editingHandle && (
+                  <div className="flex flex-wrap items-center gap-2 rounded-xl border border-white/10 bg-white/[0.02] p-3 font-mono text-xs">
+                    <span className="opacity-50">@</span>
+                    <input
+                      value={usernameDraft}
+                      onChange={(e) => setUsernameDraft(e.target.value.toLowerCase())}
+                      placeholder="your_handle"
+                      className="rounded border border-white/15 bg-black/30 px-2.5 py-1 text-zinc-100 outline-none focus:border-[var(--accent)]"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => void saveUsername()}
+                      className="rounded bg-[var(--accent)] px-3 py-1 font-semibold text-black"
+                    >
+                      save
+                    </button>
+                    <span className="text-[11px] opacity-45">once every 30 days</span>
+                  </div>
+                )}
+
+                {handleMsg && (
+                  <p className={`font-mono text-xs ${handleErr ? "text-red-400" : "text-[var(--accent)]"}`}>
+                    {handleMsg}
+                  </p>
+                )}
 
                 {badges.length > 0 && (
                   <div className="flex flex-wrap gap-2">
