@@ -1,11 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { RotateCcw, RefreshCw, AlertTriangle, FileText } from "lucide-react";
+import { RotateCcw, RefreshCw, AlertTriangle, FileText, Share2, Check, ExternalLink } from "lucide-react";
 import type { AnswerRecord, DrillQuestion } from "@/types/drill";
 import { displayAnswer } from "@/lib/drill/answer";
 import { fmtClock } from "@/lib/drill/stopwatch";
-import { formatMath } from "@/lib/formatMath";
+import { MathText } from "@/components/drill/MathText";
 
 export interface Summary {
   answered: number;
@@ -103,8 +103,22 @@ interface Props {
 
 export function ResultsView({ s, byId, flags, onRetryMissed, onRestart }: Props) {
   const [review, setReview] = useState(false);
+  const [copied, setCopied] = useState(false);
   const missed = s.records.filter((r) => !r.correct).length;
   const reviewItems = s.records.filter((r) => !r.correct || flags.has(r.id));
+  const weakest = s.bySub[0];
+  const hasWeak = weakest && weakest.correct < weakest.total;
+
+  const copyScore = async () => {
+    const text = `SPLIT by FocusED · ${s.pace.toFixed(1)} q/min · ${s.accuracy}% acc (${s.correct}/${s.answered}) in ${fmtClock(s.elapsedMs)}\nbeat me → https://split-focused.vercel.app`;
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // clipboard unavailable in restricted webview
+    }
+  };
 
   return (
     <section className="animate-question-enter space-y-6">
@@ -153,10 +167,22 @@ export function ResultsView({ s, byId, flags, onRetryMissed, onRestart }: Props)
         </div>
       </div>
 
-      {/* Subtopic bars */}
+      {/* Subtopic bars + FocusED funnel */}
       {s.bySub.length > 0 && (
         <div className="space-y-1.5">
-          <div className="font-mono text-[11px] uppercase tracking-widest opacity-45">subtopics · weakest first</div>
+          <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-widest opacity-45">
+            <span>subtopics · weakest first</span>
+            {hasWeak && (
+              <a
+                href="https://focused-edu.vercel.app"
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center gap-1 normal-case tracking-normal text-[var(--accent)] opacity-90 hover:opacity-100"
+              >
+                weak on {weakest.name.toLowerCase()}? study on FocusED <ExternalLink className="h-3 w-3" />
+              </a>
+            )}
+          </div>
           {s.bySub.map((b) => {
             const pct = Math.round((b.correct / b.total) * 100);
             return (
@@ -193,6 +219,9 @@ export function ResultsView({ s, byId, flags, onRetryMissed, onRestart }: Props)
         <button type="button" onClick={() => setReview((v) => !v)} className="flex items-center gap-1.5 opacity-70 transition-opacity hover:text-[var(--accent)] hover:opacity-100">
           <FileText className="h-4 w-4" /> {review ? "hide" : "review"}
         </button>
+        <button type="button" onClick={() => void copyScore()} className="flex items-center gap-1.5 text-[var(--accent)] opacity-85 transition-opacity hover:opacity-100">
+          {copied ? <Check className="h-4 w-4" /> : <Share2 className="h-4 w-4" />} {copied ? "copied!" : "share score"}
+        </button>
       </div>
 
       {review && (
@@ -207,11 +236,12 @@ export function ResultsView({ s, byId, flags, onRetryMissed, onRestart }: Props)
                   {q.subtopic.toLowerCase()} · {r.correct ? "correct" : "missed"}
                   {flags.has(r.id) && " · flagged"}
                 </div>
-                <p className="whitespace-pre-wrap">{formatMath(q.stem)}</p>
+                <div className="whitespace-pre-wrap"><MathText text={q.stem} /></div>
                 <p className="font-mono text-xs">
-                  <span className="text-red-400">{r.given ? `you: ${r.given}` : "you: skipped"}</span> · <span className="text-[var(--accent)]">ans: {formatMath(displayAnswer(q))}</span>
+                  <span className="text-red-400">{r.given ? `you: ${r.given}` : "you: skipped"}</span> ·{" "}
+                  <span className="text-[var(--accent)]">ans: <MathText text={displayAnswer(q)} /></span>
                 </p>
-                {q.explanation && <p className="whitespace-pre-wrap opacity-80">{formatMath(q.explanation)}</p>}
+                {q.explanation && <div className="whitespace-pre-wrap opacity-80"><MathText text={q.explanation} /></div>}
                 {q.desmos_tip && <p className="whitespace-pre-wrap text-sky-400/90"><b className="font-mono text-xs">desmos </b>{q.desmos_tip}</p>}
                 {q.watch_out && <p className="whitespace-pre-wrap text-amber-400/90"><b className="font-mono text-xs">watch out </b>{q.watch_out}</p>}
               </article>
