@@ -3,15 +3,10 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { SiteHeader } from "@/components/SiteHeader";
+import { BadgePill, type StyledBadge } from "@/components/BadgePill";
 import { getSupabase } from "@/lib/supabase/client";
 import { fetchLeaderboard, type LbMetric, type LbPeriod, type LeaderboardRow } from "@/lib/drill/history";
 
-interface BadgeItem {
-  id: string;
-  name: string;
-  icon: string;
-  color: string;
-}
 
 const PERIODS: { key: LbPeriod; label: string }[] = [
   { key: "daily", label: "daily" },
@@ -24,7 +19,7 @@ export default function LeaderboardPage() {
   const [period, setPeriod] = useState<LbPeriod>("weekly");
   const [metric, setMetric] = useState<LbMetric>("xp");
   const [rows, setRows] = useState<LeaderboardRow[]>([]);
-  const [badgesByUser, setBadgesByUser] = useState(new Map() as Map<string, BadgeItem[]>);
+  const [badgesByUser, setBadgesByUser] = useState(new Map() as Map<string, StyledBadge[]>);
   const [live, setLive] = useState(true);
   const [userId, setUserId] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
@@ -33,12 +28,12 @@ export default function LeaderboardPage() {
     const sb = getSupabase();
     if (!sb) return;
     Promise.all([
-      sb.from("split_badges").select("id,name,icon,color"),
+      sb.from("split_badges").select("id,name,description,icon,color,bg_color,text_color,font_size,font_family,radius"),
       sb.from("split_user_badges").select("user_id,badge_id"),
     ]).then(([bRes, ubRes]) => {
-      const bMap = new Map<string, BadgeItem>();
-      for (const b of (bRes.data ?? []) as BadgeItem[]) bMap.set(b.id, b);
-      const uMap = new Map<string, BadgeItem[]>();
+      const bMap = new Map<string, StyledBadge>();
+      for (const b of (bRes.data ?? []) as StyledBadge[]) bMap.set(b.id, b);
+      const uMap = new Map<string, StyledBadge[]>();
       for (const ub of (ubRes.data ?? []) as { user_id: string; badge_id: string }[]) {
         const badge = bMap.get(ub.badge_id);
         if (!badge) continue;
@@ -109,7 +104,7 @@ export default function LeaderboardPage() {
         </div>
       )}
 
-      <main className="overflow-hidden rounded-xl border border-white/10">
+      <main className="rounded-xl border border-white/10">
         {loading ? (
           <p className="p-5 font-mono text-xs text-zinc-500">loading rankings…</p>
         ) : rows.length === 0 ? (
@@ -134,11 +129,9 @@ export default function LeaderboardPage() {
                       {r.display_name} {isMe && <span className="text-[var(--accent)]">(you)</span>}
                     </span>
                     {uBadges.length > 0 && (
-                      <span className="flex shrink-0 items-center gap-1">
-                        {uBadges.map((b: BadgeItem) => (
-                          <span key={b.id} title={b.name} className="text-xs leading-none">
-                            {b.icon}
-                          </span>
+                      <span className="flex shrink-0 flex-wrap items-center gap-1">
+                        {uBadges.map((b: StyledBadge) => (
+                          <BadgePill key={b.id} badge={b} />
                         ))}
                       </span>
                     )}

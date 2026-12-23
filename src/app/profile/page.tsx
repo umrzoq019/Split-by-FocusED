@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { SiteHeader } from "@/components/SiteHeader";
+import { BadgePill, type StyledBadge } from "@/components/BadgePill";
 import { getSupabase } from "@/lib/supabase/client";
 import { fetchProfileAndSessions, type SplitProfile, type SplitSession } from "@/lib/drill/history";
 import { levelProgress } from "@/lib/drill/xp";
@@ -41,7 +42,7 @@ export default function ProfilePage() {
   const [signedIn, setSignedIn] = useState(false);
   const [profile, setProfile] = useState<SplitProfile | null>(null);
   const [sessions, setSessions] = useState<SplitSession[]>([]);
-  const [badges, setBadges] = useState<BadgeItem[]>([]);
+  const [badges, setBadges] = useState([] as StyledBadge[]);
   const [nameDraft, setNameDraft] = useState("");
   const [savedMsg, setSavedMsg] = useState("");
 
@@ -56,10 +57,10 @@ export default function ProfilePage() {
       if (sb && res.profile) {
         const [{ data: ub }, { data: allB }] = await Promise.all([
           sb.from("split_user_badges").select("badge_id").eq("user_id", res.profile.id),
-          sb.from("split_badges").select("id,name,description,icon,color"),
+          sb.from("split_badges").select("id,name,description,icon,color,bg_color,text_color,font_size,font_family,radius"),
         ]);
         const ownedIds = new Set((ub ?? []).map((x: { badge_id: string }) => x.badge_id));
-        setBadges(((allB ?? []) as BadgeItem[]).filter((b) => ownedIds.has(b.id)));
+        setBadges(((allB ?? []) as StyledBadge[]).filter((b) => ownedIds.has(b.id)));
       }
       setLoading(false);
     });
@@ -142,15 +143,7 @@ export default function ProfilePage() {
                 {badges.length > 0 && (
                   <div className="flex flex-wrap gap-2">
                     {badges.map((b) => (
-                      <span
-                        key={b.id}
-                        title={b.description}
-                        className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-xs"
-                        style={{ borderColor: b.color, color: b.color }}
-                      >
-                        <span>{b.icon}</span>
-                        <span>{b.name}</span>
-                      </span>
+                      <BadgePill key={b.id} badge={b} />
                     ))}
                   </div>
                 )}
