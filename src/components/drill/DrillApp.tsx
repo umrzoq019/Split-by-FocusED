@@ -10,6 +10,7 @@ import { checkAnswer } from "@/lib/drill/answer";
 import { DEFAULT_CONFIG, fmtLimit, loadConfig, pbKey, sanitize, saveConfig } from "@/lib/drill/config";
 import { Stopwatch } from "@/lib/drill/stopwatch";
 import { getFlags, getMissed, getPbs, savePb, toggleFlag, updateMissed } from "@/lib/drill/store";
+import { WeakSpots } from "./WeakSpots";
 import { recordSession } from "@/lib/drill/history";
 import { orderWithCooldown, pushRecentId } from "@/lib/drill/cooldown";
 import { DEFAULT_SHORTCUTS, labelForKey, loadShortcuts, onShortcutsChange, type SplitShortcuts } from "@/lib/drill/shortcuts";
@@ -270,13 +271,14 @@ export function DrillApp() {
       return;
     }
     if (k === "Tab") {
-      if (inCfg || t === restartRef.current) return;
+      if (phase === "paused" || inCfg || t === restartRef.current) return;
       e.preventDefault();
       if (sc.restart === "tab") startSession();
       else restartRef.current?.focus();
       return;
     }
     if (inCfg || t === restartRef.current) return;
+    if (k === "Enter" && (t.tagName === "BUTTON" || t.tagName === "A")) return; // native activation
     if (phase === "paused") {
       if (k === "Enter") {
         e.preventDefault();
@@ -364,6 +366,9 @@ export function DrillApp() {
       <main className="flex flex-1 flex-col justify-center py-4">
         {loadErr && <p className="font-mono text-sm text-red-400">failed to load question bank: {loadErr}</p>}
         {!loadErr && !bank && <p className="font-mono text-sm text-zinc-500">loading bank…</p>}
+        {bank && phase === "ready" && records.length === 0 && (
+          <WeakSpots onPick={(domain, subtopic) => updateCfg({ domain, subtopic, mode: cfg.mode === "retry" ? "questions" : cfg.mode })} />
+        )}
 
         {poolEmpty && (
           <div className="space-y-3 font-mono text-sm text-zinc-400">

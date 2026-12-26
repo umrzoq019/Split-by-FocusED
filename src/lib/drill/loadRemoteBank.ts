@@ -41,8 +41,9 @@ export async function loadBank(): Promise<BankFile> {
       if (all.length > 0) {
         const questions: BankQuestion[] = all.map((r) => ({
           id: r.id,
-          source: "Split",
-          is_official_college_board: false,
+          source: r.id.startsWith("ttp_") ? "TopTierPrep" : "Split",
+          // the table has no source column: College Board items keep their "cb_" id prefix
+          is_official_college_board: r.id.startsWith("cb_"),
           domain: r.domain,
           skill: r.skill,
           difficulty: r.difficulty,

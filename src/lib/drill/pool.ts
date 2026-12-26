@@ -4,10 +4,13 @@ import { DOMAIN_KEY, normalizeSubtopic } from "@/lib/normalizeSubtopic";
 
 /** Normalize once at load. */
 export function prepareBank(file: BankFile): DrillQuestion[] {
+  // If a bank carries no official flags at all, don't let that empty Easy Peasy / Medium Hard.
+  const hasOfficial = file.questions.some((q) => q.is_official_college_board);
   return file.questions
     .filter((q: BankQuestion) => q.question_type === "mcq" || acceptedValues(q.answer).length > 0) // drop SPR rows with truncated answers
     .map((q: BankQuestion) => ({
       ...q,
+      is_official_college_board: hasOfficial ? q.is_official_college_board : true,
       domainKey: DOMAIN_KEY[q.domain],
       subtopic: normalizeSubtopic(q.domain, q.skill),
       stemLen: q.stem.length,
