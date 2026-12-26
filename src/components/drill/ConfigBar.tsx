@@ -114,7 +114,7 @@ export const ConfigBar = memo(function ConfigBar({ cfg, poolCount, subCounts, on
             ))}
             {custom === null ? (
               <Pill active={!presets.includes(cfg.limit)} onClick={() => setCustom("")}>
-                {presets.includes(cfg.limit) ? "…" : isTime ? `${+(cfg.limit / 60).toFixed(1)}m` : cfg.limit}
+                {presets.includes(cfg.limit) ? "custom" : isTime ? `${+(cfg.limit / 60).toFixed(1)}m` : cfg.limit}
               </Pill>
             ) : (
               <input

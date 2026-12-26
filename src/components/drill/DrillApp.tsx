@@ -11,7 +11,7 @@ import { DEFAULT_CONFIG, fmtLimit, loadConfig, pbKey, sanitize, saveConfig } fro
 import { Stopwatch } from "@/lib/drill/stopwatch";
 import { getFlags, getMissed, getPbs, savePb, toggleFlag, updateMissed } from "@/lib/drill/store";
 import { WeakSpots } from "./WeakSpots";
-import { recordSession } from "@/lib/drill/history";
+import { getLocalSessions, recordSession } from "@/lib/drill/history";
 import { orderWithCooldown, pushRecentId } from "@/lib/drill/cooldown";
 import { DEFAULT_SHORTCUTS, labelForKey, loadShortcuts, onShortcutsChange, type SplitShortcuts } from "@/lib/drill/shortcuts";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -361,11 +361,17 @@ export function DrillApp() {
     <div className="mx-auto flex min-h-dvh w-full max-w-3xl flex-col gap-4 px-4 py-4">
       <SiteHeader />
 
+      {/* focus mode: faded, not removed, so nothing shifts under the cursor */}
+      <div className={phase === "running" ? "pointer-events-none invisible" : ""}>
       <ConfigBar cfg={cfg} poolCount={pool.length} subCounts={subCounts} onChange={updateCfg} />
+      </div>
 
       <main className="flex flex-1 flex-col justify-center py-4">
         {loadErr && <p className="font-mono text-sm text-red-400">failed to load question bank: {loadErr}</p>}
         {!loadErr && !bank && <p className="font-mono text-sm text-zinc-500">loading bank…</p>}
+        {bank && phase === "ready" && records.length === 0 && getLocalSessions().length === 0 && (
+          <p className="mb-4 font-mono text-xs opacity-60">timed SAT Math sprints · click or press 1–4, then enter · your weak topics show up after the first run</p>
+        )}
         {bank && phase === "ready" && records.length === 0 && (
           <WeakSpots onPick={(domain, subtopic) => updateCfg({ domain, subtopic, mode: cfg.mode === "retry" ? "questions" : cfg.mode })} />
         )}
@@ -395,7 +401,7 @@ export function DrillApp() {
               <div className="flex items-baseline gap-3">
                 <Clock sw={sw} dir={cfg.mode === "time" ? "down" : "up"} limitMs={cfg.mode === "time" ? cfg.limit * 1000 : 0} sessionKey={sessionKey} onExpire={expire} />
                 <span className="font-mono text-sm tabular-nums text-zinc-500">
-                  {isQMode ? `${records.length}/${total}` : `${correct}/${records.length}`}
+                  {isQMode ? `${records.length}/${total}` : `${correct} correct · ${records.length} done`}
                   {streak > 1 && <span className="ml-2 text-amber-400">×{streak}</span>}
                 </span>
               </div>

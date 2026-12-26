@@ -39,8 +39,8 @@ export const QuestionCard = memo(function QuestionCard({ q, sel, text, result, f
       <p className="whitespace-pre-wrap text-[17px] leading-relaxed text-zinc-100"><MathText text={q.stem} /></p>
 
       {q.question_type === "mcq" ? (
-        <div className="grid gap-2" role="radiogroup">
-          {letters.map((l, i) => {
+        <div className={`grid gap-2 ${letters.every((l) => q.choices[l].length <= 24) ? "sm:grid-cols-2" : ""}`} role="radiogroup">
+          {letters.map((l) => {
             const isSel = sel === l;
             const isAns = result && l === q.answer;
             const isBad = result && isSel && !result.correct;
@@ -65,7 +65,6 @@ export const QuestionCard = memo(function QuestionCard({ q, sel, text, result, f
               >
                 <span className="mt-0.5 font-mono text-xs text-zinc-500">
                   {l}
-                  <span className="text-zinc-600">/{i + 1}</span>
                 </span>
                 <span className="whitespace-pre-wrap text-zinc-100"><MathText text={q.choices[l]} /></span>
               </button>
