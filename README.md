@@ -30,6 +30,18 @@ A fast, keyboard-first, distraction-free speed-drill platform for Digital SAT Ma
 ## Local Development
 
 ```bash
-git clone [https://github.com/umrzoq019/Split-by-FocusED.git](https://github.com/umrzoq019/Split-by-FocusED.git)
+git clone https://github.com/umrzoq019/Split-by-FocusED.git
 cd Split-by-FocusED
 npm install
+cp .env.example .env.local   # optional: add Supabase URL + anon key
+npm run dev                  # http://localhost:3000
+```
+
+Without Supabase keys the app runs on a small starter question bank.
+
+## Checks
+
+```bash
+npm run build
+npx next lint
+```
