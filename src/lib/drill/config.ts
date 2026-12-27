@@ -2,7 +2,7 @@ import type { DomainKey, DrillConfig, DrillDifficulty, DrillFormat, DrillMode } 
 import { SUBTOPICS } from "@/lib/normalizeSubtopic";
 
 export const TIME_PRESETS = [60, 180, 300, 600, 900, 2100];
-export const Q_PRESETS = [5, 10, 15, 22, 30, 50];
+export const Q_PRESETS = [5, 10, 15, 22, 25, 30, 50];
 export const DEFAULT_CONFIG: DrillConfig = {
   mode: "questions",
   limit: 10,

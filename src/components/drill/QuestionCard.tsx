@@ -5,6 +5,7 @@ import { Flag } from "lucide-react";
 import type { DrillQuestion } from "@/types/drill";
 import { displayAnswer } from "@/lib/drill/answer";
 import { MathText } from "./MathText";
+import { ReportButton } from "./ReportButton";
 
 interface Props {
   q: DrillQuestion;
@@ -66,7 +67,7 @@ export const QuestionCard = memo(function QuestionCard({ q, sel, text, result, f
                 <span className="mt-0.5 font-mono text-xs text-zinc-500">
                   {l}
                 </span>
-                <span className="whitespace-pre-wrap text-zinc-100"><MathText text={q.choices[l]} /></span>
+                <span className="min-w-0 whitespace-pre-wrap break-words text-zinc-100"><MathText text={q.choices[l]} /></span>
               </button>
             );
           })}
@@ -107,6 +108,7 @@ export const QuestionCard = memo(function QuestionCard({ q, sel, text, result, f
           </div>
         </details>
       )}
+      {result && <ReportButton key={q.id} questionId={q.id} />}
     </section>
   );
 });

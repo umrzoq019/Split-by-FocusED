@@ -34,6 +34,7 @@ export interface DrillQuestion extends BankQuestion {
   domainKey: DomainKey;
   subtopic: string;
   stemLen: number;
+  literalTiers: boolean;
 }
 
 export type DrillMode = "time" | "questions" | "zen" | "retry";

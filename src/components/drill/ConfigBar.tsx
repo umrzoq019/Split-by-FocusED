@@ -16,9 +16,9 @@ interface Props {
 const MODES: DrillMode[] = ["time", "questions", "zen", "retry"];
 const DIFFS: { id: DrillDifficulty; label: string; tip: string }[] = [
   { id: "all", label: "all", tip: "All difficulties mixed" },
-  { id: "easy-peasy", label: "easy", tip: "Easy / College Board Medium" },
-  { id: "medium-hard", label: "medium", tip: "Medium + Hard" },
-  { id: "stressing", label: "hard", tip: "Hard only (stressing)" },
+  { id: "easy-peasy", label: "easy", tip: "Easy" },
+  { id: "medium-hard", label: "medium", tip: "Medium" },
+  { id: "stressing", label: "hard", tip: "Hard" },
 ];
 const FORMATS: DrillFormat[] = ["all", "mcq", "spr"];
 const DOMAINS: (DomainKey | "all")[] = ["all", "algebra", "advanced", "geometry", "psda"];

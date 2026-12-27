@@ -2,42 +2,24 @@
 
 import { Fragment, useMemo } from "react";
 import katex from "katex";
+import { splitMath } from "@/lib/drill/mathSplit";
 
-/**
- * Renders text containing $...$ (inline LaTeX) or $$...$$ (display LaTeX) via KaTeX.
- * Plain text without $ delimiters renders normally.
- */
+/** Renders text with $...$ / $$...$$ LaTeX via KaTeX. */
 export function MathText({ text }: { text: string }) {
-  const parts = useMemo(() => {
-    if (!text) return [];
-    return text.split(/(\$\$[\s\S]+?\$\$|\$[^$\n]+\$)/g);
-  }, [text]);
+  const parts = useMemo(() => splitMath(text ?? ""), [text]);
 
   return (
     <>
       {parts.map((part, i) => {
-        if (!part) return null;
-
-        const isDisplay = part.startsWith("$$") && part.endsWith("$$") && part.length > 4;
-        const isInline = !isDisplay && part.startsWith("$") && part.endsWith("$") && part.length > 2;
-
-        if (isDisplay || isInline) {
-          const expr = isDisplay ? part.slice(2, -2) : part.slice(1, -1);
-          const html = katex.renderToString(expr, {
-            displayMode: isDisplay,
-            throwOnError: false,
-            strict: false,
-          });
-          return (
-            <span
-              key={i}
-              className={isDisplay ? "my-2 block overflow-x-auto" : "inline-block align-baseline"}
-              dangerouslySetInnerHTML={{ __html: html }}
-            />
-          );
-        }
-
-        return <Fragment key={i}>{part}</Fragment>;
+        if (!part.math) return <Fragment key={i}>{part.value}</Fragment>;
+        const html = katex.renderToString(part.value, { displayMode: part.display, throwOnError: false, strict: false });
+        // long expressions scroll inside their own box instead of widening the page
+        const cls = part.display
+          ? "my-2 block max-w-full overflow-x-auto"
+          : part.value.length > 24
+            ? "inline-block max-w-full overflow-x-auto overflow-y-hidden align-bottom"
+            : "inline-block align-baseline";
+        return <span key={i} className={cls} dangerouslySetInnerHTML={{ __html: html }} />;
       })}
     </>
   );
