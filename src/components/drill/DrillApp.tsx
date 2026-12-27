@@ -278,7 +278,7 @@ export function DrillApp() {
       return;
     }
     if (inCfg || t === restartRef.current) return;
-    if (k === "Enter" && (t.tagName === "BUTTON" || t.tagName === "A")) return; // native activation
+    if (k === "Enter" && (t.tagName === "BUTTON" || t.tagName === "A" || t.tagName === "SUMMARY")) return; // native activation
     if (phase === "paused") {
       if (k === "Enter") {
         e.preventDefault();
@@ -293,6 +293,14 @@ export function DrillApp() {
     }
     const lk = k.toLowerCase();
     const inInput = t.tagName === "INPUT" || t.tagName === "TEXTAREA";
+    if (!inInput && lk === "e") {
+      const d = document.querySelector<HTMLDetailsElement>("[data-explain]");
+      if (d) {
+        e.preventDefault();
+        d.open = !d.open;
+        return;
+      }
+    }
     if (!inInput && sc.restart === "r" && lk === "r") {
       e.preventDefault();
       startSession();
@@ -402,6 +410,7 @@ export function DrillApp() {
                 <Clock sw={sw} dir={cfg.mode === "time" ? "down" : "up"} limitMs={cfg.mode === "time" ? cfg.limit * 1000 : 0} sessionKey={sessionKey} onExpire={expire} />
                 <span className="font-mono text-sm tabular-nums text-zinc-500">
                   {isQMode ? `${records.length}/${total}` : `${correct} correct · ${records.length} done`}
+                  {records.length > 0 && <span className="ml-2">{Math.round((correct / records.length) * 100)}%</span>}
                   {streak > 1 && <span className="ml-2 text-amber-400">×{streak}</span>}
                 </span>
               </div>
@@ -409,19 +418,24 @@ export function DrillApp() {
                 <span className="hidden sm:inline">
                   {cfg.mode} {cfg.mode === "time" || cfg.mode === "questions" ? fmtLimit(cfg) : ""}
                 </span>
-                <button type="button" onClick={flag} aria-label="Flag question (F)" className="rounded p-1.5 hover:text-amber-400">
+                <button type="button" onClick={flag} aria-label="Flag question (F)" className="rounded p-1.5 focus-visible:outline focus-visible:outline-[var(--accent)] hover:text-amber-400">
                   <Flag className={`h-4 w-4 ${flags.has(q.id) ? "fill-amber-400 text-amber-400" : ""}`} />
                 </button>
-                <button type="button" onClick={phase === "running" ? pause : undefined} aria-label="Pause (Esc)" className="rounded p-1.5 hover:text-zinc-100">
+                <button type="button" onClick={phase === "running" ? pause : undefined} aria-label="Pause (Esc)" className="rounded p-1.5 focus-visible:outline focus-visible:outline-[var(--accent)] hover:text-zinc-100">
                   <Pause className="h-4 w-4" />
                 </button>
                 {(cfg.mode === "zen" || records.length > 0) && (
-                  <button type="button" onClick={() => finish(records)} className="rounded px-2 py-1 hover:text-zinc-100">
+                  <button type="button" onClick={() => finish(records)} className="rounded px-2 py-1 focus-visible:outline focus-visible:outline-[var(--accent)] hover:text-zinc-100">
                     end
                   </button>
                 )}
               </div>
             </div>
+            {isQMode && (
+              <div className="h-0.5 rounded bg-white/10" role="progressbar" aria-valuenow={records.length} aria-valuemin={0} aria-valuemax={total}>
+                <div className="h-full rounded bg-[var(--accent)] transition-[width]" style={{ width: `${(records.length / Math.max(1, total)) * 100}%` }} />
+              </div>
+            )}
             <QuestionCard
               key={q.id + ":" + idx}
               q={q}

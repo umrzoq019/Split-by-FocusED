@@ -16,7 +16,18 @@ interface RemoteQuestionRow {
   requires_figure: boolean | null;
 }
 
-export async function loadBank(): Promise<BankFile> {
+let cached: Promise<BankFile> | null = null;
+
+/** One fetch per tab: revisiting the drill reuses the bank. A failure is not cached. */
+export function loadBank(): Promise<BankFile> {
+  cached ??= fetchBank().catch((e) => {
+    cached = null;
+    throw e;
+  });
+  return cached;
+}
+
+async function fetchBank(): Promise<BankFile> {
   const sb = getSupabase();
   if (sb) {
     try {

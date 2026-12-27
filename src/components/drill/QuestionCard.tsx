@@ -95,6 +95,18 @@ export const QuestionCard = memo(function QuestionCard({ q, sel, text, result, f
           {result.correct ? "correct" : "wrong"} · answer <MathText text={displayAnswer(q)} /> · <span className="text-zinc-500">enter → next</span>
         </p>
       )}
+      {result && (q.explanation || q.desmos_tip || q.watch_out) && (
+        <details data-explain className="rounded-lg border border-white/10 px-3.5 py-2 text-sm">
+          <summary className="cursor-pointer font-mono text-xs text-zinc-500 focus-visible:outline focus-visible:outline-[var(--accent)]">
+            explanation (e)
+          </summary>
+          <div className="space-y-2 pt-2 text-zinc-300">
+            {q.explanation && <p className="whitespace-pre-wrap"><MathText text={q.explanation} /></p>}
+            {q.desmos_tip && <p className="whitespace-pre-wrap"><b className="font-mono text-xs">desmos </b><MathText text={q.desmos_tip} /></p>}
+            {q.watch_out && <p className="whitespace-pre-wrap"><b className="font-mono text-xs">watch out </b><MathText text={q.watch_out} /></p>}
+          </div>
+        </details>
+      )}
     </section>
   );
 });
