@@ -4,7 +4,10 @@ import { loadBank } from "@/lib/drill/loadRemoteBank";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Flag, Pause } from "lucide-react";
-import type { AnswerRecord, DrillConfig, DrillQuestion } from "@/types/drill";
+import type { AnswerRecord, DomainKey, DrillConfig, DrillQuestion } from "@/types/drill";
+import { SUBTOPICS } from "@/lib/normalizeSubtopic";
+import { playCorrect, playFinish, playWrong } from "@/lib/audio";
+import { loadSound, onSoundChange, saveSound } from "@/lib/drill/sound";
 import { buildQueue, filterBase, prepareBank, subtopicCounts } from "@/lib/drill/pool";
 import { checkAnswer } from "@/lib/drill/answer";
 import { DEFAULT_CONFIG, fmtLimit, loadConfig, pbKey, sanitize, saveConfig } from "@/lib/drill/config";
@@ -18,7 +21,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { Clock } from "./Clock";
 import { ConfigBar } from "./ConfigBar";
 import { QuestionCard } from "./QuestionCard";
-import { ResultsView, summarize, type Summary } from "./ResultsView";
+import { ResultsView, summarize, type SaveInfo, type Summary } from "./ResultsView";
 
 type Phase = "ready" | "running" | "paused" | "done";
 
@@ -31,6 +34,8 @@ export function DrillApp() {
   const [missed, setMissed] = useState<Set<string>>(new Set());
   const [flags, setFlags] = useState<Set<string>>(new Set());
   const [sc, setSc] = useState<SplitShortcuts>(DEFAULT_SHORTCUTS);
+  const [sound, setSound] = useState(false);
+  const [reward, setReward] = useState<SaveInfo | null>(null);
 
   const [phase, setPhase] = useState<Phase>("ready");
   const [queue, setQueue] = useState<DrillQuestion[]>([]);
@@ -49,6 +54,9 @@ export function DrillApp() {
   const keyRef = useRef<(e: KeyboardEvent) => void>(() => {});
   const finishRef = useRef<() => void>(() => {});
   const poolRef = useRef<DrillQuestion[]>([]);
+  const runIdRef = useRef(0);
+  const soundRef = useRef(false);
+  soundRef.current = sound;
 
   // ---- load: config (localStorage + URL) and lazy question bank ----
   useEffect(() => {
@@ -56,7 +64,9 @@ export function DrillApp() {
     setMissed(new Set(getMissed()));
     setFlags(new Set(getFlags()));
     setSc(loadShortcuts());
+    setSound(loadSound());
     const unsubSc = onShortcutsChange(setSc);
+    const unsubSound = onSoundChange(setSound);
     setHydrated(true);
     let dead = false;
     loadBank()
@@ -65,6 +75,7 @@ export function DrillApp() {
     return () => {
       dead = true;
       unsubSc();
+      unsubSound();
     };
   }, []);
 
@@ -97,6 +108,8 @@ export function DrillApp() {
     sw.reset();
     doneRef.current = false;
     qStart.current = 0;
+    runIdRef.current += 1;
+    setReward(null);
     setQueue(orderWithCooldown(buildQueue(poolRef.current, cfgRef.current)));
     setIdx(0);
     setRecords([]);
@@ -146,6 +159,10 @@ export function DrillApp() {
       );
       setMissed(new Set(getMissed()));
       setSummary({ ...base, newPb, pbLabel });
+      playFinish(soundRef.current, newPb);
+      const runId = ++runIdRef.current;
+      setReward({ status: "saving" });
+      setPhase("done");
       void recordSession({
         mode: c.mode,
         difficulty: c.difficulty,
@@ -156,8 +173,18 @@ export function DrillApp() {
         correct: base.correct,
         elapsedMs: elapsed,
         bySub: base.bySub,
-      });
-      setPhase("done");
+      })
+        .then((res) => {
+          if (runIdRef.current !== runId) return;
+          if (res.savedRemote) {
+            setReward({ status: "saved", xp: res.xpEarned ?? 0, tokens: res.tokensEarned ?? 0 });
+          } else {
+            setReward(res.signedIn ? { status: "error" } : { status: "guest" });
+          }
+        })
+        .catch(() => {
+          if (runIdRef.current === runId) setReward({ status: "error" });
+        });
     },
     [sw]
   );
@@ -204,6 +231,17 @@ export function DrillApp() {
     sw.start();
     setPhase("running");
   };
+  const advanceRef = useRef(advance);
+  advanceRef.current = advance;
+
+  // auto-next setting (SiteHeader → settings): move on after feedback once enabled
+  useEffect(() => {
+    if (!submitted || !sc.autoAdvance || phase !== "running") return;
+    const t = window.setTimeout(() => {
+      advanceRef.current(recordsRef.current.length, recordsRef.current);
+    }, 650);
+    return () => window.clearTimeout(t);
+  }, [submitted, sc.autoAdvance, phase, idx]);
 
   const submit = () => {
     if (!q || submitted) return;
@@ -211,6 +249,8 @@ export function DrillApp() {
     if (!given) return;
     const correct = checkAnswer(q, given);
     commit(given, correct);
+    if (correct) playCorrect(soundRef.current);
+    else playWrong(soundRef.current);
     setSubmitted({ correct });
   };
 
@@ -398,8 +438,13 @@ export function DrillApp() {
             s={summary}
             byId={byId}
             flags={flags}
+            save={reward}
             onRestart={startSession}
             onRetryMissed={() => updateCfg({ mode: "retry", limit: Math.max(1, Math.min(50, missed.size)) })}
+            onPracticeSubtopic={(subtopic) => {
+              const domain = (Object.keys(SUBTOPICS) as DomainKey[]).find((d) => SUBTOPICS[d].includes(subtopic));
+              if (domain) updateCfg({ domain, subtopic, mode: cfg.mode === "retry" ? "questions" : cfg.mode });
+            }}
           />
         )}
 
@@ -411,6 +456,11 @@ export function DrillApp() {
                 <span className="font-mono text-sm tabular-nums text-zinc-500">
                   {isQMode ? `${records.length}/${total}` : `${correct} correct · ${records.length} done`}
                   {records.length > 0 && <span className="ml-2">{Math.round((correct / records.length) * 100)}%</span>}
+                  {records.length > 0 && (
+                    <span className="ml-2 opacity-70">
+                      {(records.reduce((a, r) => a + r.ms, 0) / records.length / 1000).toFixed(1)}s/q
+                    </span>
+                  )}
                   {streak > 1 && <span className="ml-2 text-amber-400">×{streak}</span>}
                 </span>
               </div>
@@ -454,14 +504,27 @@ export function DrillApp() {
 
       <footer className="flex flex-wrap items-center justify-between gap-2 pb-2 font-mono text-[11px] text-zinc-600">
         <span>1-4/a-d pick · enter submit/next · {sc.flag} flag · {labelForKey(sc.skip)} skip · esc pause</span>
-        <button
-          ref={restartRef}
-          type="button"
-          onClick={startSession}
-          className="rounded-md border border-white/10 px-2 py-1 text-zinc-400 hover:text-zinc-100 focus:outline-none focus-visible:border-[var(--accent)] focus-visible:text-[var(--accent)]"
-        >
-          {sc.restart === "off" ? "click — restart" : `${sc.restart} — restart`}
-        </button>
+        <span className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => saveSound(!sound)}
+            aria-pressed={sound}
+            title="Correct / wrong / finish chimes (off by default)"
+            className={`rounded-md border px-2 py-1 hover:text-zinc-100 focus:outline-none focus-visible:border-[var(--accent)] ${
+              sound ? "border-[var(--accent)]/50 text-[var(--accent)]" : "border-white/10 text-zinc-400"
+            }`}
+          >
+            sound {sound ? "on" : "off"}
+          </button>
+          <button
+            ref={restartRef}
+            type="button"
+            onClick={startSession}
+            className="rounded-md border border-white/10 px-2 py-1 text-zinc-400 hover:text-zinc-100 focus:outline-none focus-visible:border-[var(--accent)] focus-visible:text-[var(--accent)]"
+          >
+            {sc.restart === "off" ? "click — restart" : `${sc.restart} — restart`}
+          </button>
+        </span>
       </footer>
 
       {phase === "paused" && (

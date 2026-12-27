@@ -87,7 +87,7 @@ export async function recordSession(input: {
   correct: number;
   elapsedMs: number;
   bySub: { name: string; correct: number; total: number }[];
-}): Promise<{ savedRemote: boolean; xpEarned?: number; tokensEarned?: number }> {
+}): Promise<{ savedRemote: boolean; xpEarned?: number; tokensEarned?: number; signedIn: boolean }> {
   const payload = {
     mode: normalizeMode(input.mode),
     difficulty: normalizeDifficulty(input.difficulty),
@@ -101,7 +101,7 @@ export async function recordSession(input: {
     subtopic_stats: input.bySub ?? [],
   };
 
-  if (payload.answered <= 0) return { savedRemote: false };
+  if (payload.answered <= 0) return { savedRemote: false, signedIn: false };
 
   // Always keep a lightweight local history for guest mode
   try {
@@ -124,10 +124,10 @@ export async function recordSession(input: {
   }
 
   const sb = getSupabase();
-  if (!sb) return { savedRemote: false };
+  if (!sb) return { savedRemote: false, signedIn: false };
   const { data: userRes } = await sb.auth.getUser();
   const user = userRes.user;
-  if (!user) return { savedRemote: false };
+  if (!user) return { savedRemote: false, signedIn: false };
 
   await ensureSplitProfile(user);
   const { data, error } = await sb
@@ -136,11 +136,12 @@ export async function recordSession(input: {
     .select("xp_earned, tokens_earned")
     .single();
 
-  if (error || !data) return { savedRemote: false };
+  if (error || !data) return { savedRemote: false, signedIn: true };
   return {
     savedRemote: true,
     xpEarned: Number(data.xp_earned ?? 0),
     tokensEarned: Number(data.tokens_earned ?? 0),
+    signedIn: true,
   };
 }
 

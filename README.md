@@ -9,12 +9,13 @@ A fast, keyboard-first, distraction-free speed-drill platform for Digital SAT Ma
 
 ## Features
 
-- **Monkeytype-Style Drill Loop (`/`)** — Instant start with zero clutter. Modes: `time`, `questions`, `zen`, and `retry missed`.
-- **1,160+ KaTeX SAT Math Questions** — Served live from Supabase (`split_questions`) with automatic pagination and local JSON fallback. Balanced across **Algebra**, **Advanced Math**, **Geometry & Trigonometry**, and **Problem-Solving & Data Analysis** (`Easy`, `Medium`, `Hard`).
-- **Crisp KaTeX Rendering** — Clean equations, fractions, exponents, and radicals across stems, choices, and post-run reviews.
-- **Keyboard-First UX & Anti-Repeat** — Customizable shortcuts (`restart`, `skip`, `flag`, auto-next), 6 live themes, anti-copy protection, and a persistent 15-question anti-repeat cooldown.
-- **Run Analytics & Sharing** — Post-run `q/min`, accuracy %, inline SVG split-time curve, weakest-subtopic link to **FocusED**, and 1-click score sharing.
-- **Shared FocusED Accounts** — **Continue with Google** & magic link via Supabase Auth, synced XP, tokens, levels, streaks, and public leaderboards (`/leaderboard`).
+- **Monkeytype-Style Drill Loop (`/`)** — Instant start with zero clutter. Modes: `time`, `questions`, `zen`, and `retry missed`. Live timer, accuracy %, running `s/q`, streak, and progress bar while you drill.
+- **1,160+ KaTeX SAT Math Questions** — Served live from Supabase (`split_questions`) with automatic pagination and local JSON fallback. Balanced across **Algebra**, **Advanced Math**, **Geometry & Trigonometry**, and **Problem-Solving & Data Analysis**, with literal `Easy` / `Medium` / `Hard` pools.
+- **Crisp, Currency-Safe Math Rendering** — Clean equations, fractions, exponents, and radicals across stems, choices, and post-run reviews. Currency like `$12 … $7` stays plain text instead of being swallowed as math.
+- **Keyboard-First UX & Anti-Repeat** — Customizable shortcuts (`restart`, `skip`, `flag`, auto-next), 6 live themes, opt-in sound chimes, anti-copy protection, and a persistent 15-question anti-repeat cooldown.
+- **Run Analytics & Sharing** — Post-run `q/min`, accuracy %, split-time curve, consistency score, avg time per question, weakest-subtopic bars, **drill weakest** one-click follow-up, and share text / X intent.
+- **Transparent Session Saving** — Signed-in runs show `saving → saved · +XP · +tokens` with a profile link; guests see a clear device-only notice and a sign-in prompt. XP, tokens, levels, streaks and leaderboards sync to the shared FocusED account (`/profile`, `/leaderboard`).
+- **Question Reporting** — One-click `report bad question` on any answered question, stored in `split_question_flags` for review.
 - **Locked Handles & Public Profiles (`/u/[username]`)** — Unique `a–z`, `0–9`, `_` usernames protected by a database-level 30-day cooldown and reserved-name guard.
 - **Custom Badge System** — Styled badge pills with instant hover tooltips rendered on `/profile`, `/leaderboard`, and `/u/[username]`.
 - **Admin Console (`/admin`)** — Role-gated (`is_admin` + RLS) management for questions (with live KaTeX preview), users, global notices, and custom badges.

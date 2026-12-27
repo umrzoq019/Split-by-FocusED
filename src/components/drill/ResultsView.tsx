@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { RotateCcw, RefreshCw, AlertTriangle, FileText, Share2, Check, ExternalLink } from "lucide-react";
+import Link from "next/link";
+import { RotateCcw, AlertTriangle, FileText, Share2, Check, ExternalLink, Crosshair } from "lucide-react";
 import type { AnswerRecord, DrillQuestion } from "@/types/drill";
 import { displayAnswer } from "@/lib/drill/answer";
 import { fmtClock } from "@/lib/drill/stopwatch";
@@ -14,12 +15,20 @@ export interface Summary {
   elapsedMs: number;
   pace: number;
   avgMs: number;
+  /** 100 = identical time on every question, 0 = wildly uneven. */
+  consistency: number;
   bestStreak: number;
   bySub: { name: string; correct: number; total: number }[];
   newPb: boolean;
   pbLabel: string;
   records: AnswerRecord[];
 }
+
+export type SaveInfo =
+  | { status: "saving" }
+  | { status: "saved"; xp: number; tokens: number }
+  | { status: "guest" }
+  | { status: "error" };
 
 export function summarize(records: AnswerRecord[], elapsedMs: number): Omit<Summary, "newPb" | "pbLabel"> {
   const answered = records.length;
@@ -36,13 +45,17 @@ export function summarize(records: AnswerRecord[], elapsedMs: number): Omit<Summ
     by.set(r.subtopic, e);
   }
   const el = Math.max(0, elapsedMs);
+  const avgMs = answered ? records.reduce((a, r) => a + r.ms, 0) / answered : 0;
+  const spread = answered ? Math.sqrt(records.reduce((a, r) => a + (r.ms - avgMs) ** 2, 0) / answered) : 0;
+  const consistency = answered ? Math.max(0, Math.min(100, Math.round((1 - spread / Math.max(1, avgMs)) * 100))) : 0;
   return {
     answered,
     correct,
     accuracy: answered ? Math.round((correct / answered) * 100) : 0,
     elapsedMs: el,
     pace: answered && el >= 1000 ? +(answered / (el / 60000)).toFixed(1) : 0,
-    avgMs: answered ? records.reduce((a, r) => a + r.ms, 0) / answered : 0,
+    avgMs,
+    consistency,
     bestStreak: best,
     bySub: [...by.entries()].map(([name, v]) => ({ name, ...v })).sort((a, b) => a.correct / a.total - b.correct / b.total),
     records,
@@ -97,22 +110,27 @@ interface Props {
   s: Summary;
   byId: Map<string, DrillQuestion>;
   flags: Set<string>;
+  save: SaveInfo | null;
   onRetryMissed: () => void;
   onRestart: () => void;
+  onPracticeSubtopic: (subtopic: string) => void;
 }
 
-export function ResultsView({ s, byId, flags, onRetryMissed, onRestart }: Props) {
+export function ResultsView({ s, byId, flags, save, onRetryMissed, onRestart, onPracticeSubtopic }: Props) {
   const [review, setReview] = useState(false);
   const [copied, setCopied] = useState(false);
   const missed = s.records.filter((r) => !r.correct).length;
   const reviewItems = s.records.filter((r) => !r.correct || flags.has(r.id));
   const weakest = s.bySub[0];
   const hasWeak = weakest && weakest.correct < weakest.total;
+  // saveConfig keeps the address bar in sync with the current config, so this URL reopens the same drill.
+  const shareUrl = typeof window !== "undefined" ? window.location.href : "https://split-focused.vercel.app";
+  const shareText = `SPLIT by Focused · ${s.pace.toFixed(1)} q/min · ${s.accuracy}% acc (${s.correct}/${s.answered}) in ${fmtClock(s.elapsedMs)}\nbeat me → ${shareUrl}`;
+  const intentUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}`;
 
   const copyScore = async () => {
-    const text = `SPLIT by FocusED · ${s.pace.toFixed(1)} q/min · ${s.accuracy}% acc (${s.correct}/${s.answered}) in ${fmtClock(s.elapsedMs)}\nbeat me → https://split-focused.vercel.app`;
     try {
-      await navigator.clipboard.writeText(text);
+      await navigator.clipboard.writeText(shareText);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
@@ -142,7 +160,7 @@ export function ResultsView({ s, byId, flags, onRetryMissed, onRestart }: Props)
       </div>
 
       {/* Bottom stat strip */}
-      <div className="grid grid-cols-2 gap-4 font-mono sm:grid-cols-5">
+      <div className="grid grid-cols-2 gap-4 font-mono sm:grid-cols-3 md:grid-cols-6">
         <div>
           <div className="text-[11px] opacity-45">score</div>
           <div className="text-xl tabular-nums text-[var(--accent)]">
@@ -152,6 +170,10 @@ export function ResultsView({ s, byId, flags, onRetryMissed, onRestart }: Props)
         <div>
           <div className="text-[11px] opacity-45">avg / q</div>
           <div className="text-xl tabular-nums">{(s.avgMs / 1000).toFixed(1)}s</div>
+        </div>
+        <div title="How even your per-question pace was (100% = identical time on every question)">
+          <div className="text-[11px] opacity-45">consistency</div>
+          <div className="text-xl tabular-nums">{s.consistency}%</div>
         </div>
         <div>
           <div className="text-[11px] opacity-45">best streak</div>
@@ -166,6 +188,39 @@ export function ResultsView({ s, byId, flags, onRetryMissed, onRestart }: Props)
           <div className="text-xl tabular-nums text-[var(--accent)]">{s.pbLabel || "—"}</div>
         </div>
       </div>
+
+      {/* Signed-in save status: makes the remote save visible instead of silent */}
+      {save && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="rounded-xl border border-white/10 px-3.5 py-2.5 text-center font-mono text-xs text-zinc-400"
+          style={{ backgroundColor: "var(--surface, #141418)" }}
+        >
+          {save.status === "saving" && <span className="opacity-60">saving run to your profile…</span>}
+          {save.status === "saved" && (
+            <span>
+              saved to your profile ·{" "}
+              <span className="text-[var(--accent)]">
+                +{save.xp} XP · +{save.tokens} {save.tokens === 1 ? "token" : "tokens"}
+              </span>{" "}
+              ·{" "}
+              <Link href="/profile" className="underline decoration-white/25 underline-offset-2 hover:text-[var(--accent)]">
+                view profile
+              </Link>
+            </span>
+          )}
+          {save.status === "guest" && (
+            <span>
+              guest run · stored on this device only ·{" "}
+              <Link href="/login" className="text-[var(--accent)] underline underline-offset-2">
+                sign in to save XP, streaks &amp; leaderboards
+              </Link>
+            </span>
+          )}
+          {save.status === "error" && <span>couldn&apos;t sync this run to your profile · kept on this device</span>}
+        </div>
+      )}
 
       {/* Subtopic bars + FocusED funnel */}
       {s.bySub.length > 0 && (
@@ -203,10 +258,7 @@ export function ResultsView({ s, byId, flags, onRetryMissed, onRestart }: Props)
       {/* Monkeytype-style icon action bar */}
       <div className="flex flex-wrap items-center justify-center gap-6 pt-2 font-mono text-xs">
         <button type="button" onClick={onRestart} className="flex items-center gap-1.5 opacity-70 transition-opacity hover:text-[var(--accent)] hover:opacity-100">
-          <RotateCcw className="h-4 w-4" /> same config
-        </button>
-        <button type="button" onClick={onRestart} className="flex items-center gap-1.5 opacity-70 transition-opacity hover:text-[var(--accent)] hover:opacity-100">
-          <RefreshCw className="h-4 w-4" /> restart
+          <RotateCcw className="h-4 w-4" /> restart
         </button>
         <button
           type="button"
@@ -216,12 +268,30 @@ export function ResultsView({ s, byId, flags, onRetryMissed, onRestart }: Props)
         >
           <AlertTriangle className="h-4 w-4" /> retry missed {missed > 0 && `(${missed})`}
         </button>
+        {hasWeak && (
+          <button
+            type="button"
+            onClick={() => onPracticeSubtopic(weakest.name)}
+            className="flex items-center gap-1.5 opacity-70 transition-opacity hover:text-[var(--accent)] hover:opacity-100"
+            title={`Start a new run on ${weakest.name}`}
+          >
+            <Crosshair className="h-4 w-4" /> drill weakest
+          </button>
+        )}
         <button type="button" onClick={() => setReview((v) => !v)} className="flex items-center gap-1.5 opacity-70 transition-opacity hover:text-[var(--accent)] hover:opacity-100">
           <FileText className="h-4 w-4" /> {review ? "hide" : "review"}
         </button>
         <button type="button" onClick={() => void copyScore()} className="flex items-center gap-1.5 text-[var(--accent)] opacity-85 transition-opacity hover:opacity-100">
           {copied ? <Check className="h-4 w-4" /> : <Share2 className="h-4 w-4" />} {copied ? "copied!" : "share score"}
         </button>
+        <a
+          href={intentUrl}
+          target="_blank"
+          rel="noreferrer"
+          className="flex items-center gap-1.5 opacity-70 transition-opacity hover:text-[var(--accent)] hover:opacity-100"
+        >
+          post on X
+        </a>
       </div>
 
       {review && (
