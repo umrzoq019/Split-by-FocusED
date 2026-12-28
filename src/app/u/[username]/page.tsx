@@ -19,6 +19,7 @@ interface PublicProfile {
   total_correct: number;
   current_streak: number;
   longest_streak: number;
+  is_banned: boolean;
 }
 
 export default function PublicProfilePage() {
@@ -38,7 +39,7 @@ export default function PublicProfilePage() {
     }
 
     sb.from("split_profiles")
-      .select("id,username,display_name,xp,tokens,level,total_answered,total_correct,current_streak,longest_streak")
+      .select("id,username,display_name,xp,tokens,level,total_answered,total_correct,current_streak,longest_streak,is_banned")
       .eq("username", handle)
       .maybeSingle()
       .then(async ({ data }) => {
@@ -75,6 +76,23 @@ export default function PublicProfilePage() {
         <main className="py-16 text-center font-mono">
           <h1 className="text-xl font-bold">user not found</h1>
           <p className="mt-2 text-xs text-zinc-500">no split profile matches @{handle}</p>
+          <Link href="/leaderboard" className="mt-6 inline-block rounded border border-white/15 px-4 py-2 text-xs hover:text-[var(--accent)]">
+            back to leaderboard
+          </Link>
+        </main>
+      </div>
+    );
+  }
+
+  if (profile.is_banned) {
+    return (
+      <div className="mx-auto flex min-h-dvh w-full max-w-3xl flex-col gap-6 px-4 py-4">
+        <SiteHeader />
+        <main className="py-16 text-center font-mono">
+          <h1 className="text-xl font-bold">account suspended</h1>
+          <p className="mt-2 text-xs text-zinc-500">
+            @{profile.username} is hidden from public view and the leaderboard
+          </p>
           <Link href="/leaderboard" className="mt-6 inline-block rounded border border-white/15 px-4 py-2 text-xs hover:text-[var(--accent)]">
             back to leaderboard
           </Link>

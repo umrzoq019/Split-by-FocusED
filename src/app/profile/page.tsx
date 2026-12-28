@@ -125,6 +125,11 @@ export default function ProfilePage() {
           ) : (
             profile && (
               <div className="space-y-5">
+                {profile.is_banned && (
+                  <div className="rounded-xl border border-red-500/30 bg-red-500/[0.06] px-4 py-3 font-mono text-xs text-red-300">
+                    this account is suspended · runs won&apos;t be saved or ranked and your public profile is hidden
+                  </div>
+                )}
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center gap-3">
                     <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[color-mix(in_srgb,var(--accent)_20%,transparent)] font-mono text-lg font-bold text-[var(--accent)]">

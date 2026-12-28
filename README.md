@@ -14,7 +14,7 @@ A fast, keyboard-first, distraction-free speed-drill platform for Digital SAT Ma
 - **Crisp, Currency-Safe Math Rendering** — Clean equations, fractions, exponents, and radicals across stems, choices, and post-run reviews. Currency like `$12 … $7` stays plain text instead of being swallowed as math.
 - **Keyboard-First UX & Anti-Repeat** — Customizable shortcuts (`restart`, `skip`, `flag`, auto-next), 6 live themes, opt-in sound chimes, anti-copy protection, and a persistent 15-question anti-repeat cooldown.
 - **Run Analytics & Sharing** — Post-run `q/min`, accuracy %, split-time curve, consistency score, avg time per question, weakest-subtopic bars, **drill weakest** one-click follow-up, and share text / X intent.
-- **Transparent Session Saving** — Signed-in runs show `saving → saved · +XP · +tokens` with a profile link; guests see a clear device-only notice and a sign-in prompt. XP, tokens, levels, streaks and leaderboards sync to the shared FocusED account (`/profile`, `/leaderboard`).
+- **Transparent Session Saving** — Signed-in runs show `saving → saved · +XP · +tokens` with a profile link; guests see a clear device-only notice and a sign-in prompt, and rejected runs (suspended account, implausibly fast) explain why. XP, tokens, levels, streaks and leaderboards sync to the shared FocusED account (`/profile`, `/leaderboard`).
 - **Question Reporting** — One-click `report bad question` on any answered question, stored in `split_question_flags` for review.
 - **Locked Handles & Public Profiles (`/u/[username]`)** — Unique `a–z`, `0–9`, `_` usernames protected by a database-level 30-day cooldown and reserved-name guard.
 - **Custom Badge System** — Styled badge pills with instant hover tooltips rendered on `/profile`, `/leaderboard`, and `/u/[username]`.
@@ -27,6 +27,17 @@ A fast, keyboard-first, distraction-free speed-drill platform for Digital SAT Ma
 - **Math:** KaTeX
 - **Backend / Auth / DB:** Supabase (PostgreSQL + RLS + Google OAuth), strictly `split_*`-prefixed objects shared with FocusED
 - **Hosting & Analytics:** Vercel + Vercel Web Analytics
+
+## Security & Data Integrity
+
+SQL migrations live in `supabase/` and are safe to re-run (`supabase/split_phase3.sql` is applied to the live project):
+
+- **`split_phase3.sql`** — server-stamps `created_at` / `daily_date`, blocks suspended accounts, rejects impossible runs, recomputes accuracy and XP/tokens on the server (client-sent values are ignored), adds the `split_sessions_plausible` CHECK, tightens username / display-name / avatar guards, adds a username lookup index, rewrites RLS policies with one-time `(select auth.uid())` checks, removes `TRUNCATE` and surplus grants from `anon`/`authenticated`, hides suspended profiles from the public, and excludes them from `split_get_leaderboard`.
+- **`split_question_flags.sql`** — question report flags (own-row insert/select, admin manage).
+- **`protect_profiles.sql`** — profile columns such as XP, tokens, streaks, badges and admin flags are locked to service-role/admin updates.
+- **`score_guard.sql`** — audit queries and the earlier draft of the plausibility rule, superseded by `split_phase3.sql` part 2.
+
+Known limit: the question bank (including answers) is readable with the publishable key so guests can drill offline, so a determined client could still script valid runs. Truly cheat-proof scores need server-side answer grading.
 
 ## Local Development
 

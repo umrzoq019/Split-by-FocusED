@@ -179,7 +179,7 @@ export function DrillApp() {
           if (res.savedRemote) {
             setReward({ status: "saved", xp: res.xpEarned ?? 0, tokens: res.tokensEarned ?? 0 });
           } else {
-            setReward(res.signedIn ? { status: "error" } : { status: "guest" });
+            setReward(res.signedIn ? { status: "error", reason: res.reason } : { status: "guest" });
           }
         })
         .catch(() => {

@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { RotateCcw, AlertTriangle, FileText, Share2, Check, ExternalLink, Crosshair } from "lucide-react";
 import type { AnswerRecord, DrillQuestion } from "@/types/drill";
+import type { SaveFailReason } from "@/lib/drill/history";
 import { displayAnswer } from "@/lib/drill/answer";
 import { fmtClock } from "@/lib/drill/stopwatch";
 import { MathText } from "@/components/drill/MathText";
@@ -28,7 +29,7 @@ export type SaveInfo =
   | { status: "saving" }
   | { status: "saved"; xp: number; tokens: number }
   | { status: "guest" }
-  | { status: "error" };
+  | { status: "error"; reason?: SaveFailReason };
 
 export function summarize(records: AnswerRecord[], elapsedMs: number): Omit<Summary, "newPb" | "pbLabel"> {
   const answered = records.length;
@@ -218,7 +219,15 @@ export function ResultsView({ s, byId, flags, save, onRetryMissed, onRestart, on
               </Link>
             </span>
           )}
-          {save.status === "error" && <span>couldn&apos;t sync this run to your profile · kept on this device</span>}
+          {save.status === "error" && (
+            <span>
+              {save.reason === "suspended"
+                ? "this account is suspended · runs can't be saved or ranked"
+                : save.reason === "too_fast"
+                  ? "this run was too fast to count for ranked XP · kept on this device only"
+                  : "couldn't sync this run to your profile · kept on this device"}
+            </span>
+          )}
         </div>
       )}
 

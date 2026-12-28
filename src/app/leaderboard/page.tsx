@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { SiteHeader } from "@/components/SiteHeader";
 import { BadgePill, type StyledBadge } from "@/components/BadgePill";
@@ -19,46 +19,74 @@ export default function LeaderboardPage() {
   const [period, setPeriod] = useState<LbPeriod>("weekly");
   const [metric, setMetric] = useState<LbMetric>("xp");
   const [rows, setRows] = useState<LeaderboardRow[]>([]);
-  const [badgesByUser, setBadgesByUser] = useState(new Map() as Map<string, StyledBadge[]>);
+  const [badgeDefs, setBadgeDefs] = useState(new Map() as Map<string, StyledBadge>);
+  const [userBadgeRows, setUserBadgeRows] = useState([] as { user_id: string; badge_id: string }[]);
   const [usernamesById, setUsernamesById] = useState({} as Record<string, string>);
   const [live, setLive] = useState(true);
   const [userId, setUserId] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
 
+  // Badge definitions are small and public; load them once.
   useEffect(() => {
     const sb = getSupabase();
     if (!sb) return;
-    Promise.all([
-      sb.from("split_badges").select("id,name,description,icon,color,bg_color,text_color,font_size,font_family,radius"),
-      sb.from("split_user_badges").select("user_id,badge_id"),
-      sb.from("split_profiles").select("id,username"),
-    ]).then(([bRes, ubRes, pRes]) => {
-      const uNames: Record<string, string> = {};
-      for (const p of (pRes.data ?? []) as { id: string; username: string | null }[]) { if (p.username) uNames[p.id] = p.username; }
-      setUsernamesById(uNames);
-      const bMap = new Map<string, StyledBadge>();
-      for (const b of (bRes.data ?? []) as StyledBadge[]) bMap.set(b.id, b);
-      const uMap = new Map<string, StyledBadge[]>();
-      for (const ub of (ubRes.data ?? []) as { user_id: string; badge_id: string }[]) {
-        const badge = bMap.get(ub.badge_id);
-        if (!badge) continue;
-        const list = uMap.get(ub.user_id) ?? [];
-        list.push(badge);
-        uMap.set(ub.user_id, list);
-      }
-      setBadgesByUser(uMap);
-    });
+    sb.from("split_badges")
+      .select("id,name,description,icon,color,bg_color,text_color,font_size,font_family,radius")
+      .then(({ data }) => {
+        const map = new Map<string, StyledBadge>();
+        for (const b of (data ?? []) as StyledBadge[]) map.set(b.id, b);
+        setBadgeDefs(map);
+      });
   }, []);
 
+  // Only fetch handles and badges for the users actually on the board (phase 3).
   useEffect(() => {
+    let cancelled = false;
     setLoading(true);
-    fetchLeaderboard(period, metric, 25).then((res) => {
+    fetchLeaderboard(period, metric, 25).then(async (res) => {
+      if (cancelled) return;
       setRows(res.rows);
       setLive(res.live);
       setUserId(res.userId);
       setLoading(false);
+
+      const ids = res.rows.map((r) => r.user_id);
+      const sb = getSupabase();
+      if (!sb || ids.length === 0) {
+        setUsernamesById({});
+        setUserBadgeRows([]);
+        return;
+      }
+      const [{ data: pRes }, { data: ubRes }] = await Promise.all([
+        sb.from("split_profiles").select("id,username").in("id", ids),
+        sb.from("split_user_badges").select("user_id,badge_id").in("user_id", ids),
+      ]);
+      if (cancelled) return;
+      const uNames: Record<string, string> = {};
+      for (const p of (pRes ?? []) as { id: string; username: string | null }[]) {
+        if (p.username) uNames[p.id] = p.username;
+      }
+      setUsernamesById(uNames);
+      setUserBadgeRows((ubRes ?? []) as { user_id: string; badge_id: string }[]);
+    }).catch(() => {
+      if (!cancelled) setLoading(false);
     });
+    return () => {
+      cancelled = true;
+    };
   }, [period, metric]);
+
+  const badgesByUser = useMemo(() => {
+    const uMap = new Map<string, StyledBadge[]>();
+    for (const ub of userBadgeRows) {
+      const badge = badgeDefs.get(ub.badge_id);
+      if (!badge) continue;
+      const list = uMap.get(ub.user_id) ?? [];
+      list.push(badge);
+      uMap.set(ub.user_id, list);
+    }
+    return uMap;
+  }, [badgeDefs, userBadgeRows]);
 
   return (
     <div className="mx-auto flex min-h-dvh w-full max-w-3xl flex-col gap-5 px-4 py-4">

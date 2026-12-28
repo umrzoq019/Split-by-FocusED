@@ -8,6 +8,7 @@ export interface SplitProfile {
   id: string;
   display_name: string;
   avatar_url: string | null;
+  is_banned?: boolean;
   xp: number;
   tokens: number;
   level: number;
@@ -77,6 +78,16 @@ export async function ensureSplitProfile(user: User): Promise<void> {
   );
 }
 
+export type SaveFailReason = "suspended" | "too_fast" | "error";
+
+/** Turns the server's session-guard errors into a reason the results banner can explain. */
+export function saveFailReason(message: string | null | undefined): SaveFailReason {
+  const msg = (message ?? "").toLowerCase();
+  if (msg.includes("account suspended")) return "suspended";
+  if (msg.includes("too fast")) return "too_fast";
+  return "error";
+}
+
 export async function recordSession(input: {
   mode: string;
   difficulty: string;
@@ -87,7 +98,13 @@ export async function recordSession(input: {
   correct: number;
   elapsedMs: number;
   bySub: { name: string; correct: number; total: number }[];
-}): Promise<{ savedRemote: boolean; xpEarned?: number; tokensEarned?: number; signedIn: boolean }> {
+}): Promise<{
+  savedRemote: boolean;
+  xpEarned?: number;
+  tokensEarned?: number;
+  signedIn: boolean;
+  reason?: SaveFailReason;
+}> {
   const payload = {
     mode: normalizeMode(input.mode),
     difficulty: normalizeDifficulty(input.difficulty),
@@ -136,7 +153,7 @@ export async function recordSession(input: {
     .select("xp_earned, tokens_earned")
     .single();
 
-  if (error || !data) return { savedRemote: false, signedIn: true };
+  if (error || !data) return { savedRemote: false, signedIn: true, reason: saveFailReason(error?.message) };
   return {
     savedRemote: true,
     xpEarned: Number(data.xp_earned ?? 0),
