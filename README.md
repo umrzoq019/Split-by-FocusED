@@ -50,7 +50,7 @@ cp .env.example .env.local   # optional: add Supabase URL + anon key
 npm run dev                  # http://localhost:3000
 ```
 
-Without Supabase keys the app runs on a small starter question bank.
+Without Supabase keys (or if the live bank cannot be reached), the app runs on a local 230-question fallback bank (`public/data/focused_sat_math_bank.json`): the 10-question starter set plus all 220 FocusED SAT Math questions.
 
 ## Checks
 

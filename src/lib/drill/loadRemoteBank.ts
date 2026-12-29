@@ -78,7 +78,7 @@ async function fetchBank(): Promise<BankFile> {
     }
   }
 
-  const res = await fetch("/data/focused_sat_math_bank.json?v=7");
+  const res = await fetch("/data/focused_sat_math_bank.json?v=8");
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   return (await res.json()) as BankFile;
 }
