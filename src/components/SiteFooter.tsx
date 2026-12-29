@@ -17,6 +17,14 @@ export function SiteFooter() {
 
       <div className="flex flex-wrap items-center gap-4">
         <a
+          href="https://focused-edu.vercel.app/mock-exams/sat"
+          target="_blank"
+          rel="noreferrer"
+          className={linkCls}
+        >
+          SAT modules
+        </a>
+        <a
           href="https://github.com/umrzoq019/Split-by-FocusED"
           target="_blank"
           rel="noreferrer"
