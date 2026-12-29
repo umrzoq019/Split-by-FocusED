@@ -37,3 +37,10 @@ for (const q of bank.filter((x) => x.question_type === "spr")) {
   if (!v.length || !checkAnswer(q, String(v[0]))) { fail++; if (fail < 8) console.log("SPR parse fail:", JSON.stringify(q.answer)); }
 }
 console.log("spr parse failures", fail, "/", bank.filter((x) => x.question_type === "spr").length);
+// Regression: every FocusED plain skill label must normalize to a real subtopic, not an "Other" bucket.
+const fed = bank.filter((q) => q.id.startsWith("fed-"));
+const fedCounts: Record<string, number> = {};
+for (const q of fed) fedCounts[q.subtopic] = (fedCounts[q.subtopic] ?? 0) + 1;
+const fedOther = fed.filter((q) => q.subtopic.startsWith("Other "));
+console.log("fed subtopic counts", fedCounts);
+if (fedOther.length) throw new Error(`${fedOther.length} FocusED questions fell into Other subtopics: ${JSON.stringify(fedOther.slice(0, 5).map((q) => [q.id, q.skill]))}`);

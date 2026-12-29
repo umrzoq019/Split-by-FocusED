@@ -61,9 +61,9 @@ const RULES: Record<DomainKey, readonly Rule[]> = {
     [/linear equation|word problems/i, "Linear Equations (2 Var)"],
   ],
   advanced: [
-    [/^nonlin\. functions|function symmetry|composite|rational function|radical function|cubic|quartic|piecewise exponential|absolute value & symmetry|translated cubic|transformations|graph/i, "Nonlinear Functions"],
-    [/^nonlin\. eq|nonlinear system|systems? of exponential|intersect|tangen|radical equation|rational equation|extraneous|line & parabola|line tangent/i, "Nonlinear Equations & Systems"],
-    [/^equiv\. expressions|equivalent (exponential|quadratic)|rational (expressions|identity)|partial fractions|complex fractions|isolating|substitution|polynomial identit|dual|factoring|factor/i, "Equivalent Expressions"],
+    [/^nonlin\. functions|^nonlinear functions?\b|function symmetry|composite|rational function|radical function|cubic|quartic|piecewise exponential|absolute value & symmetry|translated cubic|transformations|graph/i, "Nonlinear Functions"],
+    [/^nonlin\. eq|^nonlinear equations?\b|nonlinear system|systems? of exponential|intersect|tangen|radical equation|rational equation|extraneous|line & parabola|line tangent/i, "Nonlinear Equations & Systems"],
+    [/^equiv\. expressions|^equivalent expressions?\b|equivalent (exponential|quadratic)|rational (expressions|identity)|partial fractions|complex fractions|isolating|substitution|polynomial identit|dual|factoring|factor/i, "Equivalent Expressions"],
     [/expon|radicals? &|rational exponents|nth root|growth|decay/i, "Exponentials & Exponents"],
     [/quadratic|parabola|polynomial|vertex|discriminant|vieta|zeros|remainder|completing|projectile|product of|sum of|reciprocal root|symmetric/i, "Polynomials & Quadratics"],
   ],
