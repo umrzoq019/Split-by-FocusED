@@ -1,5 +1,7 @@
 "use client";
 
+import { claimPendingRun } from "@/lib/drill/history";
+
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -80,6 +82,11 @@ export function SiteHeader() {
       });
 
     const { data: sub } = sb.auth.onAuthStateChange((_e, session) => {
+      // deferred: supabase calls must not run inside the auth callback
+      if (session?.user) {
+        const u = session.user;
+        setTimeout(() => void claimPendingRun(u), 0);
+      }
       setSignedIn(Boolean(session));
       void syncAdmin(session?.user?.id);
     });

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { SiteHeader } from "@/components/SiteHeader";
+import { DomainStats } from "@/components/drill/DomainStats";
 import { BadgePill, type StyledBadge } from "@/components/BadgePill";
 import { getSupabase } from "@/lib/supabase/client";
 import { fetchProfileAndSessions, type SplitProfile, type SplitSession } from "@/lib/drill/history";
@@ -229,6 +230,11 @@ export default function ProfilePage() {
               </div>
             )
           )}
+
+          {signedIn && profile && (
+            <p className="font-mono text-xs text-zinc-500">best daily streak: {profile.longest_streak}d</p>
+          )}
+          <DomainStats sessions={sessions} />
 
           {recentAsc.length >= 2 && (
             <div className="grid gap-4 sm:grid-cols-2">

@@ -54,8 +54,31 @@ export interface LeaderboardRow {
 
 export type LbPeriod = "daily" | "weekly" | "monthly" | "all_time";
 export type LbMetric = "xp" | "speed";
+export type LbMode = "all" | "time" | "questions" | "zen" | "retry";
+export const LB_PAGE = 25;
 
 const LOCAL_KEY = "split_local_sessions_v1";
+const PENDING_KEY = "split_pending_run_v1";
+
+/** Saves the last guest run (under 24h old) to the account that just signed in. Runs once. */
+export async function claimPendingRun(user: User): Promise<void> {
+  const sb = getSupabase();
+  if (!sb) return;
+  let raw: string | null = null;
+  try {
+    raw = localStorage.getItem(PENDING_KEY);
+    localStorage.removeItem(PENDING_KEY); // remove first so parallel callers cannot double-post
+  } catch {}
+  if (!raw) return;
+  try {
+    const { at, payload } = JSON.parse(raw) as { at: number; payload: Record<string, unknown> };
+    if (Date.now() - at > 86_400_000) return;
+    await ensureSplitProfile(user);
+    const { error } = await sb.from("split_sessions").insert({ ...payload, user_id: user.id });
+    // 23514 = rejected as impossible: do not retry that one
+    if (error && error.code !== "23514") localStorage.setItem(PENDING_KEY, raw);
+  } catch {}
+}
 
 export function defaultDisplayName(user: User): string {
   const meta = user.user_metadata ?? {};
@@ -144,7 +167,13 @@ export async function recordSession(input: {
   if (!sb) return { savedRemote: false, signedIn: false };
   const { data: userRes } = await sb.auth.getUser();
   const user = userRes.user;
-  if (!user) return { savedRemote: false, signedIn: false };
+  if (!user) {
+    // keep the latest guest run so it can be saved after sign-in
+    try {
+      localStorage.setItem(PENDING_KEY, JSON.stringify({ at: Date.now(), payload }));
+    } catch {}
+    return { savedRemote: false, signedIn: false };
+  }
 
   await ensureSplitProfile(user);
   const { data, error } = await sb
@@ -182,6 +211,7 @@ export async function fetchProfileAndSessions(): Promise<{
   const user = userRes.user;
   if (!user) return { user: null, profile: null, sessions: getLocalSessions() };
 
+  await claimPendingRun(user);
   await ensureSplitProfile(user);
   const [{ data: profile }, { data: sessions }] = await Promise.all([
     sb.from("split_profiles").select("*").eq("id", user.id).single(),
@@ -203,21 +233,25 @@ export async function fetchProfileAndSessions(): Promise<{
 export async function fetchLeaderboard(
   period: LbPeriod,
   metric: LbMetric,
-  limit = 25
-): Promise<{ rows: LeaderboardRow[]; live: boolean; userId: string | null }> {
+  mode: LbMode = "all",
+  page = 0
+): Promise<{ rows: LeaderboardRow[]; live: boolean; userId: string | null; hasNext: boolean }> {
   const sb = getSupabase();
-  if (!sb) return { rows: [], live: false, userId: null };
-  const [{ data: userRes }, { data, error }] = await Promise.all([
+  if (!sb) return { rows: [], live: false, userId: null, hasNext: false };
+  const [{ data: userRes }, v2] = await Promise.all([
     sb.auth.getUser(),
-    sb.rpc("split_get_leaderboard", {
-      p_period: period,
-      p_metric: metric,
-      p_limit: limit,
-    }),
+    // one extra row tells us whether a next page exists
+    sb.rpc("split_get_leaderboard_v2", { p_period: period, p_metric: metric, p_mode: mode, p_limit: LB_PAGE + 1, p_offset: page * LB_PAGE }),
   ]);
-  if (error || !data) return { rows: [], live: true, userId: userRes.user?.id ?? null };
+  let { data, error } = v2;
+  // before split_phase4.sql is applied only the unfiltered first page exists
+  if (error && mode === "all" && page === 0) {
+    ({ data, error } = await sb.rpc("split_get_leaderboard", { p_period: period, p_metric: metric, p_limit: LB_PAGE }));
+  }
+  if (error || !data) return { rows: [], live: true, userId: userRes.user?.id ?? null, hasNext: false };
   return {
-    rows: (data as LeaderboardRow[]).map((r) => ({
+    hasNext: (data as LeaderboardRow[]).length > LB_PAGE,
+    rows: (data as LeaderboardRow[]).slice(0, LB_PAGE).map((r) => ({
       ...r,
       rank: Number(r.rank),
       xp: Number(r.xp),

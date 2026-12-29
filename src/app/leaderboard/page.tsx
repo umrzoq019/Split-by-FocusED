@@ -5,7 +5,7 @@ import Link from "next/link";
 import { SiteHeader } from "@/components/SiteHeader";
 import { BadgePill, type StyledBadge } from "@/components/BadgePill";
 import { getSupabase } from "@/lib/supabase/client";
-import { fetchLeaderboard, type LbMetric, type LbPeriod, type LeaderboardRow } from "@/lib/drill/history";
+import { fetchLeaderboard, type LbMetric, type LbMode, type LbPeriod, type LeaderboardRow } from "@/lib/drill/history";
 
 
 const PERIODS: { key: LbPeriod; label: string }[] = [
@@ -23,6 +23,9 @@ export default function LeaderboardPage() {
   const [userBadgeRows, setUserBadgeRows] = useState([] as { user_id: string; badge_id: string }[]);
   const [usernamesById, setUsernamesById] = useState({} as Record<string, string>);
   const [live, setLive] = useState(true);
+  const [mode, setMode] = useState<LbMode>("all");
+  const [page, setPage] = useState(0);
+  const [hasNext, setHasNext] = useState(false);
   const [userId, setUserId] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -43,11 +46,12 @@ export default function LeaderboardPage() {
   useEffect(() => {
     let cancelled = false;
     setLoading(true);
-    fetchLeaderboard(period, metric, 25).then(async (res) => {
+    fetchLeaderboard(period, metric, mode, page).then(async (res) => {
       if (cancelled) return;
       setRows(res.rows);
       setLive(res.live);
       setUserId(res.userId);
+      setHasNext(res.hasNext);
       setLoading(false);
 
       const ids = res.rows.map((r) => r.user_id);
@@ -74,7 +78,7 @@ export default function LeaderboardPage() {
     return () => {
       cancelled = true;
     };
-  }, [period, metric]);
+  }, [period, metric, mode, page]);
 
   const badgesByUser = useMemo(() => {
     const uMap = new Map<string, StyledBadge[]>();
@@ -98,7 +102,10 @@ export default function LeaderboardPage() {
             <button
               key={p.key}
               type="button"
-              onClick={() => setPeriod(p.key)}
+              onClick={() => {
+                setPeriod(p.key);
+                setPage(0);
+              }}
               className={`rounded-md px-2.5 py-1 transition-colors ${
                 period === p.key ? "bg-[var(--accent)] font-semibold text-black" : "text-zinc-400 hover:text-zinc-100"
               }`}
@@ -113,7 +120,10 @@ export default function LeaderboardPage() {
             <button
               key={m}
               type="button"
-              onClick={() => setMetric(m)}
+              onClick={() => {
+                setMetric(m);
+                setPage(0);
+              }}
               className={`rounded-md px-2.5 py-1 transition-colors ${
                 metric === m ? "bg-white/15 font-semibold text-zinc-100" : "text-zinc-400 hover:text-zinc-100"
               }`}
@@ -121,6 +131,35 @@ export default function LeaderboardPage() {
               {m === "xp" ? "xp / tokens" : "fastest sec/q"}
             </button>
           ))}
+        </div>
+      </div>
+
+      <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
+        <label className="text-zinc-400">
+          mode{" "}
+          <select
+            value={mode}
+            onChange={(e) => {
+              setMode(e.target.value as LbMode);
+              setPage(0);
+            }}
+            className="rounded border border-white/10 bg-[#111114] px-2 py-1 text-zinc-100"
+          >
+            {(["all", "time", "questions", "zen", "retry"] as LbMode[]).map((m) => (
+              <option key={m} value={m}>
+                {m}
+              </option>
+            ))}
+          </select>
+        </label>
+        <div className="flex items-center gap-2 text-zinc-400">
+          <button type="button" disabled={page === 0} onClick={() => setPage((n) => n - 1)} className="rounded border border-white/10 px-2 py-1 disabled:opacity-30">
+            prev
+          </button>
+          <span>page {page + 1}</span>
+          <button type="button" disabled={!hasNext} onClick={() => setPage((n) => n + 1)} className="rounded border border-white/10 px-2 py-1 disabled:opacity-30">
+            next
+          </button>
         </div>
       </div>
 
