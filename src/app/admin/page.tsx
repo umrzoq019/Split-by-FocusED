@@ -3,10 +3,12 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { SiteHeader } from "@/components/SiteHeader";
+import { BatchImport } from "@/components/admin/BatchImport";
+import { FlagsPanel } from "@/components/admin/FlagsPanel";
 import { MathText } from "@/components/drill/MathText";
 import { getSupabase } from "@/lib/supabase/client";
 
-type Tab = "questions" | "users" | "notices" | "badges";
+type Tab = "questions" | "flags" | "import" | "users" | "notices" | "badges";
 
 interface ProfileRow {
   id: string;
@@ -93,6 +95,7 @@ export default function AdminPage() {
 
   const [qForm, setQForm] = useState<QuestionRow>(EMPTY_Q);
   const [editingQ, setEditingQ] = useState(false);
+  const [search, setSearch] = useState("");
 
   const [nTitle, setNTitle] = useState("");
   const [nBody, setNBody] = useState("");
@@ -138,7 +141,16 @@ export default function AdminPage() {
       sb.from("split_notices").select("*").order("created_at", { ascending: false }),
       sb.from("split_badges").select("*").order("created_at", { ascending: true }),
       sb.from("split_user_badges").select("user_id, badge_id"),
-      sb.from("split_questions").select("*").order("id", { ascending: true }),
+      // the API returns at most 1000 rows per request, so read in pages
+      (async () => {
+        const all: QuestionRow[] = [];
+        for (let from = 0; ; from += 1000) {
+          const { data, error } = await sb.from("split_questions").select("*").order("id", { ascending: true }).range(from, from + 999);
+          if (error) return { data: all };
+          all.push(...(data as QuestionRow[]));
+          if (data.length < 1000) return { data: all };
+        }
+      })(),
     ]);
 
     setUsers((uRes.data as ProfileRow[]) ?? []);
@@ -340,7 +352,7 @@ export default function AdminPage() {
         </div>
 
         <div className="mt-6 flex gap-2 border-b border-white/10 pb-2">
-          {(["questions", "users", "notices", "badges"] as Tab[]).map((t) => (
+          {(["questions", "flags", "import", "users", "notices", "badges"] as Tab[]).map((t) => (
             <button
               key={t}
               onClick={() => setTab(t)}
@@ -352,6 +364,20 @@ export default function AdminPage() {
             </button>
           ))}
         </div>
+
+        {tab === "flags" && (
+          <FlagsPanel
+            stems={new Map(questions.map((q) => [q.id, q.stem]))}
+            onEdit={(id) => {
+              const q = questions.find((x) => x.id === id);
+              if (!q) return;
+              setQForm(q);
+              setEditingQ(true);
+              setTab("questions");
+            }}
+          />
+        )}
+        {tab === "import" && <BatchImport existing={questions} onDone={() => void loadAll()} />}
 
         {tab === "questions" && (
           <section className="mt-6 space-y-6">
@@ -463,7 +489,16 @@ export default function AdminPage() {
             </div>
 
             <div className="space-y-2">
-              {questions.map((q) => (
+              <input
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="search id or text (first 50 shown)"
+                className="w-full rounded border border-white/10 bg-black/30 px-3 py-1.5 text-sm"
+              />
+              {questions
+                .filter((q) => (q.id + " " + q.stem).toLowerCase().includes(search.toLowerCase()))
+                .slice(0, 50)
+                .map((q) => (
                 <div
                   key={q.id}
                   className={`flex flex-wrap items-start justify-between gap-3 rounded border border-white/10 p-3 text-sm ${

@@ -3,25 +3,18 @@ import { SiteFooter } from "@/components/SiteFooter";
 import type { Metadata, Viewport } from "next";
 import "katex/dist/katex.min.css";
 import "./globals.css";
+import { SITE_URL } from "@/lib/site";
+
+const description =
+  "Keyboard-first timed SAT Math drills: pick time or question count, difficulty and domain. No login needed.";
 
 export const metadata: Metadata = {
-  title: "SPLIT — Timed Exam Drills by FocusED",
-  description:
-    "Minimalist, Monkeytype-style timed speed runs for Digital SAT Math and high-stakes exams. Zero login, instant splits, +10s miss penalty.",
+  metadataBase: new URL(SITE_URL),
+  title: "SPLIT: Timed SAT Math Drills by FocusED",
+  description,
   applicationName: "SPLIT by FocusED",
-  openGraph: {
-    title: "SPLIT — Timed Exam Drills by FocusED",
-    description:
-      "Race the clock on Digital SAT Math. Daily global seed, +10s miss penalties, and instant shareable split cards.",
-    type: "website",
-    siteName: "SPLIT by FocusED",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "SPLIT — Timed Exam Drills by FocusED",
-    description:
-      "Race the clock on Digital SAT Math. Daily global seed, +10s miss penalties, and instant shareable split cards.",
-  },
+  openGraph: { title: "SPLIT: Timed SAT Math Drills", description, type: "website", siteName: "SPLIT by FocusED" },
+  twitter: { card: "summary_large_image", title: "SPLIT: Timed SAT Math Drills", description },
 };
 
 export const viewport: Viewport = {
