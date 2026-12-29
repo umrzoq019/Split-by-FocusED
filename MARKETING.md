@@ -6,11 +6,11 @@ Parent platform: https://focused-edu.vercel.app
 
 ## Positioning (one line)
 
-**The Monkeytype of SAT Math.** Free, keyboard-first, zero-login speed drills for Digital SAT Math — 1,160+ questions, instant stats, and a run loop that feels like a typing test.
+**The Monkeytype of SAT Math.** Free, keyboard-first, zero-login speed drills for Digital SAT Math — 1,355+ questions, instant stats, and a run loop that feels like a typing test.
 
 ## What is actually live (facts to use in posts)
 
-- 1,160 active SAT Math questions: **474 Easy · 395 Medium · 291 Hard**; 824 multiple choice + 336 student-produced response.
+- 1,355 active SAT Math questions: **473 Easy · 608 Medium · 274 Hard**; 929 multiple choice + 426 student-produced response. Includes 220 original FocusED SAT Math questions imported as a separate bank.
 - Four Digital SAT domains: Algebra, Advanced Math, Geometry & Trig, Problem-Solving & Data Analysis.
 - Modes: `time`, `questions`, `zen`, `retry missed`; presets include 5/10/15/22/25/30/50 questions or 1/3/5/10/15/35 minutes.
 - Keyboard-first: `1–4` / `a–d` to pick, `enter` to submit, `enter` again for next, `s` skip, `f` flag, `e` explanation, `esc` pause, `r` restart. No mouse needed.
@@ -27,7 +27,7 @@ Title: **Show HN: Split – the Monkeytype of SAT Math**
 Body:
 > Hi HN, I built Split because practicing SAT Math felt nothing like the fast feedback loop I get from Monkeytype.
 >
-> It's a keyboard-first timed drill: hit `1-4` to answer, `enter` to submit, `enter` again for the next question. Every run gives you q/min, accuracy, a per-question split-time curve, consistency score, and weakest subtopics. The question bank has 1,160 Digital SAT Math questions across all four domains with easy/medium/hard tiers, explanations, and a 50-question/hard-mode pool that's genuinely humbling.
+> It's a keyboard-first timed drill: hit `1-4` to answer, `enter` to submit, `enter` again for the next question. Every run gives you q/min, accuracy, a per-question split-time curve, consistency score, and weakest subtopics. The question bank has 1,355 Digital SAT Math questions across all four domains with easy/medium/hard tiers, explanations, and a 50-question/hard-mode pool that's genuinely humbling.
 >
 > No login needed to drill. Optional sign-in saves XP/streaks and puts you on the leaderboard. Built with Next.js, KaTeX, and Supabase. Free, no ads.
 >
@@ -46,12 +46,12 @@ Read each subreddit's self-promotion rules first; prefer answering questions and
 
 ### r/Sat / r/digitalSAT
 
-Title: **I made a free Monkeytype-style SAT Math drill (no login, 1,160 questions)**
+Title: **I made a free Monkeytype-style SAT Math drill (no login, 1,355 questions)**
 
 Body:
 > I kept doing SAT Math practice in boring 20-question chunks when what I really wanted was a typing-test-style loop: one question at a time, clock running, instant feedback, and a stat screen at the end.
 >
-> So I built Split (free, no ads): 1,160 Digital SAT Math questions, all four domains, Easy/Medium/Hard tiers, MCQ + student-produced responses. Press 1–4 to answer, Enter to submit, Enter again for next. Results show q/min, accuracy, per-question split curve, consistency, and your weakest subtopic with a one-click "drill weakest" follow-up.
+> So I built Split (free, no ads): 1,355 Digital SAT Math questions, all four domains, Easy/Medium/Hard tiers, MCQ + student-produced responses. Press 1–4 to answer, Enter to submit, Enter again for next. Results show q/min, accuracy, per-question split curve, consistency, and your weakest subtopic with a one-click "drill weakest" follow-up.
 >
 > Works without an account; Google/magic-link sign-in saves XP and leaderboard rank. Not affiliated with College Board — questions are original practice items.
 >
@@ -69,7 +69,7 @@ Body:
 1.
 > I built the Monkeytype of SAT Math.
 >
-> 1,160 questions. 0 logins. Press 1–4, hit enter, get q/min, accuracy, consistency and your weakest topic in seconds.
+> 1,355 questions. 0 logins. Press 1–4, hit enter, get q/min, accuracy, consistency and your weakest topic in seconds.
 >
 > Free, no ads → https://split-focused.vercel.app
 >
@@ -78,7 +78,7 @@ Body:
 2.
 > SAT Math prep is usually: 20 questions, flip to answer key, feel tired.
 >
-> So I made Split: one question at a time, timer running, instant splits, keyboard-only. 1,160 questions across Easy/Medium/Hard.
+> So I made Split: one question at a time, timer running, instant splits, keyboard-only. 1,355 questions across Easy/Medium/Hard.
 >
 > Try a 5-minute run → https://split-focused.vercel.app
 
@@ -90,7 +90,7 @@ Body:
 ## Discord / study servers
 
 Short version (only post in on-topic/self-promo channels and follow each server's rules):
-> For anyone grinding SAT Math: I built a free Monkeytype-style timed drill — 1,160 questions, 1–4/Enter keyboard loop, instant q/min + weakest-topic stats, no login needed. 10-question sprint: https://split-focused.vercel.app — feedback welcome!
+> For anyone grinding SAT Math: I built a free Monkeytype-style timed drill — 1,355 questions, 1–4/Enter keyboard loop, instant q/min + weakest-topic stats, no login needed. 10-question sprint: https://split-focused.vercel.app — feedback welcome!
 
 ## Community rules / non-negotiables
 

@@ -10,7 +10,7 @@ A fast, keyboard-first, distraction-free speed-drill platform for Digital SAT Ma
 ## Features
 
 - **Monkeytype-Style Drill Loop (`/`)** — Instant start with zero clutter. Modes: `time`, `questions`, `zen`, and `retry missed`. Live timer, accuracy %, running `s/q`, streak, and progress bar while you drill.
-- **1,160+ KaTeX SAT Math Questions** — Served live from Supabase (`split_questions`) with automatic pagination and local JSON fallback. Balanced across **Algebra**, **Advanced Math**, **Geometry & Trigonometry**, and **Problem-Solving & Data Analysis**, with literal `Easy` / `Medium` / `Hard` pools.
+- **1,355 SAT Math Questions** — Served live from Supabase (`split_questions`) with automatic pagination and local JSON fallback. Balanced across **Algebra**, **Advanced Math**, **Geometry & Trigonometry**, and **Problem-Solving & Data Analysis**, with literal `Easy` / `Medium` / `Hard` pools. Includes 220 original FocusED SAT Math practice questions (`fed-*`, imported from FocusED modules 2–11) alongside the original Split KaTeX bank.
 - **Crisp, Currency-Safe Math Rendering** — Clean equations, fractions, exponents, and radicals across stems, choices, and post-run reviews. Currency like `$12 … $7` stays plain text instead of being swallowed as math.
 - **Keyboard-First UX & Anti-Repeat** — Customizable shortcuts (`restart`, `skip`, `flag`, auto-next), 6 live themes, opt-in sound chimes, anti-copy protection, and a persistent 15-question anti-repeat cooldown.
 - **Run Analytics & Sharing** — Post-run `q/min`, accuracy %, split-time curve, consistency score, avg time per question, weakest-subtopic bars, **drill weakest** one-click follow-up, and share text / X intent.
@@ -33,6 +33,7 @@ A fast, keyboard-first, distraction-free speed-drill platform for Digital SAT Ma
 SQL migrations live in `supabase/` and are safe to re-run (`supabase/split_phase3.sql` is applied to the live project):
 
 - **`split_phase3.sql`** — server-stamps `created_at` / `daily_date`, blocks suspended accounts, rejects impossible runs, recomputes accuracy and XP/tokens on the server (client-sent values are ignored), adds the `split_sessions_plausible` CHECK, tightens username / display-name / avatar guards, adds a username lookup index, rewrites RLS policies with one-time `(select auth.uid())` checks, removes `TRUNCATE` and surplus grants from `anon`/`authenticated`, hides suspended profiles from the public, and excludes them from `split_get_leaderboard`.
+- **`split_focused_sat_math_import.sql`** — idempotent import of 220 original FocusED SAT Math questions (`fed-*` rows, modules 2–11) and deactivation of 25 exact-duplicate `adv-*`/`alg-*` rows (keeping the lowest ID per group); applied to the live project. Result: 1,355 active questions.
 - **`split_question_flags.sql`** — question report flags (own-row insert/select, admin manage).
 - **`protect_profiles.sql`** — profile columns such as XP, tokens, streaks, badges and admin flags are locked to service-role/admin updates.
 - **`score_guard.sql`** — audit queries and the earlier draft of the plausibility rule, superseded by `split_phase3.sql` part 2.
