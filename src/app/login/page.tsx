@@ -10,6 +10,8 @@ export default function LoginPage() {
   const [msg, setMsg] = useState<string | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [password, setPassword] = useState("");
+  const [isNew, setIsNew] = useState(false);
 
   const configured = isSupabaseConfigured();
   const redirectTo = () => `${window.location.origin}/profile`;
@@ -27,10 +29,28 @@ export default function LoginPage() {
     setBusy(false);
   };
 
-  const signInEmail = async (e: React.FormEvent) => {
+  const withPassword = async (e: React.FormEvent) => {
     e.preventDefault();
     const sb = getSupabase();
-    if (!sb || !email.trim()) return;
+    if (!sb) return;
+    setBusy(true);
+    setErr(null);
+    setMsg(null);
+    const creds = { email: email.trim(), password };
+    const { data, error } = isNew
+      ? await sb.auth.signUp({ ...creds, options: { emailRedirectTo: redirectTo() } })
+      : await sb.auth.signInWithPassword(creds);
+    if (error) setErr(error.message);
+    // no session after sign-up means the project asks for email confirmation
+    else if (!data.session) setMsg("Check your inbox to confirm. Already registered? Sign in or use the email link.");
+    else window.location.assign("/profile");
+    setBusy(false);
+  };
+
+  const signInEmail = async () => {
+    const sb = getSupabase();
+    if (!sb) return;
+    if (!email.trim()) return setErr("Enter your email first.");
     setBusy(true);
     setErr(null);
     setMsg(null);
@@ -78,13 +98,26 @@ export default function LoginPage() {
               <div className="h-px flex-1 bg-white/10" />
             </div>
 
-            <form onSubmit={signInEmail} className="space-y-2.5">
+            <form onSubmit={withPassword} className="space-y-2.5">
               <input
                 type="email"
                 required
+                autoComplete="email"
+                aria-label="Email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
+                className="w-full rounded-lg border border-white/10 bg-black/30 px-3.5 py-2.5 font-mono text-sm text-zinc-100 outline-none placeholder:text-zinc-600 focus:border-white/30"
+              />
+              <input
+                type="password"
+                required
+                minLength={isNew ? 8 : undefined}
+                autoComplete={isNew ? "new-password" : "current-password"}
+                aria-label="Password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder={isNew ? "choose a password (8+ characters)" : "password"}
                 className="w-full rounded-lg border border-white/10 bg-black/30 px-3.5 py-2.5 font-mono text-sm text-zinc-100 outline-none placeholder:text-zinc-600 focus:border-white/30"
               />
               <button
@@ -92,9 +125,25 @@ export default function LoginPage() {
                 disabled={busy}
                 className="w-full rounded-lg border border-white/15 py-2.5 font-mono text-sm text-zinc-200 hover:bg-white/[0.05] disabled:opacity-50"
               >
-                send magic link
+                {isNew ? "create account" : "sign in"}
               </button>
             </form>
+            <div className="flex flex-wrap justify-between gap-2 font-mono text-xs text-zinc-400">
+              <button
+                type="button"
+                onClick={() => {
+                  setIsNew((v) => !v);
+                  setErr(null);
+                  setMsg(null);
+                }}
+                className="underline-offset-2 hover:underline"
+              >
+                {isNew ? "I have an account" : "create an account"}
+              </button>
+              <button type="button" disabled={busy} onClick={() => void signInEmail()} className="underline-offset-2 hover:underline">
+                {isNew ? "email me a link instead" : "forgot password? email me a link"}
+              </button>
+            </div>
 
             {msg && <p className="font-mono text-xs text-[var(--accent)]">{msg}</p>}
             {err && <p className="font-mono text-xs text-red-400">{err}</p>}
