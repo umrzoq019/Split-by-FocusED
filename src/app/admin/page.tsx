@@ -4,11 +4,12 @@ import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { SiteHeader } from "@/components/SiteHeader";
 import { BatchImport } from "@/components/admin/BatchImport";
+import { MetricsPanel } from "@/components/admin/MetricsPanel";
 import { FlagsPanel } from "@/components/admin/FlagsPanel";
 import { MathText } from "@/components/drill/MathText";
 import { getSupabase } from "@/lib/supabase/client";
 
-type Tab = "questions" | "flags" | "import" | "users" | "notices" | "badges";
+type Tab = "metrics" | "questions" | "flags" | "import" | "users" | "notices" | "badges";
 
 interface ProfileRow {
   id: string;
@@ -352,7 +353,7 @@ export default function AdminPage() {
         </div>
 
         <div className="mt-6 flex gap-2 border-b border-white/10 pb-2">
-          {(["questions", "flags", "import", "users", "notices", "badges"] as Tab[]).map((t) => (
+          {(["metrics", "questions", "flags", "import", "users", "notices", "badges"] as Tab[]).map((t) => (
             <button
               key={t}
               onClick={() => setTab(t)}
@@ -365,6 +366,7 @@ export default function AdminPage() {
           ))}
         </div>
 
+        {tab === "metrics" && <MetricsPanel />}
         {tab === "flags" && (
           <FlagsPanel
             stems={new Map(questions.map((q) => [q.id, q.stem]))}
