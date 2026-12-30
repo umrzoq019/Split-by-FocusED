@@ -9,6 +9,8 @@ import { SUBTOPICS } from "@/lib/normalizeSubtopic";
 import { playCorrect, playFinish, playWrong } from "@/lib/audio";
 import { loadSound, onSoundChange, saveSound } from "@/lib/drill/sound";
 import { buildQueue, filterBase, prepareBank, subtopicCounts } from "@/lib/drill/pool";
+import { parseChallenge, type Challenge } from "@/lib/drill/challenge";
+import { ChallengeButton } from "./ChallengeButton";
 import { checkAnswer } from "@/lib/drill/answer";
 import { DEFAULT_CONFIG, fmtLimit, loadConfig, pbKey, sanitize, saveConfig } from "@/lib/drill/config";
 import { Stopwatch } from "@/lib/drill/stopwatch";
@@ -27,6 +29,9 @@ type Phase = "ready" | "running" | "paused" | "done";
 
 export function DrillApp() {
   const [sw] = useState(() => new Stopwatch());
+  const [challenge, setChallenge] = useState<Challenge | null>(null);
+  const challengeRef = useRef<Challenge | null>(null);
+  const bankRef = useRef<DrillQuestion[]>([]);
   const [bank, setBank] = useState<DrillQuestion[] | null>(null);
   const [loadErr, setLoadErr] = useState<string | null>(null);
   const [cfg, setCfg] = useState<DrillConfig>(DEFAULT_CONFIG);
@@ -60,7 +65,14 @@ export function DrillApp() {
 
   // ---- load: config (localStorage + URL) and lazy question bank ----
   useEffect(() => {
-    setCfg(loadConfig());
+    const ch = parseChallenge(window.location.search);
+    challengeRef.current = ch;
+    setChallenge(ch);
+    setCfg(
+      ch
+        ? sanitize({ ...loadConfig(), mode: "questions", limit: ch.ids.length, difficulty: "all", domain: "all", subtopic: "all", format: "all", diagrams: false })
+        : loadConfig()
+    );
     setMissed(new Set(getMissed()));
     setFlags(new Set(getFlags()));
     setSc(loadShortcuts());
@@ -89,10 +101,14 @@ export function DrillApp() {
     return cfg.mode === "retry" ? bank.filter((q) => missed.has(q.id)) : filterBase(bank, cfg);
   }, [bank, cfg, missed]);
   poolRef.current = pool;
+  bankRef.current = bank ?? [];
   const subCounts = useMemo(() => (bank && cfg.domain !== "all" ? subtopicCounts(bank, cfg) : {}), [bank, cfg]);
 
   const updateCfg = useCallback(
     (p: Partial<DrillConfig>) => {
+      // changing any setting leaves the challenge
+      challengeRef.current = null;
+      setChallenge(null);
       setCfg((prev) => {
         let n = sanitize({ ...prev, ...p });
         // never get stuck on an empty subtopic
@@ -110,7 +126,9 @@ export function DrillApp() {
     qStart.current = 0;
     runIdRef.current += 1;
     setReward(null);
-    setQueue(orderWithCooldown(buildQueue(poolRef.current, cfgRef.current)));
+    const ch = challengeRef.current;
+    const fixed = ch ? ch.ids.flatMap((id) => bankRef.current.filter((x) => x.id === id)) : [];
+    setQueue(fixed.length ? fixed : orderWithCooldown(buildQueue(poolRef.current, cfgRef.current)));
     setIdx(0);
     setRecords([]);
     setSel(null);
@@ -437,6 +455,18 @@ export function DrillApp() {
             <button type="button" onClick={resetFilters} className="rounded-lg bg-[var(--accent)] px-3.5 py-2 font-semibold text-black">
               {cfg.mode === "retry" ? "back to questions mode" : "reset to all"}
             </button>
+          </div>
+        )}
+
+        {challenge && bank && (
+          <p className="mb-3 rounded-lg border border-[var(--accent)] px-3 py-2 text-center font-mono text-sm">
+            challenge: same {challenge.ids.length} questions · score to beat {challenge.beat}/{challenge.ids.length}
+          </p>
+        )}
+
+        {bank && !poolEmpty && phase === "done" && summary && (
+          <div className="mb-4 flex justify-center">
+            <ChallengeButton ids={summary.records.map((r) => r.id)} score={summary.correct} />
           </div>
         )}
 
