@@ -415,7 +415,14 @@ export function DrillApp() {
       </div>
 
       <main className="flex flex-1 flex-col justify-center py-4">
-        {loadErr && <p className="font-mono text-sm text-red-400">failed to load question bank: {loadErr}</p>}
+        {loadErr && (
+          <div className="space-y-3 font-mono text-sm">
+            <p className="text-red-400">failed to load question bank: {loadErr}</p>
+            <button type="button" onClick={() => window.location.reload()} className="rounded-lg border border-white/15 px-3.5 py-2">
+              try again
+            </button>
+          </div>
+        )}
         {!loadErr && !bank && <p className="font-mono text-sm text-zinc-500">loading bank…</p>}
         {bank && phase === "ready" && records.length === 0 && getLocalSessions().length === 0 && (
           <p className="mb-4 font-mono text-xs opacity-60">timed SAT Math sprints · click or press 1–4, then enter · your weak topics show up after the first run</p>

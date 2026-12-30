@@ -106,3 +106,19 @@ body {
     animation: none;
   }
 }
+
+/* Touch screens and narrow windows: readable tap targets. */
+@media (pointer: coarse), (max-width: 640px) {
+  button,
+  select,
+  summary {
+    min-height: 36px;
+    min-width: 32px;
+  }
+  header a,
+  footer a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+  }
+}
