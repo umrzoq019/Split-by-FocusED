@@ -126,7 +126,7 @@ export function ResultsView({ s, byId, flags, save, onRetryMissed, onRestart, on
   const hasWeak = weakest && weakest.correct < weakest.total;
   // saveConfig keeps the address bar in sync with the current config, so this URL reopens the same drill.
   const shareUrl = typeof window !== "undefined" ? window.location.href : "https://split-focused.vercel.app";
-  const shareText = `SPLIT by Focused · ${s.pace.toFixed(1)} q/min · ${s.accuracy}% acc (${s.correct}/${s.answered}) in ${fmtClock(s.elapsedMs)}\nbeat me → ${shareUrl}`;
+  const shareText = `SPLIT by FocusED · ${s.pace.toFixed(1)} q/min · ${s.accuracy}% acc (${s.correct}/${s.answered}) in ${fmtClock(s.elapsedMs)}\nbeat me → ${shareUrl}`;
   const intentUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}`;
 
   const copyScore = async () => {
