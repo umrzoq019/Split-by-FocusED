@@ -33,7 +33,7 @@ A fast, keyboard-first, distraction-free speed-drill platform for Digital SAT Ma
 SQL migrations live in `supabase/` and are safe to re-run (`supabase/split_phase3.sql` is applied to the live project):
 
 - **`split_phase3.sql`** — server-stamps `created_at` / `daily_date`, blocks suspended accounts, rejects impossible runs, recomputes accuracy and XP/tokens on the server (client-sent values are ignored), adds the `split_sessions_plausible` CHECK, tightens username / display-name / avatar guards, adds a username lookup index, rewrites RLS policies with one-time `(select auth.uid())` checks, removes `TRUNCATE` and surplus grants from `anon`/`authenticated`, hides suspended profiles from the public, and excludes them from `split_get_leaderboard`.
-- **`split_focused_sat_math_import.sql`** — idempotent import of 220 original FocusED SAT Math questions (`fed-*` rows, modules 2–11) and deactivation of 25 exact-duplicate `adv-*`/`alg-*` rows (keeping the lowest ID per group); applied to the live project. Result: 1,355 active questions.
+- **`split_focused_sat_math_import.sql`** — generated, idempotent import of 220 original FocusED SAT Math questions (`fed-*` rows, modules 2–11) and deactivation of 25 exact-duplicate `adv-*`/`alg-*` rows (keeping the lowest ID per group); applied to the live project. Result: 1,355 active questions. FocusED is the source of truth: FocusED's `scripts/build-split-sat-math.mjs` regenerates this SQL and the `fed-*` entries of `public/data/focused_sat_math_bank.json`, and FocusED CI fails if these two files drift from FocusED modules 2–11. After changing FocusED SAT Math content, rerun that builder, commit the regenerated files here, and apply the SQL to Supabase when its data changed.
 - **`split_question_flags.sql`** — question report flags (own-row insert/select, admin manage).
 - **`protect_profiles.sql`** — profile columns such as XP, tokens, streaks, badges and admin flags are locked to service-role/admin updates.
 - **`score_guard.sql`** — audit queries and the earlier draft of the plausibility rule, superseded by `split_phase3.sql` part 2.
@@ -50,7 +50,7 @@ cp .env.example .env.local   # optional: add Supabase URL + anon key
 npm run dev                  # http://localhost:3000
 ```
 
-Without Supabase keys (or if the live bank cannot be reached), the app runs on a local 230-question fallback bank (`public/data/focused_sat_math_bank.json`): the 10-question starter set plus all 220 FocusED SAT Math questions.
+Without Supabase keys (or if the live bank cannot be reached), the app runs on a local 230-question fallback bank (`public/data/focused_sat_math_bank.json`): the 10-question starter set plus all 220 FocusED SAT Math questions. The 220 `fed-*` fallback rows are generated from FocusED modules 2–11 by FocusED's `scripts/build-split-sat-math.mjs` alongside the import SQL; do not hand-edit them.
 
 ## Checks
 
