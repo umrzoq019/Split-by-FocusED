@@ -11,6 +11,7 @@ import { loadSound, onSoundChange, saveSound } from "@/lib/drill/sound";
 import { buildQueue, filterBase, prepareBank, subtopicCounts } from "@/lib/drill/pool";
 import { parseChallenge, type Challenge } from "@/lib/drill/challenge";
 import { ChallengeButton } from "./ChallengeButton";
+import { diversify } from "@/lib/drill/diversify";
 import { checkAnswer } from "@/lib/drill/answer";
 import { DEFAULT_CONFIG, fmtLimit, loadConfig, pbKey, sanitize, saveConfig } from "@/lib/drill/config";
 import { Stopwatch } from "@/lib/drill/stopwatch";
@@ -128,7 +129,7 @@ export function DrillApp() {
     setReward(null);
     const ch = challengeRef.current;
     const fixed = ch ? ch.ids.flatMap((id) => bankRef.current.filter((x) => x.id === id)) : [];
-    setQueue(fixed.length ? fixed : orderWithCooldown(buildQueue(poolRef.current, cfgRef.current)));
+    setQueue(fixed.length ? fixed : diversify(orderWithCooldown(buildQueue(poolRef.current, cfgRef.current))));
     setIdx(0);
     setRecords([]);
     setSel(null);
@@ -236,7 +237,7 @@ export function DrillApp() {
     let nq = queue;
     if (idx + 1 >= queue.length) {
       if (!poolRef.current.length) return finish(recs);
-      let more = buildQueue(poolRef.current, cfg);
+      let more = diversify(buildQueue(poolRef.current, cfg));
       if (more.length > 1 && more[0].id === queue[queue.length - 1]?.id) more = [...more.slice(1), more[0]];
       nq = [...queue, ...more];
       setQueue(nq);
