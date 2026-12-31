@@ -3,13 +3,17 @@
 import { Fragment, useMemo } from "react";
 import katex from "katex";
 import { splitMath } from "@/lib/drill/mathSplit";
+import { splitFigure } from "@/lib/drill/figure";
+import { FigureView } from "./FigureView";
 
 /** Renders text with $...$ / $$...$$ LaTeX via KaTeX. */
 export function MathText({ text }: { text: string }) {
-  const parts = useMemo(() => splitMath(text ?? ""), [text]);
+  const { text: body, figure } = useMemo(() => splitFigure(text ?? ""), [text]);
+  const parts = useMemo(() => splitMath(body), [body]);
 
   return (
     <>
+      {figure && <FigureView figure={figure} />}
       {parts.map((part, i) => {
         if (!part.math) return <Fragment key={i}>{part.value}</Fragment>;
         const html = katex.renderToString(part.value, { displayMode: part.display, throwOnError: false, strict: false });

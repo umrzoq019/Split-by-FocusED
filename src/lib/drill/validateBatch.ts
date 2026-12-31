@@ -1,5 +1,6 @@
 import katex from "katex";
 import { splitMath } from "./mathSplit";
+import { splitFigure } from "./figure";
 import { acceptedValues } from "./answer";
 
 export interface NewQuestion {
@@ -70,8 +71,9 @@ export function validateBatch(json: string, existing: { id: string; stem: string
     } else if (q.question_type === "spr") {
       if (!acceptedValues(q.answer).length) bad.push("answer is not a number");
     } else bad.push("question_type must be mcq or spr");
-    const math = [q.stem, q.explanation, q.desmos_tip, q.watch_out, ...Object.values(choices)].map(mathError).find(Boolean);
+    const math = [splitFigure(q.stem).text, q.explanation, q.desmos_tip, q.watch_out, ...Object.values(choices)].map(mathError).find(Boolean);
     if (math) bad.push(math);
+    if (splitFigure(q.stem).error) bad.push("bad figure spec");
     ids.add(q.id);
     stems.add(stemKey(q.stem));
     if (bad.length) errors.push(`#${i + 1} ${q.id}: ${bad.join(", ")}`);
