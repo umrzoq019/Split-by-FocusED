@@ -22,6 +22,10 @@ const DOMAINS = ["Algebra", "Advanced Math", "Geometry and Trigonometry", "Probl
 const str = (v: unknown) => (typeof v === "string" ? v.trim() : "");
 export const stemKey = (s: string) => s.toLowerCase().replace(/\s+/g, " ").trim();
 
+export const MAX_PER_PATTERN = 6;
+/** Questions that differ only in numbers or plus/minus signs are one pattern. */
+export const strictPattern = (s: string) => s.toLowerCase().replace(/[0-9]+(\.[0-9]+)?|[-+−$]/g, "").replace(/\s+/g, " ");
+
 function mathError(text: string): string | null {
   // a single backslash in JSON turns \frac into a form feed, \times into a tab, and so on
   if (/[\b\f\t\r\v]/.test(text)) return "control character (use double backslashes in JSON)";
@@ -46,6 +50,8 @@ export function validateBatch(json: string, existing: { id: string; stem: string
   if (!Array.isArray(data) || data.length === 0 || data.length > 200) return { rows: [], errors: ["paste an array of 1 to 200 questions"] };
   const ids = new Set(existing.map((q) => q.id));
   const stems = new Set(existing.map((q) => stemKey(q.stem)));
+  const patterns = new Map<string, number>();
+  for (const q of existing) patterns.set(strictPattern(q.stem), (patterns.get(strictPattern(q.stem)) ?? 0) + 1);
   const rows: NewQuestion[] = [];
   const errors: string[] = [];
   data.forEach((raw: Record<string, unknown>, i) => {
@@ -74,6 +80,9 @@ export function validateBatch(json: string, existing: { id: string; stem: string
     const math = [splitFigure(q.stem).text, q.explanation, q.desmos_tip, q.watch_out, ...Object.values(choices)].map(mathError).find(Boolean);
     if (math) bad.push(math);
     if (splitFigure(q.stem).error) bad.push("bad figure spec");
+    const k = strictPattern(q.stem);
+    patterns.set(k, (patterns.get(k) ?? 0) + 1);
+    if ((patterns.get(k) ?? 0) > MAX_PER_PATTERN) bad.push(`more than ${MAX_PER_PATTERN} of this pattern`);
     ids.add(q.id);
     stems.add(stemKey(q.stem));
     if (bad.length) errors.push(`#${i + 1} ${q.id}: ${bad.join(", ")}`);
