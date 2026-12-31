@@ -7,6 +7,9 @@ export function SiteFooter() {
     <footer className="mx-auto mt-14 flex w-full max-w-5xl flex-wrap items-center justify-between gap-3 border-t border-white/10 px-4 py-6 font-mono text-[11px] opacity-55">
       <div className="flex flex-wrap items-center gap-4">
         <span>© {new Date().getFullYear()} FocusED. All rights reserved.</span>
+        <Link href="/about" className={linkCls}>
+          about
+        </Link>
         <Link href="/terms" className={linkCls}>
           terms
         </Link>

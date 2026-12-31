@@ -10,7 +10,7 @@ A fast, keyboard-first, distraction-free speed-drill platform for Digital SAT Ma
 ## Features
 
 - **Monkeytype-Style Drill Loop (`/`)** — Instant start with zero clutter. Modes: `time`, `questions`, `zen`, and `retry missed`. Live timer, accuracy %, running `s/q`, streak, and progress bar while you drill.
-- **1,355 SAT Math Questions** — Served live from Supabase (`split_questions`) with automatic pagination and local JSON fallback. Balanced across **Algebra**, **Advanced Math**, **Geometry & Trigonometry**, and **Problem-Solving & Data Analysis**, with literal `Easy` / `Medium` / `Hard` pools. Includes 220 original FocusED SAT Math practice questions (`fed-*`, imported from FocusED modules 2–11) alongside the original Split KaTeX bank.
+- **About 1,500 SAT-style Math questions** — served from Supabase (`split_questions`) with a small local fallback, across the four SAT Math domains, with Easy / Medium / Hard pools and code-drawn charts, graphs and shapes. At most 6 number variants per question pattern on admin import.
 - **Crisp, Currency-Safe Math Rendering** — Clean equations, fractions, exponents, and radicals across stems, choices, and post-run reviews. Currency like `$12 … $7` stays plain text instead of being swallowed as math.
 - **Keyboard-First UX & Anti-Repeat** — Customizable shortcuts (`restart`, `skip`, `flag`, auto-next), 11 live themes (Split's own FocusED, Serika Dark, VSCode, Carbon, Nord and Paper, plus FocusED's Light, Dark, Blue, Purple and Ink palettes), opt-in sound chimes, anti-copy protection, and a persistent 15-question anti-repeat cooldown.
 - **Run Analytics & Sharing** — Post-run `q/min`, accuracy %, split-time curve, consistency score, avg time per question, weakest-subtopic bars, **drill weakest** one-click follow-up, and share text / WhatsApp / X intent.
@@ -59,3 +59,9 @@ Without Supabase keys (or if the live bank cannot be reached), the app runs on a
 npm run build
 npx next lint
 ```
+
+## Credits
+
+Built by Umrzoq Pimqulov (FocusED). AI tools, including Claude by Anthropic, helped write code, tests, documentation and many of the practice questions. Math is rendered with KaTeX; icons are from Lucide.
+
+SAT® is a trademark registered by the College Board, which is not affiliated with and does not endorse this project.

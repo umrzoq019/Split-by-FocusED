@@ -10,33 +10,28 @@ export default function PrivacyPage() {
         <div>
           <h1 className="font-mono text-2xl font-bold tracking-tight">Privacy Policy</h1>
           <p className="mt-1 font-mono text-xs opacity-50">
-            Split by FocusED · Last updated December 2026
+            Split by FocusED · Last updated January 2027
           </p>
         </div>
 
         <section className="space-y-2 opacity-85">
           <h2 className="font-mono text-sm font-semibold text-[var(--accent)]">1. What We Store</h2>
           <p>
-            If you sign in, Split uses Supabase (shared with FocusED) to store your account email,
-            display name, drill history, accuracy, speed stats, XP, tokens, streaks, and badges.
-            Display names, scores, and badges may appear on the public leaderboard.
+            If you create an account (email link, email and password, or Google), we store your email, display name, username and avatar, plus your drill history, accuracy, speed, XP, tokens, streaks, badges and any question reports you send. Passwords are handled by Supabase Auth; we cannot read them. Accounts are shared with FocusED.
           </p>
         </section>
 
         <section className="space-y-2 opacity-85">
-          <h2 className="font-mono text-sm font-semibold text-[var(--accent)]">2. Local Browser Storage</h2>
+          <h2 className="font-mono text-sm font-semibold text-[var(--accent)]">2. What Others Can See</h2>
           <p>
-            Split stores your preferences locally in your browser — theme, keyboard shortcuts,
-            drill configuration, recent-question anti-repeat history, missed/flagged items, and
-            dismissed notices. Guest drill data stays on your device unless you sign in.
+            Your display name, username, avatar, level, scores, streaks and badges can appear on the leaderboard and your public profile. Your email is not shown there. A challenge link contains question IDs and a score, not your identity.
           </p>
         </section>
 
         <section className="space-y-2 opacity-85">
-          <h2 className="font-mono text-sm font-semibold text-[var(--accent)]">3. How We Use Data</h2>
+          <h2 className="font-mono text-sm font-semibold text-[var(--accent)]">3. In Your Browser and Services We Use</h2>
           <p>
-            We use this data only to run Split, keep your progress synced across devices, calculate
-            leaderboards, and prevent abuse. We do not sell your personal information.
+            Preferences, shortcuts, recent and missed questions and guest results are kept in your browser. Data for accounts is hosted by Supabase, the site is hosted by Vercel, and Vercel Analytics records anonymous page visits. We use your data to run Split, sync progress, rank scores, improve questions and prevent abuse. We do not sell it.
           </p>
         </section>
 

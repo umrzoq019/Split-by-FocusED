@@ -5,6 +5,7 @@ import { Flag } from "lucide-react";
 import type { DrillQuestion } from "@/types/drill";
 import { displayAnswer } from "@/lib/drill/answer";
 import { MathText } from "./MathText";
+import { FormulaSheet } from "./FormulaSheet";
 import { ReportButton } from "./ReportButton";
 
 interface Props {
@@ -108,6 +109,7 @@ export const QuestionCard = memo(function QuestionCard({ q, sel, text, result, f
           </div>
         </details>
       )}
+      <FormulaSheet />
       {result && <ReportButton key={q.id} questionId={q.id} />}
     </section>
   );

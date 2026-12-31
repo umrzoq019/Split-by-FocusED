@@ -164,3 +164,10 @@ Record only what the platforms and Vercel Analytics actually report. Do not add 
 ## 20-second video shot list
 
 Phone screen: open link → answer 3 questions → show results → open one FocusED weak-point drill. Caption: "How fast are you at SAT Math?" End card: "Split — free timed SAT Math drills. Link in bio." No music you do not have rights to; use the in-app chimes or a platform-provided track.
+
+## Assets
+- Reel: `split-reel-v2.mp4` (kept outside the repo). Open with 2 seconds of yourself if you can.
+- Challenge link: finish a run, tap "challenge a friend", send the link with your real score.
+
+## Claims to avoid
+"Real SAT questions", "verified" or "all original", user numbers you have not measured, score improvement promises.

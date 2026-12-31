@@ -352,6 +352,14 @@ export function DrillApp() {
     }
     const lk = k.toLowerCase();
     const inInput = t.tagName === "INPUT" || t.tagName === "TEXTAREA";
+    if (!inInput && lk === "i") {
+      const sheet = document.querySelector<HTMLDetailsElement>("[data-formulas]");
+      if (sheet) {
+        e.preventDefault();
+        sheet.open = !sheet.open;
+        return;
+      }
+    }
     if (!inInput && lk === "e") {
       const d = document.querySelector<HTMLDetailsElement>("[data-explain]");
       if (d) {

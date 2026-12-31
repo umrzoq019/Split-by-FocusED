@@ -10,7 +10,7 @@ export default function TermsPage() {
         <div>
           <h1 className="font-mono text-2xl font-bold tracking-tight">Terms of Use</h1>
           <p className="mt-1 font-mono text-xs opacity-50">
-            Split by FocusED · Last updated December 2026
+            Split by FocusED · Last updated January 2027
           </p>
         </div>
 
@@ -35,7 +35,7 @@ export default function TermsPage() {
         <section className="space-y-2 opacity-85">
           <h2 className="font-mono text-sm font-semibold text-[var(--accent)]">3. Content & Rights</h2>
           <p>
-            The Split interface, branding, software, and original problem sets are © {new Date().getFullYear()} FocusED.
+            The Split name, interface and software are © {new Date().getFullYear()} FocusED. Practice questions are for study only; many were written with AI assistance and may contain mistakes, so please report any you find. They are not real exam questions released for this app. If you believe a question copies your work, contact us and we will remove it.
             Please do not bulk-scrape, redistribute, or resell questions from the app without
             permission. Source code published on{" "}
             <a

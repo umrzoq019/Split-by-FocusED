@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "lint": "next lint"
+    "lint": "next lint",
+    "test": "tsx --test tests/core.test.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.121.0",
@@ -29,7 +30,7 @@
     "eslint-config-next": "^15.5.31",
     "postcss": "^8.5.0",
     "tailwindcss": "^4.1.0",
-    "tsx": "^4.23.16",
+    "tsx": "^4.23.18",
     "typescript": "^5.8.0"
   }
 }
