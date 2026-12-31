@@ -77,7 +77,7 @@ export default function LoginPage() {
         {!configured ? (
           <div className="space-y-3 rounded-xl border border-white/10 bg-white/[0.02] p-4 font-mono text-xs text-zinc-400">
             <p>Supabase env vars are not configured in this environment yet. You can still drill in guest mode.</p>
-            <Link href="/" className="inline-block rounded-lg bg-[var(--accent)] px-3.5 py-2 font-semibold text-black">
+            <Link href="/" className="inline-block rounded-lg bg-[var(--accent)] px-3.5 py-2 font-semibold text-[var(--accent-fg)]">
               back to drill
             </Link>
           </div>
@@ -87,7 +87,7 @@ export default function LoginPage() {
               type="button"
               disabled={busy}
               onClick={signInGoogle}
-              className="w-full rounded-lg bg-[var(--accent)] py-2.5 font-mono text-sm font-semibold text-black hover:brightness-110 disabled:opacity-50"
+              className="w-full rounded-lg bg-[var(--accent)] py-2.5 font-mono text-sm font-semibold text-[var(--accent-fg)] hover:brightness-110 disabled:opacity-50"
             >
               continue with google
             </button>

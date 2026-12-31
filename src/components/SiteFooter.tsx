@@ -43,6 +43,14 @@ export function SiteFooter() {
         >
           telegram
         </a>
+        <a
+          href="https://www.instagram.com/focused.019/"
+          target="_blank"
+          rel="noreferrer"
+          className={linkCls}
+        >
+          instagram
+        </a>
       </div>
     </footer>
   );

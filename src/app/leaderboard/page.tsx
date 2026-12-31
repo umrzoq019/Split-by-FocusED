@@ -107,7 +107,7 @@ export default function LeaderboardPage() {
                 setPage(0);
               }}
               className={`rounded-md px-2.5 py-1 transition-colors ${
-                period === p.key ? "bg-[var(--accent)] font-semibold text-black" : "text-zinc-400 hover:text-zinc-100"
+                period === p.key ? "bg-[var(--accent)] font-semibold text-[var(--accent-fg)]" : "text-zinc-400 hover:text-zinc-100"
               }`}
             >
               {p.label}
@@ -143,7 +143,7 @@ export default function LeaderboardPage() {
               setMode(e.target.value as LbMode);
               setPage(0);
             }}
-            className="rounded border border-white/10 bg-[#111114] px-2 py-1 text-zinc-100"
+            className="rounded border border-white/10 bg-[var(--surface)] px-2 py-1 text-zinc-100"
           >
             {(["all", "time", "questions", "zen", "retry"] as LbMode[]).map((m) => (
               <option key={m} value={m}>
@@ -170,7 +170,7 @@ export default function LeaderboardPage() {
               ? "sign in to rank on the public leaderboard"
               : "preview mode — connect FocusED Supabase env vars to enable live rankings"}
           </span>
-          <Link href="/login" className="rounded bg-[var(--accent)] px-2.5 py-1 font-semibold text-black">
+          <Link href="/login" className="rounded bg-[var(--accent)] px-2.5 py-1 font-semibold text-[var(--accent-fg)]">
             sign in
           </Link>
         </div>

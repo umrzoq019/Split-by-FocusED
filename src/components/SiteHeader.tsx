@@ -126,7 +126,7 @@ export function SiteHeader() {
 
   const pillCls = (active: boolean) =>
     `rounded px-2 py-0.5 font-mono text-[11px] transition-colors ${
-      active ? "bg-[var(--accent)] font-semibold text-black" : "bg-white/[0.06] opacity-70 hover:opacity-100"
+      active ? "bg-[var(--accent)] font-semibold text-[var(--accent-fg)]" : "bg-white/[0.06] opacity-70 hover:opacity-100"
     }`;
 
   const visibleNotices = notices.filter((n) => !dismissed.has(n.id));
@@ -187,7 +187,7 @@ export function SiteHeader() {
 
         {menu === "theme" && (
           <div
-            className="absolute right-0 top-9 z-50 w-44 rounded-xl border border-white/10 p-1.5 shadow-xl"
+            className="absolute right-0 top-9 z-50 max-h-[70vh] w-52 overflow-y-auto rounded-xl border border-white/10 p-1.5 shadow-xl"
             style={{ backgroundColor: "var(--surface, #141418)" }}
           >
             {SPLIT_THEMES.map((t) => (

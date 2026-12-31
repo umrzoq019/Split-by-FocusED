@@ -2,11 +2,12 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { RotateCcw, AlertTriangle, FileText, Share2, Check, ExternalLink, Crosshair } from "lucide-react";
+import { RotateCcw, AlertTriangle, FileText, Share2, Check, ExternalLink, Crosshair, MessageCircle } from "lucide-react";
 import type { AnswerRecord, DrillQuestion } from "@/types/drill";
 import type { SaveFailReason } from "@/lib/drill/history";
 import { displayAnswer } from "@/lib/drill/answer";
 import { fmtClock } from "@/lib/drill/stopwatch";
+import { FOCUSED_SAT_MATH_HREF, focusedPracticeForSubtopic } from "@/lib/focusedLinks";
 import { MathText } from "@/components/drill/MathText";
 
 export interface Summary {
@@ -124,10 +125,18 @@ export function ResultsView({ s, byId, flags, save, onRetryMissed, onRestart, on
   const reviewItems = s.records.filter((r) => !r.correct || flags.has(r.id));
   const weakest = s.bySub[0];
   const hasWeak = weakest && weakest.correct < weakest.total;
+  const weakestPractice = hasWeak ? focusedPracticeForSubtopic(weakest.name) : null;
+  // Every subtopic with at least one miss gets a direct FocusED practice link for that SAT Math domain.
+  const weakPractice = s.bySub.flatMap((b) => {
+    if (b.correct >= b.total) return [];
+    const link = focusedPracticeForSubtopic(b.name);
+    return link ? [{ name: b.name, correct: b.correct, total: b.total, url: link.url, label: link.label }] : [];
+  });
   // saveConfig keeps the address bar in sync with the current config, so this URL reopens the same drill.
   const shareUrl = typeof window !== "undefined" ? window.location.href : "https://split-focused.vercel.app";
   const shareText = `SPLIT by FocusED · ${s.pace.toFixed(1)} q/min · ${s.accuracy}% acc (${s.correct}/${s.answered}) in ${fmtClock(s.elapsedMs)}\nbeat me → ${shareUrl}`;
   const intentUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}`;
+  const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
 
   const copyScore = async () => {
     try {
@@ -238,17 +247,18 @@ export function ResultsView({ s, byId, flags, save, onRetryMissed, onRestart, on
             <span>subtopics · weakest first</span>
             {hasWeak && (
               <a
-                href="https://focused-edu.vercel.app"
+                href={weakestPractice?.url ?? FOCUSED_SAT_MATH_HREF}
                 target="_blank"
                 rel="noreferrer"
                 className="flex items-center gap-1 normal-case tracking-normal text-[var(--accent)] opacity-90 hover:opacity-100"
               >
-                weak on {weakest.name.toLowerCase()}? study on FocusED <ExternalLink className="h-3 w-3" />
+                weak on {weakest.name.toLowerCase()}? practice on FocusED <ExternalLink className="h-3 w-3" />
               </a>
             )}
           </div>
           {s.bySub.map((b) => {
             const pct = Math.round((b.correct / b.total) * 100);
+            const practice = b.correct < b.total ? focusedPracticeForSubtopic(b.name) : null;
             return (
               <div key={b.name} className="flex items-center gap-2 font-mono text-xs">
                 <span className="w-28 shrink-0 truncate opacity-65 sm:w-48">{b.name.toLowerCase()}</span>
@@ -258,10 +268,63 @@ export function ResultsView({ s, byId, flags, save, onRetryMissed, onRestart, on
                 <span className="w-12 text-right tabular-nums opacity-65">
                   {b.correct}/{b.total}
                 </span>
+                {practice && (
+                  <a
+                    href={practice.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    title={practice.label}
+                    aria-label={practice.label}
+                    className="flex shrink-0 items-center gap-0.5 text-[10px] uppercase tracking-wider text-[var(--accent)] opacity-85 hover:opacity-100"
+                  >
+                    FocusED <ExternalLink className="h-3 w-3" />
+                  </a>
+                )}
               </div>
             );
           })}
         </div>
+      )}
+
+      {/* Weak points -> FocusED practice: each miss links to the matching SAT Math domain drill */}
+      {weakPractice.length > 0 && (
+        <section
+          aria-label="Practice weak points on FocusED"
+          className="rounded-xl border border-white/10 p-4"
+          style={{ backgroundColor: "var(--surface, #141418)" }}
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="font-mono text-xs uppercase tracking-widest opacity-70">practice weak points on FocusED</h2>
+            <a
+              href={FOCUSED_SAT_MATH_HREF}
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center gap-1 font-mono text-[11px] text-[var(--accent)] opacity-90 hover:opacity-100"
+            >
+              all SAT Math modules <ExternalLink className="h-3 w-3" />
+            </a>
+          </div>
+          <p className="mt-1 font-mono text-[11px] opacity-50">
+            short FocusED drill sets on the same SAT Math domain, with answers and explanations.
+          </p>
+          <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+            {weakPractice.map((w) => (
+              <li key={w.name}>
+                <a
+                  href={w.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-center justify-between gap-2 rounded-lg border border-white/10 bg-white/[0.02] px-3 py-2 font-mono text-xs transition-colors hover:border-[var(--accent)]/50"
+                >
+                  <span className="truncate">{w.name.toLowerCase()}</span>
+                  <span className="flex shrink-0 items-center gap-1 text-[var(--accent)]">
+                    {w.correct}/{w.total} · practice <ExternalLink className="h-3 w-3" />
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
 
       {/* Monkeytype-style icon action bar */}
@@ -294,6 +357,14 @@ export function ResultsView({ s, byId, flags, save, onRetryMissed, onRestart, on
           {copied ? <Check className="h-4 w-4" /> : <Share2 className="h-4 w-4" />} {copied ? "copied!" : "share score"}
         </button>
         <a
+          href={whatsappUrl}
+          target="_blank"
+          rel="noreferrer"
+          className="flex items-center gap-1.5 opacity-70 transition-opacity hover:text-[var(--accent)] hover:opacity-100"
+        >
+          <MessageCircle className="h-4 w-4" /> share on WhatsApp
+        </a>
+        <a
           href={intentUrl}
           target="_blank"
           rel="noreferrer"
@@ -309,6 +380,7 @@ export function ResultsView({ s, byId, flags, save, onRetryMissed, onRestart, on
           {reviewItems.map((r) => {
             const q = byId.get(r.id);
             if (!q) return null;
+            const practice = focusedPracticeForSubtopic(q.subtopic);
             return (
               <article key={r.id} className="space-y-2 rounded-xl border border-white/10 p-4 text-sm" style={{ backgroundColor: "var(--surface, #141418)" }}>
                 <div className="font-mono text-[11px] opacity-50">
@@ -323,6 +395,18 @@ export function ResultsView({ s, byId, flags, save, onRetryMissed, onRestart, on
                 {q.explanation && <div className="whitespace-pre-wrap opacity-80"><MathText text={q.explanation} /></div>}
                 {q.desmos_tip && <p className="whitespace-pre-wrap text-sky-400/90"><b className="font-mono text-xs">desmos </b>{q.desmos_tip}</p>}
                 {q.watch_out && <p className="whitespace-pre-wrap text-amber-400/90"><b className="font-mono text-xs">watch out </b>{q.watch_out}</p>}
+                {practice && (
+                  <p className="font-mono text-[11px]">
+                    <a
+                      href={practice.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 text-[var(--accent)] hover:opacity-80"
+                    >
+                      {practice.label} <ExternalLink className="h-3 w-3" />
+                    </a>
+                  </p>
+                )}
               </article>
             );
           })}

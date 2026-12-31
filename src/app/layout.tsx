@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: "#09090b",
-  colorScheme: "dark",
+  colorScheme: "dark light",
   width: "device-width",
   initialScale: 1,
 };
@@ -31,7 +31,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="dark">
-      <body className="min-h-dvh bg-[#09090b] text-zinc-50 antialiased selection:bg-emerald-500/30 selection:text-emerald-100">
+      <body className="min-h-dvh bg-[var(--bg)] text-zinc-50 antialiased selection:bg-emerald-500/30 selection:text-emerald-100">
         {children}
               <SiteFooter />
               <Analytics />

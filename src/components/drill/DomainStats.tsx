@@ -35,7 +35,7 @@ export function DomainStats({ sessions }: { sessions: SplitSession[] }) {
         </div>
       ))}
       {weak && (
-        <Link href={`/?mode=questions&limit=10&diff=all&domain=${weak.d}`} className="inline-block rounded-lg bg-[var(--accent)] px-3 py-1.5 font-semibold text-black">
+        <Link href={`/?mode=questions&limit=10&diff=all&domain=${weak.d}`} className="inline-block rounded-lg bg-[var(--accent)] px-3 py-1.5 font-semibold text-[var(--accent-fg)]">
           drill {DOMAIN_LABEL[weak.d]}
         </Link>
       )}

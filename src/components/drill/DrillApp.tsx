@@ -453,7 +453,7 @@ export function DrillApp() {
         {poolEmpty && (
           <div className="space-y-3 font-mono text-sm text-zinc-400">
             <p>{cfg.mode === "retry" ? "no missed questions saved yet." : "0 questions match this config."}</p>
-            <button type="button" onClick={resetFilters} className="rounded-lg bg-[var(--accent)] px-3.5 py-2 font-semibold text-black">
+            <button type="button" onClick={resetFilters} className="rounded-lg bg-[var(--accent)] px-3.5 py-2 font-semibold text-[var(--accent-fg)]">
               {cfg.mode === "retry" ? "back to questions mode" : "reset to all"}
             </button>
           </div>
@@ -566,10 +566,10 @@ export function DrillApp() {
       </footer>
 
       {phase === "paused" && (
-        <div role="dialog" aria-modal="true" aria-label="Paused" className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
-          <div className="w-full max-w-xs space-y-2 rounded-2xl border border-white/10 bg-[#111114] p-5 font-mono text-sm">
+        <div role="dialog" aria-modal="true" aria-label="Paused" className="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(0,0,0,0.7)] p-4">
+          <div className="w-full max-w-xs space-y-2 rounded-2xl border border-white/10 bg-[var(--surface)] p-5 font-mono text-sm">
             <p className="pb-1 text-zinc-400">paused</p>
-            <button type="button" autoFocus onClick={resume} className="w-full rounded-lg bg-[var(--accent)] py-2 font-semibold text-black">
+            <button type="button" autoFocus onClick={resume} className="w-full rounded-lg bg-[var(--accent)] py-2 font-semibold text-[var(--accent-fg)]">
               resume (esc)
             </button>
             <button type="button" onClick={() => finish(records)} className="w-full rounded-lg border border-white/15 py-2 text-zinc-200">

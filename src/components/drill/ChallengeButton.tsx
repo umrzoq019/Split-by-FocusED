@@ -21,7 +21,7 @@ export function ChallengeButton({ ids, score }: { ids: string[]; score: number }
     }
   };
   return (
-    <button type="button" onClick={() => void share()} className="rounded-lg bg-[var(--accent)] px-4 py-2 font-mono text-sm font-semibold text-black">
+    <button type="button" onClick={() => void share()} className="rounded-lg bg-[var(--accent)] px-4 py-2 font-mono text-sm font-semibold text-[var(--accent-fg)]">
       {msg || "challenge a friend"}
     </button>
   );

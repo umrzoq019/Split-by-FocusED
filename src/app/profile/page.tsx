@@ -120,7 +120,7 @@ export default function ProfilePage() {
           {!signedIn ? (
             <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.02] p-4 font-mono text-xs text-zinc-400">
               <span>showing local guest history · sign in to earn XP, tokens &amp; appear on the leaderboard</span>
-              <Link href="/login" className="rounded-lg bg-[var(--accent)] px-3 py-1.5 font-semibold text-black">
+              <Link href="/login" className="rounded-lg bg-[var(--accent)] px-3 py-1.5 font-semibold text-[var(--accent-fg)]">
                 sign in
               </Link>
             </div>
@@ -181,7 +181,7 @@ export default function ProfilePage() {
                     <button
                       type="button"
                       onClick={() => void saveUsername()}
-                      className="rounded bg-[var(--accent)] px-3 py-1 font-semibold text-black"
+                      className="rounded bg-[var(--accent)] px-3 py-1 font-semibold text-[var(--accent-fg)]"
                     >
                       save
                     </button>

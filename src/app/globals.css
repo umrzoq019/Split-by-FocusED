@@ -4,10 +4,14 @@
   --bg: #09090b;
   --surface: #111114;
   --surface-raised: #17171c;
+  --fg: #f4f4f5;
+  --muted: #71717a;
   --border: rgba(255, 255, 255, 0.08);
   --border-strong: rgba(255, 255, 255, 0.14);
   --accent: #22c55e;
+  --accent-fg: #052e16;
   --danger: #ef4444;
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -18,7 +22,7 @@
 html,
 body {
   background-color: var(--bg);
-  color: #fafafa;
+  color: var(--fg);
   font-family: var(--font-sans);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
@@ -29,7 +33,7 @@ body {
   min-height: 100dvh;
   background-image:
     radial-gradient(circle at 50% -10%, color-mix(in srgb, var(--accent) 11%, transparent), transparent 46%),
-    radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    radial-gradient(color-mix(in srgb, var(--fg) 7%, transparent) 1px, transparent 1px);
   background-size: 100% 100%, 28px 28px;
 }
 
@@ -57,7 +61,7 @@ body {
     box-shadow: inset 0 0 0 1px rgba(239, 68, 68, 0.8), 0 0 36px rgba(239, 68, 68, 0.22);
   }
   100% {
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 0 0 rgba(239, 68, 68, 0);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fg) 14%, transparent), 0 0 0 rgba(239, 68, 68, 0);
   }
 }
 
@@ -67,7 +71,7 @@ body {
       0 0 28px color-mix(in srgb, var(--accent) 20%, transparent);
   }
   100% {
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 0 0 transparent;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fg) 14%, transparent), 0 0 0 transparent;
   }
 }
 
@@ -105,6 +109,63 @@ body {
   .animate-question-enter {
     animation: none;
   }
+}
+
+/*
+ * Light themes (FocusED Light, FocusED Ink, Paper) invert the neutral utilities:
+ * text-zinc-* becomes ink on paper, border-white/* and bg-white/* become subtle
+ * ink hairlines, and bg-black/* becomes a paper tint. Status colours darken so
+ * mistakes and tips still reach readable contrast on light surfaces.
+ */
+html[data-scheme="light"] {
+  --color-white: var(--fg);
+  --color-black: var(--bg);
+  --color-zinc-50: var(--fg);
+  --color-zinc-100: var(--fg);
+  --color-zinc-200: color-mix(in srgb, var(--fg) 92%, var(--bg));
+  --color-zinc-300: color-mix(in srgb, var(--fg) 86%, var(--bg));
+  --color-zinc-400: color-mix(in srgb, var(--fg) 78%, var(--bg));
+  --color-zinc-500: color-mix(in srgb, var(--fg) 74%, var(--bg));
+  --color-zinc-600: color-mix(in srgb, var(--fg) 70%, var(--bg));
+  --color-zinc-700: color-mix(in srgb, var(--fg) 70%, var(--bg));
+  --color-zinc-800: color-mix(in srgb, var(--fg) 40%, var(--bg));
+  --color-zinc-900: color-mix(in srgb, var(--fg) 22%, var(--bg));
+  --color-zinc-950: color-mix(in srgb, var(--fg) 12%, var(--bg));
+
+  --color-red-300: #b42336;
+  --color-red-400: #c4213a;
+  --color-red-500: #c4213a;
+  --color-emerald-100: #0b3d2a;
+  --color-emerald-200: #0b4d34;
+  --color-emerald-300: #0b6b45;
+  --color-emerald-400: #0b7a52;
+  --color-emerald-500: #0b7a52;
+  --color-amber-200: #7a3d08;
+  --color-amber-300: #8a4307;
+  --color-amber-400: #9a4a05;
+  --color-amber-500: #a64b13;
+  --color-sky-200: #15508f;
+  --color-sky-400: #1a5aa6;
+  --color-sky-500: #2465b4;
+}
+
+/* FocusED Ink is monochrome on purpose: status colours collapse to ink too. */
+html[data-theme="focused-ink"] {
+  --color-red-300: #111111;
+  --color-red-400: #111111;
+  --color-red-500: #111111;
+  --color-emerald-100: #111111;
+  --color-emerald-200: #111111;
+  --color-emerald-300: #0b0b0b;
+  --color-emerald-400: #111111;
+  --color-emerald-500: #111111;
+  --color-amber-200: #1a1a1a;
+  --color-amber-300: #111111;
+  --color-amber-400: #111111;
+  --color-amber-500: #111111;
+  --color-sky-200: #1a1a1a;
+  --color-sky-400: #111111;
+  --color-sky-500: #111111;
 }
 
 /* Touch screens and narrow windows: readable tap targets. */
